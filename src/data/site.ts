@@ -31,8 +31,8 @@ export type ContactInfo = {
 };
 
 export const contact: ContactInfo = {
-  email: "contact@example.org", // PLACEHOLDER — replace with the official foundation email
-  phone: "+234 800 000 0000", // PLACEHOLDER — replace with the official phone number
+  email: "lucianarevcharityfoundation@gmail.com",
+  phone: "+44 7405 433256",
   address: "Address to be confirmed", // PLACEHOLDER — replace with the official address
   website: "https://your-domain.example", // PLACEHOLDER — replace with the final domain
 };

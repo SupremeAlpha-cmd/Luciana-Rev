@@ -2,9 +2,7 @@ import Link from "next/link";
 import { groq } from "next-sanity";
 import { client } from "../../../sanity/lib/client";
 import { SectionHeading } from "@/components/SectionHeading";
-
-// Add revalidation or dynamic rendering as needed
-export const revalidate = 60; // Revalidate every 60 seconds
+import { newsPosts } from "@/data/news";
 
 const query = groq`*[_type == "story"] | order(publishedAt desc) {
   _id,
@@ -15,12 +13,28 @@ const query = groq`*[_type == "story"] | order(publishedAt desc) {
 }`;
 
 export default async function NewsPage() {
-  let stories = [];
+  let stories: any[] = [];
+
   try {
     stories = await client.fetch(query);
   } catch (error) {
-    console.error("Failed to fetch stories from Sanity. Make sure your environment variables are set up.", error);
+    console.warn(
+      "Failed to fetch stories from Sanity. Falling back to local data.",
+      error
+    );
   }
+
+  // Gracefully fallback to seed news posts if no Sanity documents exist yet
+  const displayStories =
+    stories && stories.length > 0
+      ? stories
+      : newsPosts.map((post) => ({
+          _id: post.slug,
+          title: post.title,
+          slug: post.slug,
+          publishedAt: post.date,
+          excerpt: post.excerpt,
+        }));
 
   return (
     <main className="py-16 sm:py-24">
@@ -31,12 +45,12 @@ export default async function NewsPage() {
           description="Updates from our projects and the communities we serve."
         />
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {stories.length === 0 ? (
+          {displayStories.length === 0 ? (
             <p className="col-span-full text-center text-ink/70">
               No stories published yet. Check back soon!
             </p>
           ) : (
-            stories.map((post: any) => (
+            displayStories.map((post: any) => (
               <Link
                 key={post._id}
                 href={`/news/${post.slug}/`}

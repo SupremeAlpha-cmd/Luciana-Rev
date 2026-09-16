@@ -1,27 +1,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import { groq } from "next-sanity";
+import { PortableText } from "@portabletext/react";
+import { client } from "@/../sanity/lib/client";
+import { urlForImage } from "@/../sanity/lib/image";
 import { newsPosts } from "@/data/news";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return newsPosts.map((post) => ({ slug: post.slug }));
+const storyQuery = groq`*[_type == "story" && slug.current == $slug][0] {
+  _id,
+  title,
+  "slug": slug.current,
+  publishedAt,
+  excerpt,
+  mainImage,
+  body
+}`;
+
+const allSlugsQuery = groq`*[_type == "story" && defined(slug.current)][].slug.current`;
+
+export async function generateStaticParams() {
+  try {
+    const sanitySlugs: string[] = await client.fetch(allSlugsQuery);
+    const mockSlugs = newsPosts.map((post) => post.slug);
+    const combined = Array.from(new Set([...sanitySlugs, ...mockSlugs]));
+    return combined.map((slug) => ({ slug }));
+  } catch {
+    return newsPosts.map((post) => ({ slug: post.slug }));
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = newsPosts.find((p) => p.slug === slug);
+  let post: any = null;
+
+  try {
+    post = await client.fetch(storyQuery, { slug });
+  } catch {
+    // Fallback to local data
+  }
+
+  if (!post) {
+    post = newsPosts.find((p) => p.slug === slug);
+  }
+
   if (!post) return {};
-  return { title: post.title, description: post.excerpt };
+  const ogImageUrl = post.mainImage
+    ? urlForImage(post.mainImage).url()
+    : "/images/og-image.jpg";
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.publishedAt || post.date,
+      images: [
+        {
+          url: ogImageUrl,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImageUrl],
+    },
+  };
 }
 
 export default async function NewsPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = newsPosts.find((p) => p.slug === slug);
+  let post: any = null;
+
+  try {
+    post = await client.fetch(storyQuery, { slug });
+  } catch {
+    // Fallback to local data if query fails
+  }
+
+  if (!post) {
+    post = newsPosts.find((p) => p.slug === slug);
+  }
+
   if (!post) return notFound();
+
+  const publishDate = post.publishedAt || post.date;
 
   return (
     <article className="py-14 sm:py-16">
@@ -34,22 +107,45 @@ export default async function NewsPostPage({ params }: Props) {
             ← Back to News &amp; Stories
           </Link>
         </p>
-        <time
-          dateTime={post.date}
-          className="mt-10 block text-xs font-bold tracking-wide text-gold-600 uppercase"
-        >
-          {new Date(post.date).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          })}
-        </time>
-        <h1 className="font-display text-3xl font-semibold text-primary-900 sm:text-4xl">
+
+        {publishDate && (
+          <time
+            dateTime={publishDate}
+            className="mt-10 block text-xs font-bold tracking-wide text-gold-600 uppercase"
+          >
+            {new Date(publishDate).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </time>
+        )}
+
+        <h1 className="mt-2 font-display text-3xl font-semibold text-primary-900 sm:text-4xl">
           {post.title}
         </h1>
-        {post.body.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-        ))}
+
+        {post.mainImage && (
+          <div className="my-8 overflow-hidden rounded-xl border border-primary-100">
+            <img
+              src={urlForImage(post.mainImage).url()}
+              alt={post.title}
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        )}
+
+        <div className="mt-6">
+          {Array.isArray(post.body) && post.body.length > 0 && typeof post.body[0] === "string" ? (
+            post.body.map((paragraph: string, idx: number) => (
+              <p key={idx}>{paragraph}</p>
+            ))
+          ) : Array.isArray(post.body) ? (
+            <PortableText value={post.body} />
+          ) : post.excerpt ? (
+            <p>{post.excerpt}</p>
+          ) : null}
+        </div>
       </div>
     </article>
   );

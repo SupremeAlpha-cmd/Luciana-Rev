@@ -36,13 +36,29 @@ export const metadata: Metadata = {
     "children",
     "empowerment",
     "community development",
+    "humanitarian aid",
   ],
   openGraph: {
     type: "website",
     locale: "en_NG",
+    url: "/",
     siteName: site.name,
-    title: site.name,
+    title: `${site.name} — Giving Hope. Changing Lives.`,
     description: site.purpose,
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — Giving Hope. Changing Lives.`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Giving Hope. Changing Lives.`,
+    description: site.purpose,
+    images: ["/images/og-image.jpg"],
   },
 };
 

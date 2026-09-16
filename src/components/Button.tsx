@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 export type ButtonVariant =
   | "primary"
+  | "purple"
+  | "gold"
   | "white"
   | "outlineWhite"
   | "outlinePrimary";
@@ -14,6 +16,8 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary-700 text-white hover:bg-primary-800",
+  purple: "bg-primary-700 text-white hover:bg-primary-800",
+  gold: "bg-gold-500 text-primary-950 hover:bg-gold-400 font-bold",
   white: "bg-white text-primary-900 hover:bg-mist",
   outlineWhite:
     "border-2 border-white/70 text-white hover:border-white hover:bg-white/10",
