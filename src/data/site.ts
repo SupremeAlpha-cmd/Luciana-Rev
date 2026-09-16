@@ -1,0 +1,89 @@
+export type NavItem = {
+  label: string;
+  href: string;
+};
+
+export const site = {
+  name: "LUCIANA-REV CHARITY FOUNDATION",
+  shortName: "Luciana-Rev",
+  tagline: "Giving Hope. Changing Lives.",
+  message:
+    "You are not forgotten. There is hope. Together, we can make a difference.",
+  taglineFull: "Giving Hope. Changing Lives.",
+  purpose:
+    "We are committed to supporting vulnerable individuals, families, widows, children and communities facing hardship. Through compassion, practical support, empowerment and community development, we seek to bring hope to people who need it most.",
+} as const;
+
+export const registration = {
+  country: "Nigeria",
+  number: "8075036",
+  tin: "32456430-0001",
+  date: "14 November 2024",
+  certificatePath: "/certificate/luciana-rev-cac-certificate.pdf",
+  certificateLabel: "View registration certificate (PDF)",
+} as const;
+
+export type ContactInfo = {
+  email: string;
+  phone: string;
+  address: string;
+  website: string;
+};
+
+export const contact: ContactInfo = {
+  email: "contact@example.org", // PLACEHOLDER — replace with the official foundation email
+  phone: "+234 800 000 0000", // PLACEHOLDER — replace with the official phone number
+  address: "Address to be confirmed", // PLACEHOLDER — replace with the official address
+  website: "https://your-domain.example", // PLACEHOLDER — replace with the final domain
+};
+
+export const socials: NavItem[] = [
+  { label: "Facebook", href: "#" }, // PLACEHOLDER
+  { label: "Instagram", href: "#" }, // PLACEHOLDER
+  { label: "YouTube", href: "#" }, // PLACEHOLDER
+  { label: "TikTok", href: "#" }, // PLACEHOLDER
+];
+
+export const forms = {
+  contact: "", // PLACEHOLDER — paste your Formspree endpoint here
+  volunteer: "", // PLACEHOLDER
+  newsletter: "", // PLACEHOLDER
+} as const;
+
+export const nav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about/" },
+  { label: "Our Programmes", href: "/programmes/" },
+  { label: "Our Impact", href: "/impact/" },
+  { label: "Get Involved", href: "/get-involved/" },
+  { label: "News & Stories", href: "/news/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Donate", href: "/donate/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+export const footerQuickLinks: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about/" },
+  { label: "Our Programmes", href: "/programmes/" },
+  { label: "Our Impact", href: "/impact/" },
+  { label: "Donate", href: "/donate/" },
+  { label: "Volunteer", href: "/get-involved/" },
+  { label: "Partner With Us", href: "/get-involved/" },
+  { label: "News & Stories", href: "/news/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+export const legalLinks: NavItem[] = [
+  { label: "Privacy Policy", href: "/legal/privacy-policy/" },
+  { label: "Cookie Policy", href: "/legal/cookie-policy/" },
+  { label: "Terms & Conditions", href: "/legal/terms/" },
+  { label: "Safeguarding Statement", href: "/legal/safeguarding/" },
+  { label: "Data Protection", href: "/legal/data-protection/" },
+  { label: "Accessibility Statement", href: "/legal/accessibility/" },
+  { label: "Donation & Refund Information", href: "/legal/refunds/" },
+];
+
+export const isPlaceholder = (value: string) =>
+  !value || value.includes("PLACEHOLDER") || value.includes("YOUR_FORM_ID");

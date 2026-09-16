@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
+
+const partners = [
+  "International charitable organisations",
+  "Community organisations",
+  "Businesses",
+  "Churches and faith-based organisations",
+  "Foundations",
+  "Volunteers",
+  "Professionals",
+  "Donors and philanthropists",
+  "Community leaders",
+];
+
+export default function PartnerPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Get Involved"
+        title="Partner With Us"
+      >
+        <p>
+          We welcome organisations and individuals who share our commitment to
+          helping vulnerable people.
+        </p>
+      </PageIntro>
+
+      <section className="py-14 sm:py-16">
+        <div className="container-site grid gap-12 lg:grid-cols-2">
+          <div className="prose-site">
+            <p>
+              Partnership lies at the heart of our vision. As our capacity
+              grows, we hope to collaborate with:
+            </p>
+            <ul>
+              {partners.map((partner) => (
+                <li key={partner}>{partner}</li>
+              ))}
+            </ul>
+            <p>
+              Together, we can reach further, serve better and create greater
+              impact.
+            </p>
+          </div>
+          <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 p-8 text-white sm:p-10">
+            <h2 className="font-display text-2xl font-semibold">
+              Let&apos;s talk
+            </h2>
+            <p className="mt-3 text-white/80">
+              If your organisation or church shares our commitment to
+              supporting vulnerable communities, we would love to hear from
+              you.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Link
+                href="/contact/"
+                className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-primary-950 transition-colors hover:bg-gold-400"
+              >
+                Contact Us
+              </Link>
+              <Link
+                href="/donate/"
+                className="rounded-full border-2 border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Support Our Work
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
