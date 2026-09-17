@@ -55,21 +55,21 @@ export default function WhoWeSupportPage() {
             {groups.map((group) => (
               <article
                 key={group.title}
-                className="rounded-2xl border border-primary-100 bg-mist p-6 sm:p-8"
+                className="elevation-1 glass-card rounded-2xl p-6 sm:p-8"
               >
-                <h2 className="font-display text-2xl font-semibold text-primary-900">
+                <h2 className="font-display text-2xl font-semibold text-primary-950 dark:text-white">
                   {group.title}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-ink/80">
+                <p className="mt-3 text-base leading-relaxed text-text-muted">
                   {group.text}
                 </p>
-                <p className="mt-2 text-base leading-relaxed text-ink/70">
+                <p className="mt-2 text-base leading-relaxed text-text-muted">
                   {group.body[0]}
                 </p>
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-10 max-w-3xl text-center text-lg text-ink/70">
+          <p className="mx-auto mt-10 max-w-3xl text-center text-lg text-text-muted">
             Our work aims to reach the people who need it most — with dignity,
             compassion and respect.
           </p>

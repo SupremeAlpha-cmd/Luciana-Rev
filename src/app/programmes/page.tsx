@@ -79,15 +79,15 @@ export default function ProgrammesPage() {
           {programmes.map((programme) => (
             <div
               key={programme.title}
-              className="flex flex-col rounded-md border border-primary-100 bg-white p-6 elevation-1"
+              className="elevation-1 glass-card flex flex-col rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-md"
             >
-              <h3 className="font-display text-xl font-semibold text-primary-900">
+              <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
                 {programme.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/80">
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
                 {programme.description}
               </p>
-              <ul className="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-ink/70">
+              <ul className="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-text-muted marker:text-gold-500">
                 {programme.bullets.map((bullet, idx) => (
                   <li key={idx}>{bullet}</li>
                 ))}
@@ -97,7 +97,7 @@ export default function ProgrammesPage() {
         </div>
 
         <div className="prose-site mx-auto mt-20 max-w-3xl">
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">OUR WORK WITH WIDOWS</h2>
           <h3 className="text-center !mt-2">Standing With Widows</h3>
@@ -119,12 +119,12 @@ export default function ProgrammesPage() {
             we want to help widows move towards independence through skills,
             education, livelihood opportunities, mentoring and practical support.
           </p>
-          <p className="font-semibold text-primary-700 italic text-center text-xl my-8">
+          <p className="font-semibold text-gold-700 dark:text-gold-400 italic text-center text-xl my-8">
             Every widow has a story. Every widow deserves dignity. Every widow
             deserves hope.
           </p>
 
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">INTERNATIONAL VISION</h2>
           <h3 className="text-center !mt-2">Local Compassion. Global Vision.</h3>
@@ -158,11 +158,11 @@ export default function ProgrammesPage() {
               <li>Community leaders.</li>
             </ul>
           </div>
-          <p className="mt-4 font-semibold text-primary-900 text-center">
+          <p className="mt-4 font-semibold text-primary-950 text-center dark:text-white">
             Together, we can reach further, serve better and create greater impact.
           </p>
 
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">HOW WE WORK</h2>
           <h3 className="text-center !mt-2">Compassion With Responsibility</h3>
@@ -180,7 +180,7 @@ export default function ProgrammesPage() {
             <li>Learn from our experiences.</li>
             <li>Continue improving our services.</li>
           </ol>
-          <p className="font-semibold text-primary-900 mt-6">
+          <p className="font-semibold text-primary-950 mt-6 dark:text-white">
             Our goal is to create support that is meaningful, respectful and sustainable.
           </p>
         </div>

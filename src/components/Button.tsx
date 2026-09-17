@@ -12,17 +12,17 @@ export type ButtonVariant =
 export type ButtonSize = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary-700 text-white hover:bg-primary-800",
-  purple: "bg-primary-700 text-white hover:bg-primary-800",
-  gold: "bg-gold-500 text-primary-950 hover:bg-gold-400 font-bold",
-  white: "bg-white text-primary-900 hover:bg-mist",
+  primary: "bg-primary-800 text-white hover:bg-primary-900 shadow-sm dark:bg-primary-700 dark:hover:bg-primary-600",
+  purple: "bg-primary-800 text-white hover:bg-primary-900 shadow-sm dark:bg-primary-700 dark:hover:bg-primary-600",
+  gold: "bg-gold-500 text-primary-950 hover:bg-gold-400 font-bold shadow-sm",
+  white: "bg-white text-primary-950 hover:bg-primary-50 shadow-sm dark:bg-surface dark:text-white dark:hover:bg-white/10 dark:border dark:border-white/10",
   outlineWhite:
-    "border-2 border-white/70 text-white hover:border-white hover:bg-white/10",
+    "border-2 border-white/80 text-white hover:border-white hover:bg-white/10",
   outlinePrimary:
-    "border-2 border-primary-700 text-primary-700 hover:bg-primary-50",
+    "border-2 border-primary-800 text-primary-900 hover:bg-primary-50 dark:border-primary-400 dark:text-primary-300 dark:hover:bg-white/10",
 };
 
 const sizes: Record<ButtonSize, string> = {

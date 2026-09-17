@@ -14,16 +14,16 @@ export default function GetInvolvedPage() {
 
         <div className="mx-auto mt-16 max-w-4xl space-y-16">
           {/* Donate Section */}
-          <section className="flex flex-col items-center justify-between gap-8 rounded-md bg-primary-950 p-8 text-center sm:flex-row sm:text-left md:p-12 elevation-2">
+          <section className="flex flex-col items-center justify-between gap-8 rounded-3xl border border-white/10 bg-primary-950 p-8 text-center sm:flex-row sm:text-left md:p-12 elevation-2">
             <div className="max-w-xl text-white">
               <h2 className="font-display text-3xl font-semibold">Donate</h2>
-              <p className="mt-4 text-white/80">
+              <p className="mt-4 text-white/90">
                 Your donation can help provide practical support to vulnerable
                 people and communities.
               </p>
             </div>
             <div className="shrink-0">
-              <ButtonLink href="/donate/" variant="white" size="lg">
+              <ButtonLink href="/donate/" variant="gold" size="lg">
                 Donate Now
               </ButtonLink>
             </div>
@@ -31,15 +31,15 @@ export default function GetInvolvedPage() {
 
           {/* Volunteer Section */}
           <section>
-            <h2 className="font-display text-3xl font-semibold text-primary-900">
+            <h2 className="font-display text-3xl font-semibold text-primary-950 dark:text-white">
               Volunteer
             </h2>
-            <p className="mt-4 text-lg text-ink/80">
+            <p className="mt-4 text-lg text-text-muted">
               We welcome people who want to use their time and skills to support
               our work.
             </p>
-            <div className="mt-8 rounded-md border border-primary-200 bg-mist p-8 elevation-1">
-              <h3 className="font-semibold text-primary-900">
+            <div className="elevation-1 glass-card mt-8 rounded-3xl p-8">
+              <h3 className="font-semibold text-primary-950 dark:text-white">
                 Volunteers may be able to assist with:
               </h3>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
@@ -55,15 +55,15 @@ export default function GetInvolvedPage() {
                 ].map((role) => (
                   <li
                     key={role}
-                    className="flex items-center gap-2 text-sm text-ink/80"
+                    className="flex items-center gap-2 text-sm font-medium text-text-main"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary-500 shrink-0" />
+                    <span className="h-2 w-2 rounded-full bg-gold-500 shrink-0" />
                     {role}
                   </li>
                 ))}
               </ul>
               <div className="mt-8">
-                <ButtonLink href="/contact/" variant="primary">
+                <ButtonLink href="/volunteer/" variant="primary">
                   Become a Volunteer
                 </ButtonLink>
               </div>
@@ -72,15 +72,15 @@ export default function GetInvolvedPage() {
 
           {/* Partner With Us Section */}
           <section>
-            <h2 className="font-display text-3xl font-semibold text-primary-900">
+            <h2 className="font-display text-3xl font-semibold text-primary-950 dark:text-white">
               Partner With Us
             </h2>
-            <p className="mt-4 text-lg text-ink/80">
+            <p className="mt-4 text-lg text-text-muted">
               We welcome organisations and individuals who share our commitment to
               helping vulnerable people.
             </p>
             <div className="mt-8">
-              <ButtonLink href="/contact/" variant="outlinePrimary">
+              <ButtonLink href="/partner/" variant="outlinePrimary">
                 Become a Partner
               </ButtonLink>
             </div>

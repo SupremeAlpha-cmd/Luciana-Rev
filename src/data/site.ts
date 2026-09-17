@@ -45,9 +45,9 @@ export const socials: NavItem[] = [
 ];
 
 export const forms = {
-  contact: "", // PLACEHOLDER — paste your Formspree endpoint here
-  volunteer: "", // PLACEHOLDER
-  newsletter: "", // PLACEHOLDER
+  contact: "mgavwjrz",    // Formspree form ID
+  volunteer: "mgavwjrz",  // same endpoint — _subject differentiates in inbox
+  newsletter: "mgavwjrz", // same endpoint — _subject differentiates in inbox
 } as const;
 
 export const nav: NavItem[] = [

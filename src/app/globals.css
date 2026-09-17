@@ -1,32 +1,65 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", ui-serif, Georgia, serif;
 
-  --color-primary-50: #f9f0ff;
-  --color-primary-100: #f3eff8;
-  --color-primary-200: #e8e0f0;
-  --color-primary-300: #d7baff;
-  --color-primary-400: #a783da;
+  --color-primary-50:  #f8f2fe;
+  --color-primary-100: #f0e4fc;
+  --color-primary-200: #dfc8f8;
+  --color-primary-300: #c5a3f2;
+  --color-primary-400: #a478e5;
   --color-primary-500: #6f4da0;
   --color-primary-600: #573486;
   --color-primary-700: #3b166a;
   --color-primary-800: #2a114b;
-  --color-primary-900: #24004c;
-  --color-primary-950: #1a0a2d;
+  --color-primary-900: #20093d;
+  --color-primary-950: #140526;
 
-  --color-gold-100: #ffdea9;
-  --color-gold-200: #fabc45;
-  --color-gold-300: #fdbf47;
+  --color-gold-100: #fef5e1;
+  --color-gold-200: #fde6b3;
+  --color-gold-300: #f9ce71;
   --color-gold-400: #e5a93c;
-  --color-gold-500: #d49b24;
-  --color-gold-600: #7d5800;
-  --color-gold-700: #5f4100;
+  --color-gold-500: #c98818;
+  --color-gold-600: #9e6403;
+  --color-gold-700: #7a4a00;
+  --color-gold-800: #5d3600;
 
-  --color-ink: #1a1523;
-  --color-mist: #f3eff8;
-  --color-canvas: #fafaf9;
+  --color-ink: #160d26;
+}
+
+/* ── Light theme: Crisp, high-contrast, clean ── */
+:root {
+  color-scheme: light;
+  --canvas:      #fbf9fd;   /* Clean warm alabaster, not dingy/muddy */
+  --surface:     #ffffff;   /* Pure crisp white card faces */
+  --surface-alt: #f3ecfb;   /* Subtle lavender-tinted alternate sections */
+  --border:      #e5dcf4;   /* Defined card and divider borders */
+  --text-main:   #150c25;   /* Crisp, deep ink for primary text (>13:1 contrast) */
+  --text-muted:  #4f4265;   /* WCAG AAA compliant muted body text (>6.5:1 contrast) */
+}
+
+/* ── Dark theme: Rich midnight plum, vivid accents, crystal clear text ── */
+.dark {
+  color-scheme: dark;
+  --canvas:      #0c0617;   /* Deepest midnight plum */
+  --surface:     #160c28;   /* Elevated card surface */
+  --surface-alt: #110820;   /* Secondary section surface */
+  --border:      #2b184a;   /* Subtle borders */
+  --text-main:   #f7f4fc;   /* High-contrast near-white text (>14:1 contrast) */
+  --text-muted:  #b9a8d4;   /* WCAG AAA compliant muted text (>6.5:1 contrast) */
+}
+
+/* Expose semantic tokens as Tailwind utilities */
+@theme inline {
+  --color-canvas:      var(--canvas);
+  --color-surface:     var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border-base: var(--border);
+  --color-text-main:   var(--text-main);
+  --color-text-muted:  var(--text-muted);
 }
 
 @layer base {
@@ -35,11 +68,17 @@
   }
 
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    background-color: var(--canvas);
+    color: var(--text-main);
+    @apply font-sans antialiased transition-colors duration-200;
+  }
+
+  .dark body {
+    color: var(--text-main);
   }
 
   ::selection {
-    @apply bg-primary-200 text-primary-900;
+    @apply bg-primary-200 text-primary-900 dark:bg-primary-700 dark:text-white;
   }
 
   :focus-visible {
@@ -53,47 +92,94 @@
   }
 
   .prose-site {
-    @apply text-base leading-relaxed text-ink/85 sm:text-[18px];
+    @apply text-base leading-relaxed text-text-muted sm:text-[18px];
   }
 
   .prose-site h2 {
-    @apply mt-10 mb-4 font-display text-[28px] font-semibold leading-[36px] text-primary-900 sm:text-[40px] sm:leading-[48px];
+    @apply mt-10 mb-4 font-display text-[28px] font-semibold leading-[36px] text-primary-950 sm:text-[40px] sm:leading-[48px] dark:text-white;
   }
 
   .prose-site h3 {
-    @apply mt-8 mb-3 font-display text-[22px] font-semibold leading-[30px] text-primary-800 sm:text-[28px];
+    @apply mt-8 mb-3 font-display text-[22px] font-semibold leading-[30px] text-primary-900 sm:text-[28px] dark:text-white;
   }
 
-  .prose-site p {
-    @apply mb-4;
+  .prose-site p { 
+    @apply mb-4 text-text-muted; 
   }
 
   .prose-site ul {
-    @apply mb-6 list-disc space-y-2 pl-6 marker:text-primary-600;
+    @apply mb-6 list-disc space-y-2 pl-6 marker:text-primary-600 text-text-muted;
   }
 
   .prose-site ol {
-    @apply mb-6 list-decimal space-y-2 pl-6 marker:text-primary-600;
+    @apply mb-6 list-decimal space-y-2 pl-6 marker:text-primary-600 text-text-muted;
   }
 
   .prose-site a {
-    @apply font-semibold text-primary-700 underline decoration-primary-400 decoration-2 underline-offset-4 hover:text-primary-800;
+    @apply font-semibold text-primary-700 underline decoration-primary-400 decoration-2 underline-offset-4 hover:text-primary-900 dark:text-gold-400 dark:hover:text-gold-300;
   }
 
   .prose-site strong {
-    @apply font-bold text-primary-900;
+    @apply font-bold text-primary-950 dark:text-white;
   }
 }
 
-/* Elevation Levels */
+/* ── Elevation — purple-tinted ambient shadows ── */
 .elevation-1 {
-  box-shadow: 0px 4px 20px -2px rgba(42, 17, 75, 0.05), 0px 2px 6px -1px rgba(42, 17, 75, 0.03);
+  box-shadow: 0px 4px 20px -2px rgba(42,17,75,0.07),
+              0px 2px 6px -1px rgba(42,17,75,0.04);
 }
 
 .elevation-2 {
-  box-shadow: 0px 12px 28px -4px rgba(42, 17, 75, 0.09), 0px 4px 10px -2px rgba(42, 17, 75, 0.04);
+  box-shadow: 0px 12px 28px -4px rgba(42,17,75,0.11),
+              0px 4px 10px -2px rgba(42,17,75,0.05);
 }
 
 .elevation-3 {
-  box-shadow: 0px 24px 48px -8px rgba(42, 17, 75, 0.18);
+  box-shadow: 0px 24px 48px -8px rgba(42,17,75,0.20);
+}
+
+.dark .elevation-1 {
+  box-shadow: 0px 4px 20px -2px rgba(0,0,0,0.40),
+              0px 2px 6px -1px rgba(0,0,0,0.28);
+}
+
+.dark .elevation-2 {
+  box-shadow: 0px 12px 28px -4px rgba(0,0,0,0.50),
+              0px 4px 10px -2px rgba(0,0,0,0.32);
+}
+
+/* ── Squircle — iOS superellipse approximation ── */
+.squircle {
+  border-radius: 28%;
+}
+
+/* ── Frosted glass — header / modal surfaces ── */
+.glass {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.dark .glass {
+  background: rgba(17,8,32,0.78);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ── Frosted card — content panels ── */
+.glass-card {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(228,217,245,0.80);
+}
+
+.dark .glass-card {
+  background: rgba(28,16,48,0.85);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.07);
 }

@@ -17,12 +17,12 @@ export default function ValuesPage() {
             {values.map((value) => (
               <div
                 key={value.title}
-                className="rounded-2xl border border-primary-100 bg-mist p-6 sm:p-8"
+                className="elevation-1 glass-card rounded-2xl p-6 sm:p-8"
               >
-                <h2 className="font-display text-xl font-semibold text-primary-900">
+                <h2 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
                   {value.title}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-ink/75">
+                <p className="mt-3 text-base leading-relaxed text-text-muted">
                   {value.description}
                 </p>
               </div>

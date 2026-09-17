@@ -13,7 +13,7 @@ export default function AboutPage() {
             <strong>LUCIANA-REV CHARITY FOUNDATION</strong> is a registered corporate
             body in Nigeria, incorporated through the Corporate Affairs Commission.
           </p>
-          <ul className="!list-none !pl-0 space-y-1 font-medium text-ink/90">
+          <ul className="!list-none !pl-0 space-y-1 font-medium text-text-main">
             <li>Registration Number: 8075036</li>
             <li>Date of Registration: 14 November 2024</li>
           </ul>
@@ -42,7 +42,7 @@ export default function AboutPage() {
             accountability and meaningful impact.
           </p>
 
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">OUR VISION</h2>
           <h3 className="text-center !mt-2">A World Where No One Is Forgotten</h3>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             partnerships and development, in communities internationally.
           </p>
 
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">OUR MISSION</h2>
           <h3 className="text-center !mt-2">Compassion in Action</h3>
@@ -93,7 +93,7 @@ export default function AboutPage() {
             </li>
           </ul>
 
-          <hr className="my-12 border-primary-100" />
+          <hr className="my-12 border-border-base dark:border-white/10" />
 
           <h2 className="text-center">OUR VALUES</h2>
           <h3 className="text-center !mt-2">What We Stand For</h3>
@@ -132,11 +132,11 @@ export default function AboutPage() {
                 desc: "We believe difficult circumstances do not have to determine a person’s future.",
               },
             ].map((value) => (
-              <div key={value.title}>
-                <h4 className="font-display text-lg font-semibold text-primary-900">
+              <div key={value.title} className="elevation-1 glass-card rounded-xl p-5">
+                <h4 className="font-display text-lg font-semibold text-primary-950 dark:text-white">
                   {value.title}
                 </h4>
-                <p className="!mb-0 text-ink/80">{value.desc}</p>
+                <p className="!mb-0 mt-1 text-text-muted">{value.desc}</p>
               </div>
             ))}
           </div>

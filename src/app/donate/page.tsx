@@ -18,7 +18,7 @@ export default function DonatePage() {
               Whether your gift is large or small, your support can become part
               of something bigger.
             </p>
-            <p className="font-display text-2xl font-semibold italic text-primary-800 my-8">
+            <p className="font-display text-2xl font-semibold italic text-gold-700 dark:text-gold-400 my-8">
               Give today. Help someone tomorrow. Change a life.
             </p>
             
@@ -31,30 +31,31 @@ export default function DonatePage() {
             </ul>
           </div>
 
-          <div className="rounded-md border border-primary-200 bg-mist p-6 sm:p-10 elevation-2">
+          <div className="elevation-2 glass-card rounded-3xl p-6 sm:p-10">
             <div className="text-center">
-              <h3 className="font-display text-2xl font-semibold text-primary-900">
+              <h3 className="font-display text-2xl font-semibold text-primary-950 dark:text-white">
                 Secure Donation
               </h3>
-              <p className="mt-2 text-sm text-ink/70">
+              <p className="mt-2 text-sm text-text-muted">
                 Powered by Paystack
               </p>
             </div>
 
             <div className="mt-8 space-y-6">
-              <div className="rounded-md border-2 border-dashed border-primary-300 bg-white p-12 text-center text-ink/50">
-                [Paystack Integration Placeholder]
+              <div className="rounded-2xl border-2 border-dashed border-primary-200/80 bg-surface-alt p-10 text-center text-text-muted dark:border-white/15">
+                <span className="text-sm font-semibold">Paystack Payment Gateway</span>
+                <p className="mt-1 text-xs text-text-muted">Card, Bank Transfer, USSD</p>
               </div>
 
               <div className="text-center">
-                <Button variant="primary" size="lg" className="w-full sm:w-auto" disabled>
+                <Button variant="gold" size="lg" className="w-full" disabled>
                   Proceed to Payment
                 </Button>
               </div>
 
-              <p className="text-center text-xs text-ink/60">
+              <p className="text-center text-xs text-text-muted">
                 Important: The actual bank details, payment links or donation
-                platforms will be active once official details are provided.
+                platforms will be active once official merchant verification is complete.
               </p>
             </div>
           </div>

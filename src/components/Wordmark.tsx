@@ -1,9 +1,15 @@
 import { site } from "@/data/site";
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({
+  className = "",
+  inverted = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+}) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-800">
+    <span className={`flex items-center gap-3 ${className}`}>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-800 shadow-md">
         <svg
           viewBox="0 0 48 48"
           aria-hidden="true"
@@ -21,10 +27,18 @@ export function Wordmark({ className = "" }: { className?: string }) {
         </svg>
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-sm font-semibold tracking-wide text-primary-900 sm:text-base">
+        <span
+          className={`block font-display text-base font-semibold tracking-wide ${
+            inverted ? "text-white" : "text-primary-900"
+          }`}
+        >
           {site.shortName}
         </span>
-        <span className="block text-[10px] font-bold tracking-[0.18em] text-primary-600 uppercase sm:text-[11px]">
+        <span
+          className={`block text-[10px] font-bold tracking-[0.18em] uppercase sm:text-[11px] ${
+            inverted ? "text-gold-400" : "text-primary-600"
+          }`}
+        >
           Charity Foundation
         </span>
       </span>

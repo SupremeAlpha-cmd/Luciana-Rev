@@ -60,28 +60,28 @@ export default function HowWeWorkPage() {
             {steps.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-primary-100 bg-mist p-6"
+                className="elevation-1 glass-card rounded-2xl p-6 transition-all hover:-translate-y-0.5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-700 font-display text-lg font-semibold text-gold-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-800 font-display text-lg font-bold text-gold-400 shadow-sm dark:bg-primary-700">
                   {step.number}
                 </span>
-                <h2 className="mt-4 font-display text-lg font-semibold text-primary-900">
+                <h2 className="mt-4 font-display text-lg font-semibold text-primary-950 dark:text-white">
                   {step.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/75">
+                <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
                   {step.text}
                 </p>
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-10 max-w-3xl text-center text-lg text-ink/75">
+          <p className="mx-auto mt-10 max-w-3xl text-center text-lg text-text-muted">
             Our goal is to create support that is meaningful, respectful and
             sustainable.
           </p>
         </div>
       </section>
 
-      <section className="bg-mist py-14 sm:py-16">
+      <section className="bg-surface-alt py-14 sm:py-16">
         <div className="container-site prose-site max-w-4xl">
           <h2>Transparency &amp; Accountability</h2>
           <p>Your trust matters.</p>

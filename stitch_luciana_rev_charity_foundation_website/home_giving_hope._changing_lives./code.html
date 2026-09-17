@@ -1,0 +1,1231 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-container": "#fdbf47",
+          "on-primary-container": "#a783da",
+          "on-secondary": "#ffffff",
+          "primary-fixed": "#eddcff",
+          "on-primary-fixed-variant": "#573486",
+          "outline-variant": "#ccc3d2",
+          "tertiary-fixed": "#e7dfef",
+          "on-background": "#1e1927",
+          "surface-tint": "#6f4da0",
+          "on-error-container": "#93000a",
+          "surface-bright": "#fef7ff",
+          "on-tertiary": "#ffffff",
+          "on-secondary-fixed-variant": "#5f4100",
+          "secondary": "#7d5800",
+          "outline": "#7b7481",
+          "on-tertiary-container": "#97919f",
+          "on-primary-fixed": "#290055",
+          "surface-container-low": "#f9f0ff",
+          "surface": "#fef7ff",
+          "surface-variant": "#e9dff3",
+          "tertiary-fixed-dim": "#cbc4d3",
+          "surface-dim": "#e0d6ea",
+          "secondary-fixed-dim": "#fabc45",
+          "error": "#ba1a1a",
+          "surface-container": "#f4eaff",
+          "primary-fixed-dim": "#d7baff",
+          "on-tertiary-fixed-variant": "#494551",
+          "tertiary-container": "#2e2a36",
+          "on-secondary-container": "#704e00",
+          "on-error": "#ffffff",
+          "inverse-primary": "#d7baff",
+          "surface-container-lowest": "#ffffff",
+          "background": "#fef7ff",
+          "on-surface-variant": "#4a4450",
+          "surface-container-high": "#efe4f9",
+          "inverse-surface": "#332e3d",
+          "on-primary": "#ffffff",
+          "inverse-on-surface": "#f7edff",
+          "tertiary": "#191621",
+          "on-surface": "#1e1927",
+          "error-container": "#ffdad6",
+          "primary-container": "#3b166a",
+          "on-tertiary-fixed": "#1d1a25",
+          "on-secondary-fixed": "#271900",
+          "surface-container-highest": "#e9dff3",
+          "primary": "#24004c",
+          "secondary-fixed": "#ffdea9"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "container-max": "1240px",
+          "gutter-mobile": "1rem",
+          "space-2xl": "3rem",
+          "space-sm": "0.75rem",
+          "gutter-desktop": "1.5rem",
+          "space-3xl": "4.5rem",
+          "space-xs": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-2xs": "0.25rem",
+          "space-4xl": "6rem"
+        },
+        "fontFamily": {
+          "headline-md": [
+            "Playfair Display"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-display-mobile": [
+            "Playfair Display"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Playfair Display"
+          ],
+          "headline-lg-mobile": [
+            "Playfair Display"
+          ],
+          "headline-display": [
+            "Playfair Display"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Playfair Display"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "title-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-md": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "700"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-display-mobile": [
+            "38px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "22px",
+            {
+              "lineHeight": "30px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "30px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-display": [
+            "56px",
+            {
+              "lineHeight": "64px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "700"
+            }
+          ],
+          "title-lg": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><div class="fixed top-0 left-0 w-full z-50"><div class="w-full bg-primary-container text-on-primary text-label-sm font-label-sm py-1.5 px-gutter-desktop shadow-sm"><div class="max-w-container-max mx-auto flex flex-wrap items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm flex-wrap"><span class="flex items-center gap-space-2xs text-secondary-fixed font-medium"><span class="material-symbols-outlined text-[15px]">verified</span>Official Regulatory Status</span><span class="opacity-40">|</span><span class="">CAC/IT/NO: 8075036</span><span class="opacity-40">|</span><span class="">TIN: 32456430-0001</span><span class="opacity-40">|</span><span class="hidden lg:inline text-on-primary-container font-normal">Registered Corporate Body in Nigeria</span></div><div class="flex items-center gap-space-md ml-auto"><a class="flex items-center gap-1 hover:text-secondary-fixed transition-colors" href="mailto:info@lucianarevfoundation.org"><span class="material-symbols-outlined text-[15px]">mail</span><span class="hidden sm:inline">info@lucianarevfoundation.org</span></a><span class="opacity-40">|</span><div class="flex items-center gap-1 cursor-pointer"><span class="material-symbols-outlined text-[15px]">language</span><span class="">EN</span></div><span class="opacity-40">|</span><a class="flex items-center gap-1 text-secondary-container font-semibold hover:underline" href="tel:2348005824262"><span class="material-symbols-outlined text-[15px]">phone_in_talk</span><span class="">Relief Hotline</span></a></div></div></div><header class="w-full bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-container-max mx-auto px-gutter-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><img alt="LUCIANA-REV CHARITY FOUNDATION Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnfjKaDijYWMcrIwdPD_jIYXl0AHKns4FeG5b5XQDSGm7Nzokk_y8lAeqgPyoGTQMq-qsoMY_IBkOw6RsABjdqyGkLIkIMbQ7HxzO7pg3SGgitmhALBYN1rcO8iQ9a55AifbNW5w0ygjUQj1lURdqEEN6684NSffLc-C0MoouL8ioho9wuUiG7cMrEnd_537HoTe6WafOhrR-tLg0xQchCPvaFPjo4JyRsr9Q0T7uR7BUbQTObZiet"><a class="flex flex-col text-left" data-path="home" href="#"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">LUCIANA-REV</span><span class="font-label-sm text-label-sm text-secondary font-semibold tracking-wider uppercase">Giving Hope. Changing Lives.</span></a></div><nav class="hidden xl:flex items-center gap-space-xs font-label-lg text-label-lg" data-active-classes="bg-surface-container text-primary font-bold rounded-lg px-space-sm py-space-xs"><a aria-current="page" class="transition-colors bg-surface-container text-primary font-bold rounded-lg px-space-sm py-space-xs" data-path="home" href="#">Home</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="about-us" href="#">About Us</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="our-programmes" href="#">Our Programmes</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="our-impact" href="#">Our Impact</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="get-involved" href="#">Get Involved</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="news-and-stories" href="#">News &amp; Stories</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="gallery" href="#">Gallery</a><a class="text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm flex-shrink-0"><button aria-label="Search" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[20px]">search</span></button><a class="hidden md:inline-flex items-center font-label-lg text-label-lg text-primary hover:text-primary-container font-semibold transition-colors px-space-xs" data-path="become-a-volunteer" href="#">Become a Volunteer</a><a class="inline-flex items-center gap-space-xs bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-container font-label-lg text-label-lg font-bold px-space-lg py-2.5 rounded-lg shadow-sm transition-all transform hover:-translate-y-0.5 active:translate-y-0" data-path="donate-now" href="#"><span class="material-symbols-outlined text-[18px]">volunteer_activism</span><span class="">DONATE NOW</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header></div><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Trust & Regulatory Status Ticker Banner -->
+<section class="w-full bg-surface-container-high py-2.5 px-gutter-desktop">
+<div class="max-w-container-max mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-bold tracking-wider">OFFICIALLY REGISTERED IN NIGERIA</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant font-medium">CAC Incorporation No: <strong class="text-on-surface font-semibold">8075036</strong></span>
+<span class="hidden md:inline text-outline-variant">|</span>
+<span class="hidden md:inline text-on-surface-variant">Tax ID (TIN): 32456430-0001</span>
+</div>
+<div class="flex items-center gap-space-md text-label-sm text-label-sm font-semibold text-secondary">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+          100% Verified Field Aid
+        </span>
+<span class="text-outline-variant">|</span>
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+          Dignity Restored Daily
+        </span>
+</div>
+</div>
+</section>
+<!-- 1. HERO SECTION -->
+<section class="relative w-full bg-gradient-to-b from-surface-container-low via-surface to-surface-container-lowest py-space-3xl lg:py-space-4xl overflow-hidden">
+<!-- Ambient Warm Gold & Deep Purple Atmospheric Glows -->
+<div class="absolute -top-24 -left-20 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-[28rem] h-[28rem] rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-gutter-desktop relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<!-- Left: Editorial Headline & Foundation Mission -->
+<div class="lg:col-span-7 space-y-space-lg">
+<!-- Institutional Pill Badge -->
+<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-1.5 rounded-full shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">
+              CAC Reg: 8075036 • Verified Humanitarian NGO
+            </span>
+</div>
+<h1 class="font-headline-display text-headline-display text-primary leading-tight">
+            Giving Hope. <br>
+<span class="italic font-headline-display text-secondary">Changing Lives.</span> <br>
+            Restoring Human Dignity.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            At <strong>LUCIANA-REV CHARITY FOUNDATION</strong>, we believe every person deserves dignity, compassion, and an opportunity to thrive. We stand proudly with widows, vulnerable children, struggling families, and marginalized communities across Nigeria and beyond.
+          </p>
+<!-- Core CTAs -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs"><a class="inline-flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold px-space-xl py-3.5 rounded-lg shadow-md transition-all transform hover:-translate-y-0.5" href="#programmes"><span class="material-symbols-outlined text-[20px]">explore</span><span class="">Explore Our Programmes</span></a><a class="inline-flex items-center gap-space-xs bg-surface-container hover:bg-surface-variant text-primary font-label-lg text-label-lg font-bold px-space-lg py-3.5 rounded-lg shadow-sm transition-all" href="#who-we-are"><span class="material-symbols-outlined text-[20px]">auto_stories</span><span class="">Our Mission</span></a><a class="inline-flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-lg text-label-lg font-bold px-space-lg py-3.5 rounded-lg transition-all" href="#volunteer"><span class="material-symbols-outlined text-[20px]">volunteer_activism</span><span class="">Get Involved</span></a><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-secondary hover:text-primary transition-colors font-bold px-space-xs py-2 group" href="#volunteer"><span class="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">favorite</span><span class="">Support Our Cause</span></a></div>
+<!-- Trust Badges & Endorsements -->
+<div class="pt-space-md flex flex-wrap items-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<span class="">Certified CAC Incorporated Trustees</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">policy</span>
+<span class="">Strict Transparency Protocols</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">public</span>
+<span class="">National &amp; Global Vision</span>
+</div>
+</div>
+</div>
+<!-- Right: Interactive Giving Impact Widget -->
+<div class="lg:col-span-5" id="quick-giving"><div class="relative rounded-3xl overflow-hidden shadow-2xl bg-surface-container-lowest border border-surface-container-high"><div class="relative h-[22rem] sm:h-[24rem] overflow-hidden"><img class="w-full h-full object-cover" data-alt="Dignified Nigerian mother and daughter smiling warmly in bright, natural morning sunlight outdoors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGTGiAn7nOEQ2fgrhhMrnORca-SnlTwwU88W5_ayR6ydNVNUaqihMJ37m76hJ6PMZ-LafywLJszJHtMHYqdVWNfcZQHjnWiRi3SfzcBjvk3KMKrLPWZ3E_BCHykTf-iCTCLTkVoMF6imcVIIPWrrVAuPt15NeljAA57hqSzZ3sGjpJdI6id67oJ5k6YtXf1Ku1omSB1uphmDxHMZ8jjfunHEe8E44W1tXGPwKa2XX13x5fPIIL8wZh"><div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div><div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm"><span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Every Life Deserves Dignity</span></div><div class="absolute bottom-6 left-6 right-6 text-on-primary space-y-2"><blockquote class="font-headline-md text-headline-sm italic leading-snug text-white">“When dignity is restored to a mother, an entire generation begins to heal.”</blockquote><div class="flex items-center gap-2 text-label-sm text-label-sm text-secondary-fixed font-medium"><span class="material-symbols-outlined text-[18px]">verified</span><span class="">CAC Registered • 100% Documented Field Outreach</span></div></div></div><div class="p-space-lg bg-surface-container-low space-y-space-md"><div class="grid grid-cols-2 gap-space-sm"><div class="bg-surface-container-lowest p-space-sm rounded-xl space-y-1 shadow-sm border border-surface-container-high"><span class="font-headline-sm text-headline-sm text-primary font-bold block">380+</span><span class="font-label-sm text-label-sm text-on-surface-variant block">Widows Restored</span></div><div class="bg-surface-container-lowest p-space-sm rounded-xl space-y-1 shadow-sm border border-surface-container-high"><span class="font-headline-sm text-headline-sm text-primary font-bold block">1,200+</span><span class="font-label-sm text-label-sm text-on-surface-variant block">Children In School</span></div></div><div class="flex items-center justify-between pt-space-xs text-label-sm text-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">shield</span>Audited Non-Profit Governance</span><a class="text-primary font-bold hover:underline inline-flex items-center gap-0.5" href="#programmes"><span class="">Learn More</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div></div></div>
+</div>
+</div>
+<!-- Trust Stat Ribbon -->
+<div class="mt-space-3xl bg-primary text-on-primary py-space-lg px-gutter-desktop shadow-lg">
+<div class="max-w-container-max mx-auto grid grid-cols-2 lg:grid-cols-4 gap-space-lg items-center text-center lg:text-left">
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed font-bold">CAC: 8075036</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed opacity-90">Incorporated 14 Nov 2024</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed font-bold">Two Pillars</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed opacity-90">Relief &amp; Sustainable Empowerment</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed font-bold">Zero Tolerance</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed opacity-90">For Misappropriation &amp; Waste</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-secondary-fixed font-bold">Global Reach</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed opacity-90">Local Roots with Diaspora Alliances</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. TWO-PILLAR PHILOSOPHY & ABOUT SUMMARY -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface" id="who-we-are">
+<div class="max-w-container-max mx-auto space-y-space-3xl">
+<!-- Section Header -->
+<div class="max-w-3xl space-y-space-sm">
+<div class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md uppercase tracking-wider font-bold">
+<span class="w-6 h-0.5 bg-secondary"></span>
+<span class="">Our Guiding Philosophy</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+          Who We Are — <span class="italic font-normal">Dignity Through Compassion</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          True charity goes beyond providing short-term handouts. We build sustainable pathways that allow people to recover their self-esteem, master valuable vocations, provide for their households, and step proudly into independence.
+        </p>
+</div>
+<!-- The Dual-Pillar Framework Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<!-- Pillar 1: Relief -->
+<div class="bg-surface-container-low rounded-2xl p-space-2xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-lg">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="w-14 h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[28px]">healing</span>
+</span>
+<span class="font-headline-sm text-headline-sm text-primary opacity-30 font-bold">PILLAR 01</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Relief: Immediate Compassionate Aid</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              When crisis strikes or poverty deepens, survival cannot wait. We offer fast, unconditional, and respectful emergency relief to keep families sheltered, nourished, and physically protected.
+            </p>
+<ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+<span class="">Emergency food baskets with high-nutrition staples (rice, beans, oil).</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+<span class="">Sanitary supplies, clean drinking water access, and clothing distribution.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+<span class="">Rapid hardship medical subsidies and maternal infant support packs.</span>
+</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary font-bold hover:text-secondary transition-colors" href="#programmes">
+<span class="">View Relief Actions</span>
+<span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Pillar 2: Empowerment -->
+<div class="bg-primary text-on-primary rounded-2xl p-space-2xl shadow-md hover:shadow-lg transition-all flex flex-col justify-between space-y-space-lg">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="w-14 h-14 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[28px]">trending_up</span>
+</span>
+<span class="font-headline-sm text-headline-sm text-secondary-fixed opacity-40 font-bold">PILLAR 02</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-secondary-fixed">Empowerment: Sustainable Self-Reliance</h3>
+<p class="font-body-md text-body-md text-tertiary-fixed leading-relaxed">
+              Dignity takes root when people hold the tools to write their own future. We unlock economic potential through structured training, capital assistance, mentorship, and life skill development.
+            </p>
+<ul class="space-y-space-xs font-body-sm text-body-sm text-primary-fixed">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px] mt-0.5">check_circle</span>
+<span class="">Vocational skills training (tailoring, artisan crafts, food processing).</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px] mt-0.5">check_circle</span>
+<span class="">Micro-seed grants and startup inventory for single mothers and widows.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px] mt-0.5">check_circle</span>
+<span class="">Educational sponsorships and basic financial literacy workshops.</span>
+</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-secondary-fixed font-bold hover:text-white transition-colors" href="#programmes">
+<span class="">View Empowerment Programs</span>
+<span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. SPECIAL SPOTLIGHT: OUR WORK WITH WIDOWS -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface-container">
+<div class="max-w-container-max mx-auto">
+<div class="bg-surface-container-lowest rounded-3xl p-space-xl lg:p-space-3xl shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<!-- Left: Impact Story & Philosophy -->
+<div class="lg:col-span-7 space-y-space-md">
+<div class="inline-flex items-center gap-2 bg-secondary-container/20 text-secondary px-3 py-1 rounded-full font-label-sm text-label-sm font-bold tracking-wider uppercase">
+<span class="material-symbols-outlined text-[16px]">shield_with_heart</span>
+            Dedicated Initiative
+          </div>
+<h2 class="font-headline-lg text-headline-lg text-primary leading-tight">
+            Standing With Widows: <br>
+<span class="italic text-secondary font-normal">Every Woman Deserves Dignity.</span>
+</h2>
+<blockquote class="font-headline-md text-headline-sm italic text-on-surface border-l-4 border-secondary pl-space-md py-1">
+            “Every widow has a story. Every widow deserves dignity. Every widow deserves hope.”
+          </blockquote>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            In many communities, losing a spouse does not only mean the tragic loss of a partner—it frequently triggers severe economic disenfranchisement, eviction, debt burden, and social stigma. Widows are left solely responsible for children with zero safety net.
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-1">
+<span class="material-symbols-outlined text-primary text-[24px]">real_estate_agent</span>
+<h4 class="font-title-md text-title-md text-primary">Livelihood Toolkits</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sewing machines, grinding mills, and petty trade stock to re-establish stable income.</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-1">
+<span class="material-symbols-outlined text-primary text-[24px]">psychology</span>
+<h4 class="font-title-md text-title-md text-primary">Counseling &amp; Legal Care</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Trauma counseling, grief support circles, and rights advocacy against harmful practices.</p>
+</div>
+</div>
+<div class="pt-space-sm flex flex-wrap items-center gap-space-md">
+<a class="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-container font-label-lg text-label-lg font-bold px-space-lg py-3 rounded-lg shadow-sm transition-all" href="#quick-giving">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+<span class="">Support Widow Empowerment Fund</span>
+</a>
+<span class="text-label-sm text-on-surface-variant">Over 380 widows supported across Nigeria.</span>
+</div>
+</div>
+<!-- Right: Photographic Spotlight with Visual Dignity -->
+<div class="lg:col-span-5 relative">
+<div class="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5] bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Dignified African mother and widow smiling warmly while displaying handmade woven textiles in a brightly lit, joyful artisan cooperative setting. Natural sunlight accents her purple attire and golden accessories with serene respect and elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGTGiAn7nOEQ2fgrhhMrnORca-SnlTwwU88W5_ayR6ydNVNUaqihMJ37m76hJ6PMZ-LafywLJszJHtMHYqdVWNfcZQHjnWiRi3SfzcBjvk3KMKrLPWZ3E_BCHykTf-iCTCLTkVoMF6imcVIIPWrrVAuPt15NeljAA57hqSzZ3sGjpJdI6id67oJ5k6YtXf1Ku1omSB1uphmDxHMZ8jjfunHEe8E44W1tXGPwKa2XX13x5fPIIL8wZh">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 text-on-primary space-y-1">
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                Vocational Cohort 2024
+              </span>
+<p class="font-headline-sm text-headline-sm leading-snug">
+                “Today, I can pay school fees for my three children with my own hands.”
+              </p>
+<p class="font-label-sm text-label-sm text-secondary-fixed">— Mama Blessing, Tailoring Graduate</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. WHO WE SUPPORT (5 Interactive Pillars) -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface">
+<div class="max-w-container-max mx-auto space-y-space-3xl">
+<div class="text-center max-w-2xl mx-auto space-y-space-xs">
+<span class="text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">Targeted Compassion</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Who We Stand With</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          We identify and assist those most vulnerable to structural destitution, focusing our resources where intervention creates the most profound human turnaround.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Beneficiary 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md group">
+<div class="space-y-space-xs">
+<span class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">diversity_1</span>
+</span>
+<h3 class="font-title-lg text-title-lg text-primary pt-2">Widows &amp; Women</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vocational apprenticeships, micro-trade inventory grants, and family protection programs.</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="">Learn more</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<!-- Beneficiary 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md group">
+<div class="space-y-space-xs">
+<span class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</span>
+<h3 class="font-title-lg text-title-lg text-primary pt-2">Children &amp; Youth</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">School supplies, tuition aid, literacy bootcamps, and safe learning environment support.</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="">Learn more</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<!-- Beneficiary 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md group">
+<div class="space-y-space-xs">
+<span class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">cottage</span>
+</span>
+<h3 class="font-title-lg text-title-lg text-primary pt-2">Families in Hardship</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Emergency nutritional parcels, basic health subsides, and catastrophic hardship assistance.</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="">Learn more</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<!-- Beneficiary 4 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md group">
+<div class="space-y-space-xs">
+<span class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">health_and_safety</span>
+</span>
+<h3 class="font-title-lg text-title-lg text-primary pt-2">Vulnerable Persons</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The elderly, persons with disabilities, and individuals requiring specialized care guidance.</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="">Learn more</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<!-- Beneficiary 5 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md group">
+<div class="space-y-space-xs">
+<span class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">public</span>
+</span>
+<h3 class="font-title-lg text-title-lg text-primary pt-2">Grassroots Areas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Community-driven sanitation, potable water access, and capacity building for self-governance.</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="">Learn more</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. OUR 6 FLAGSHIP PROGRAMMES -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface-container-low" id="programmes">
+<div class="max-w-container-max mx-auto space-y-space-3xl">
+<!-- Section Header with Meta Subtitle -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-2xl space-y-space-xs">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="">Sustainable Intervention</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+            Our Programmes — Turning Compassion Into Action
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Our initiatives develop iteratively according to verified field assessments, vetted grassroots community demand, and rigorous partner collaboration.
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<a class="bg-primary hover:bg-primary-container text-on-primary px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-bold transition-colors" href="#quick-giving">
+            Fund a Specific Programme
+          </a>
+</div>
+</div>
+<!-- 6 Programme Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Programme 1 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Vibrant group of African women gathered at a vocational workshop learning sewing and apparel craftsmanship, captured in bright natural light with focused smiling expressions and colorful fabrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbEcZViOc_9pLeKrvRBF6d9Qi7OuajGIiJq3SY57k10Sak64C9Bo-iyd307gowRakRJw0C6dJBhV9FfjYWWm9TGHu0LwdUEP_TslRmzldwTF7JN7fbuldy_xhRLbWbAeXG0_bB7RE4lKIN3BPk7kdg02kU6yt4scewYYyq2AKzmNYhXa1TICGdgVldf_SPNLNDKzoIq-VKee02CJLfQvOTYLLobNtNuRRDn0rMlpCFHIWKP7-WiuiW">
+<span class="absolute top-3 left-3 bg-primary/90 text-on-primary px-2.5 py-1 rounded text-label-sm font-semibold">Priority Initiative</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Widow Support Programme</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Direct food supply packages, protective clothing, micro-grants for trade startup, and confidential emotional grief counseling circles.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Relief &amp; Sustainable Life</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Sponsor a Widow →</a>
+</div>
+</div>
+</div>
+<!-- Programme 2 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Nigerian elementary school students wearing neat uniforms in a sunny community classroom, holding brand new notebooks and backpacks with happy optimistic smiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOHEuQmc827O5LQ2NMSB7_mMGijOA0nGUxnLle712Y1JskRTx4_Y8ixefQ8zjfy1_HxU55NsSZphQQnsOsIJTx4bE1blZ7nz6Sx9s_p9XdmpI89YnCUxTei6ioIx3LQaklu9FKUtNEXnP4K1CiwqpKaJqd6XjuYjEjxYnByXBUVEPEn7EYPAjhgYduWc0VRr6mN9o-B6kj4hqjlIIlvCtXsUeD66zQrS6sA938jUYYy-MkKlEjMvuz">
+<span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded text-label-sm font-bold">Youth Outreach</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Child Support &amp; Education</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Back-to-school kits, customized learning uniforms, tuition subsidies for impoverished orphans, and safe weekend after-school mentoring.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Education &amp; Literacy</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Support a Child →</a>
+</div>
+</div>
+</div>
+<!-- Programme 3 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="African female entrepreneur proudly operating a micro agricultural grocery market stall with neatly arranged fresh produce, smiling under clear morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC14MtCwaooQBO2v5v27JeXGS991ARhVCmJJg0IFKVg4Hzxj83bvpwQwMOwy0NfjJOSTJucTbEgMCUjEX-XFSxbGUsdoApj8dbES-HXFaOjo0B8iZ3a3WBoIr151_XUc-KebcAkwxxVD9625HBqQOvKJbUUrj2adMHX91vh5NXTK2DJoPX80CbEcFM0AnLxGHTu7rxcEwmusuEzIJEqmSp4U1fXgSQP0UiAior7wVAAg7kSgffj-WyS">
+<span class="absolute top-3 left-3 bg-surface-tint text-on-primary px-2.5 py-1 rounded text-label-sm font-semibold">Economic Freedom</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Women Economic Empowerment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Artisan vocational development, modern tailoring workshops, poultry/crop small-scale agribusiness training, and micro-finance literacy.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Vocational Growth</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Fund a Business →</a>
+</div>
+</div>
+</div>
+<!-- Programme 4 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Charity field volunteers handing boxed food relief bags containing rice, grains, and clean cooking oil to community members in an orderly outdoor distribution station." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf56WNZdm5JO2eO4KjG-cssxFpjVBBbUkordVXTlQtlopVHwrJY9SSIPMsscYYjULsOkEmWWqiqKxYPiE2WtcgzXYNVQumceWDstOkvnP6HfnAcoJFhlB7sP9qXlTzL_iiGM5k7BBYHJDEkicM_Hw5R4xncS7BzYOEDEszn3y6fSxmTIr_ZM4vj9OSERwfsMrGqdtL0t3OI-3hYhvHhIRVrGsBSyIg6Q5kUXL4DM2RLd58mkI3h8t6">
+<span class="absolute top-3 left-3 bg-primary-container text-on-primary px-2.5 py-1 rounded text-label-sm font-semibold">Crisis Response</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Food &amp; Essential Relief</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Scheduled food distribution drives, clean water interventions, hygiene supply packages, and immediate assistance during emergency economic shocks.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Nutritional Safety</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Donate Food Kits →</a>
+</div>
+</div>
+</div>
+<!-- Programme 5 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Community health outreach worker in a sterile coat gently measuring blood pressure of an elderly grandmother seated under a shady village canopy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB96jT2QQ4Tpya8VQKLL6gcn-6sIGHz3Ub9lCYUrD-r-sTZkjmAFzGboZyWdWYyUnmdDyoz2QY17Kg6l91YVXVS315m8Dt7cEzFu9LvQFkJqsSXZwtGrBCtKlcLoWnoV2BGgd9wfjZiVG3ZSl3w0cm7_MsUzBS07wMvtufDcRNU6m3H4Mz9gwTParMOdeahilUbqbixWoMdePeCXZjhmGNpBjofLNLOUtE-QbwX0pLM3jAALqLKu83H">
+<span class="absolute top-3 left-3 bg-surface-container-highest text-on-surface-variant px-2.5 py-1 rounded text-label-sm font-semibold">Preventative Care</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Health &amp; Wellbeing Initiatives</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Preventative medical screenings, maternal wellness packs, hygiene workshops, and medical referrals for complex childhood conditions.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Community Health</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Sponsor Clinic Outreach →</a>
+</div>
+</div>
+</div>
+<!-- Programme 6 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+<div class="h-48 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Grassroots community assembly in Nigeria discussing development and local infrastructure improvements with respectful civic leaders under a pavilion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChEFN9tb_GoPRWeX9qbErJEqM-GyPQxRYOHL_pwrj54NKbzsIyPU-gLtdugMX88c5603m9G-U3iEj-a_jGdOK3prl03UIWgm5EYYXp_jYM6z-I2qViAG0VOLvbECOQS8GXQK182Pk7Xrh7VRihy17IT6QUZi8sSmNlriz-3VMLWqYoXiKxLbMjSrZYq8USmM0DrqMAMieawea_-yXS8MIFfr-7VhEKclOTGzxMFuO7zgjhhM3Q_s5q">
+<span class="absolute top-3 left-3 bg-secondary-fixed text-on-secondary-fixed font-bold px-2.5 py-1 rounded text-label-sm">Grassroots Build</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Community Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Cooperating with local village councils, elders, and leaders to create sustainable water stations, clean communal spaces, and youth centers.
+              </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-container-high">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Sustainable Infrastructure</span>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#quick-giving">Partner for Scale →</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. INTERNATIONAL VISION & GLOBAL ALLIANCES -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-primary text-on-primary relative overflow-hidden">
+<div class="max-w-container-max mx-auto space-y-space-2xl relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<div class="lg:col-span-7 space-y-space-md">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm font-bold tracking-wider uppercase inline-block">
+            Global Vision
+          </span>
+<h2 class="font-headline-lg text-headline-lg text-surface-bright leading-tight">
+            Local Compassion. <br>
+<span class="italic text-secondary-fixed font-normal">Global Vision and Alliances.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-tertiary-fixed leading-relaxed">
+            While <strong>LUCIANA-REV CHARITY FOUNDATION</strong> is proudly rooted and legally incorporated in Nigeria, our vision is unconfined by national borders. We actively cultivate strategic alliances with international charitable bodies, diaspora networks, churches, and corporate partners across the United Kingdom, North America, and mainland Europe.
+          </p>
+<div class="pt-space-xs flex flex-wrap items-center gap-space-md"><a class="inline-flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold px-space-xl py-3.5 rounded-lg shadow-md transition-all transform hover:-translate-y-0.5" href="#programmes"><span class="material-symbols-outlined text-[20px]">explore</span><span class="">Explore Our Programmes</span></a><a class="inline-flex items-center gap-space-xs bg-surface-container hover:bg-surface-variant text-primary font-label-lg text-label-lg font-bold px-space-lg py-3.5 rounded-lg shadow-sm transition-all" href="#who-we-are"><span class="material-symbols-outlined text-[20px]">auto_stories</span><span class="">Our Mission</span></a><a class="inline-flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-lg text-label-lg font-bold px-space-lg py-3.5 rounded-lg transition-all" href="#volunteer"><span class="material-symbols-outlined text-[20px]">volunteer_activism</span><span class="">Get Involved</span></a><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-secondary hover:text-primary transition-colors font-bold px-space-xs py-2 group" href="#volunteer"><span class="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">favorite</span><span class="">Support Our Cause</span></a></div>
+</div>
+<!-- Partnership Ecosystem Matrix -->
+<div class="lg:col-span-5 bg-surface-container-lowest/10 backdrop-blur-md rounded-2xl p-space-xl space-y-space-md">
+<h4 class="font-title-lg text-title-lg text-secondary-fixed flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="">Collaboration Vectors</span>
+</h4>
+<div class="space-y-space-xs font-body-sm text-body-sm text-surface-bright">
+<div class="bg-primary-container/80 p-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">public</span>
+<div>
+<strong class="block text-white">International NGOs &amp; Foundations</strong>
+<span class="text-tertiary-fixed text-label-sm">Co-funding joint interventions and field deployment.</span>
+</div>
+</div>
+<div class="bg-primary-container/80 p-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">church</span>
+<div>
+<strong class="block text-white">Churches &amp; Faith Bodies Worldwide</strong>
+<span class="text-tertiary-fixed text-label-sm">Tithing mission support, annual relief appeals.</span>
+</div>
+</div>
+<div class="bg-primary-container/80 p-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">flight_takeoff</span>
+<div>
+<strong class="block text-white">Diaspora Giving Networks</strong>
+<span class="text-tertiary-fixed text-label-sm">Connecting Nigerian expats back to direct hometown impact.</span>
+</div>
+</div>
+<div class="bg-primary-container/80 p-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">business_center</span>
+<div>
+<strong class="block text-white">Corporate CSR Initiatives</strong>
+<span class="text-tertiary-fixed text-label-sm">Measurable corporate social responsibility campaigns.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. RADICAL TRANSPARENCY & FIELD ACCOUNTABILITY -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface">
+<div class="max-w-container-max mx-auto space-y-space-2xl">
+<div class="bg-surface-container rounded-3xl p-space-xl lg:p-space-3xl shadow-sm space-y-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-8 space-y-space-sm">
+<div class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="">Our Ironclad Guarantee</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Strict Transparency &amp; Verified Impact
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              We uphold an unshakeable ethical code: <strong class="text-on-surface">We will never publish made-up numbers or fictitious claims.</strong> Every statistic, recipient record, and expenditure report published by LUCIANA-REV Charity Foundation is backed by logged field verification, photo registries, and open ledger accountability.
+            </p>
+</div>
+<!-- Accountability Badge / Institutional Seal -->
+<div class="lg:col-span-4 flex justify-center">
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-md text-center space-y-2 max-w-xs w-full">
+<span class="w-16 h-16 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-[32px]">balance</span>
+</span>
+<h4 class="font-title-lg text-title-lg text-primary">Field-Audited Aid</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Independent fiduciary oversight and verifiable receipt protocols for all donors.</p>
+<span class="inline-block font-label-sm text-label-sm text-primary font-bold bg-surface-container px-3 py-1 rounded-full">
+                Audit Year: 2024/2025
+              </span>
+</div>
+</div>
+</div>
+<!-- 3 Accountability Standards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-md border-t border-outline-variant/30">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block">Standard 01</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Documented Dispatches</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Every food sack, school uniform, and business grant is documented with beneficiary receipts and field photographic evidence.</p>
+</div>
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block">Standard 02</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Consensual Dignity Policy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We safeguard individual privacy and human honor. Beneficiary images are taken with voluntary, informed consent and respectful framing.</p>
+</div>
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block">Standard 03</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Donor Utilization Reports</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monthly and quarterly breakdowns detailing exact percentage allocation to program delivery versus lean administrative costs.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. STORIES OF HOPE & BENEFICIARY UPDATES -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface-container-low">
+<div class="max-w-container-max mx-auto space-y-space-3xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-2xl space-y-space-xs">
+<span class="text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">Documented Lives Changed</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Stories of Hope &amp; Recent Field Updates</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Read authentic reports directly from the communities where your generosity is transforming everyday lives.
+          </p>
+</div>
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-secondary font-bold" href="#gallery">
+<span class="">Read All Field Dispatches</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Story 1 -->
+<article class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-52 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of an African woman smiling joyfully sitting beside a sewing machine with bright patterned kitenge fabric in an organized bright room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5qPSzOy-tL9ZOqNsjI5f5mHVU5byTbNQEHNxMQS7akSgqlQMAVX1dvR-zJFW_M2VqQrotL_siZVthLPEWW8zDpkx0-Z68eprUZwy2TbGX6WJ4POpoKbIgKiF5Iq01DzehTLm7dAcBLQBBPs_uKuUzCb2jS62CWt1WdZZ8C4YWtKJnM16LKyfjfq7EKkSB32Mtlzw6k1Tr7yaUD0qWFuHgzh057zveF2kZIgfiq4nQPoTHtfQ0Wchc">
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-sm text-primary px-2.5 py-1 rounded text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+              Verified Beneficiary Story
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<span class="text-label-sm text-on-surface-variant">Livelihood • 4 Min Read</span>
+<h3 class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors leading-snug">
+                Grace’s Journey: From Grief to Running Her Own Tailoring Workshop
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                After the sudden passing of her husband, Grace had no income to feed her four children. Through our Widow Vocational Track and a micro-equipment grant, she now trains three younger apprentices.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary font-bold inline-flex items-center gap-1 hover:text-secondary" href="#quick-giving">
+<span class="">Read Grace's Full Story</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Story 2 -->
+<article class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-52 relative">
+<img class="w-full h-full object-cover" data-alt="Three joyful school children in rural Nigeria holding new backpacks and textbook packages outdoors in front of a community school building." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByfGzwD0guVwPqgFauuIUcuGkgPtuU-vZdMhgksMI6ETbr0i2VnqtyaVI9Ltl4IFPpYc2JIzduwGEabuK6b2g6Wo-GPvsYaqeFSHaRitF32FLQ5Y3OO4kIypPB4JXZp-Sh2dLoS5kTHxXRdMjCRpvjDtWywcP2wwxzbTILBIbmtDjogw1fFK8e4kgDl1qHB_XT5_PM2SLv4E5QeDHfnj86hb6DSgR7kNvV0XOhUdCl9zjME8dnnoDp">
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-sm text-primary px-2.5 py-1 rounded text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+              Verified Beneficiary Story
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<span class="text-label-sm text-on-surface-variant">Education • 3 Min Read</span>
+<h3 class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors leading-snug">
+                Equipping 120 Children with School Starter Kits in Rural Outreaches
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                No child should miss classroom education due to lack of an exercise book or uniform. Our team distributed complete back-to-school kits across 4 primary schools this term.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary font-bold inline-flex items-center gap-1 hover:text-secondary" href="#quick-giving">
+<span class="">Read School Report</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Story 3 -->
+<article class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-52 relative">
+<img class="w-full h-full object-cover" data-alt="Community nutrition drive with organized stacking of nutrient-rich staple goods and volunteers happily coordinating distribution with local mothers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQS7X90WVK0jYpVM-muPQLJBqC1ydwHQndPNuP7lpRR_2vKdVPbrza7BOpxamBpkuNIBEZmOs4-nHxif7O9LbRY__sstqtWFHfjGrDn-2SozPdTICknB8sOhBtJlYVTpKd7WW3D-qMCK59IW88MeLay9hWEu1CjqrBg4fnxUwcGqtX0EZ9cG6aYPd-Uay9H7G_H9LpxzA1HOHLBLx-oKtioSkle_MmgCA4Ya6Vb7G1UGJYJJBlhaGr">
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-sm text-primary px-2.5 py-1 rounded text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+              Verified Beneficiary Story
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<span class="text-label-sm text-on-surface-variant">Relief Drive • 3 Min Read</span>
+<h3 class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors leading-snug">
+                Community Food Drive: Delivering 250 Essential Nutrition Packs
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                To combat recent food inflation pressure, our emergency logistics team conducted a targeted relief outreach providing dry groceries to vulnerable households in deep hardship.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary font-bold inline-flex items-center gap-1 hover:text-secondary" href="#quick-giving">
+<span class="">View Outreach Metrics</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 9. MEDIA & PHOTO GALLERY PREVIEW -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface" id="gallery">
+<div class="max-w-container-max mx-auto space-y-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="space-y-space-xs max-w-xl">
+<span class="text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">Field Transparency</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Media &amp; Field Photography</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A dignified, candid record of our community interventions, educational sponsorships, and vocational seminars.
+          </p>
+</div>
+<button class="bg-surface-container text-primary font-label-lg text-label-lg font-bold px-space-lg py-2.5 rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+<span class="">View Full Media Gallery</span>
+</button>
+</div>
+<!-- Bento-style photo mosaic -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="relative rounded-xl overflow-hidden aspect-square group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Volunteer distributing warm food parcel and clean drinking bottles to a thankful mother in a rural settlement with respectful smiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz1Emv9e5TG_ZjjKsT2VmmBYQu14gz_ZRlNOnntrmT2pLGND36FUF30M_v-24Tgkrcf1CVVHvuf4bypkPz4l0E59Pju7V4-bws5bi2VcWy38JW4Vd8KhUXEUwSiQN91TSAc4UygHxOr12yPcHeo_Gku9YhzflX_tXwKMBOOuJHgMLTIq8N-X14j-qANYluxo7tSzLvMkrYbRE_EPILV_OmNxRPLcgQPN1DIoSZV5dW9KMEX3q4ozLs">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-on-primary font-label-sm text-label-sm font-semibold">Abuja Outreach: Food Relief Drive</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-square group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Young Nigerian girl in school uniform smiling broadly holding a new math textbook with colorful bookmarks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlzpprtUdrI5DmD32UddCZqu-tHkk2W_1abjdTVr3RMRpzMlJ4h35FgR8BpwOi1oPx7QnulkVLMTqnTGHxqAmxX1-E5-9ynhRzMt_TWzzVKt-1xqFOyiFNAUgM62c4H71tsNJxtMECOIdxTbRFobIUgWAOzrwFU-5CwW0esvy6NlE1fCw4VmVQKjP4OGbByn4e5HaShkeP_848HkItTthFPaJFVRF2bk8lTCI5bKJe__wDgx_2UAf2">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-on-primary font-label-sm text-label-sm font-semibold">Kaduna Educational Scholarship Day</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-square group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Hands of two women together stitching vibrant ankara fabrics on a manual sewing machine during a vocational training course." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY7nUEScf1If_Y7WqqsMRMF4u5S1OLzpfMY9P3tOTP4JSbXxXP8iKUvoiwod3h6hRMDvMePYYk9v4zAN5fY0Q_MqFV19RVEBx9Ughf6kseqikbRJI8y6FHnTCjlxpWU7-3UiwcRozDWITvL84gIetoli1Sn6z4pAEFMWxW7gdyDs0YqSQsFrZT9G_uEYBzcp-z_mbz_maoGz_87Dn5MFBdkR4DhCig8Cdjgj7YzPoiq4RhJ37Uveat">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-on-primary font-label-sm text-label-sm font-semibold">Lagos Widow Skills Workshop</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-square group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Group of dedicated community volunteers in branded foundation vests gathered in a circle listening to team leads before field distribution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc9ZI1G3AzrnPSZgefDDijQfxGlTVjA-OZiEhOh5DtnxCETKPNmnQNUHZz30Bk5iazUHn9p4C2kckN4C1s3JyJSMWuWrvaYllIQDZH1iJqHQKdfScPexzVspfprA4JyzE7VXBRE8b_jYuJ1G815uhj9K3G2z9fQWGKycXCeE4QWDcWOV4rt4UucSdo1WMJNXtZvFqg9nh9YEXwB6jGhxfwJ1fbCxjQiDV1yZIdZc-qXWJRF4F9HyRl">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-on-primary font-label-sm text-label-sm font-semibold">Volunteer Briefing &amp; Field Protocols</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. FREQUENTLY ASKED QUESTIONS (Accordion) -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface-container-low">
+<div class="max-w-3xl mx-auto space-y-space-2xl">
+<div class="text-center space-y-space-xs">
+<span class="text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">Clarity &amp; Confidence</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Frequently Asked Questions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Everything you need to know about our legal status, donation stewardship, and how we operate on the ground.
+        </p>
+</div>
+<div class="space-y-space-sm" id="faq-accordion">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left font-title-lg text-title-lg text-primary" type="button">
+<span class="">Where is the foundation legally registered and based?</span>
+<span class="material-symbols-outlined text-[20px] text-secondary transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg hidden font-body-md text-body-md text-on-surface-variant">
+            LUCIANA-REV CHARITY FOUNDATION is a fully incorporated non-governmental organization registered with the Corporate Affairs Commission (CAC) of the Federal Republic of Nigeria under Registration Number <strong>CAC/IT/NO: 8075036</strong> (Certified November 14, 2024), with Tax Identification Number <strong>32456430-0001</strong>. We operate field projects across Nigeria while maintaining global partnership channels.
+          </div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left font-title-lg text-title-lg text-primary" type="button">
+<span class="">How do you select widows and beneficiaries for assistance?</span>
+<span class="material-symbols-outlined text-[20px] text-secondary transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg hidden font-body-md text-body-md text-on-surface-variant">
+            Our selection process is rigorous, humane, and dignity-first. We collaborate directly with verified local community elders, women’s leaders, and neighborhood coordinators to assess vulnerability factors (such as loss of primary earner, number of dependent minors, physical health, and current living conditions) to ensure help goes where it is needed most.
+          </div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left font-title-lg text-title-lg text-primary" type="button">
+<span class="">Can international donors or diaspora Nigerians contribute?</span>
+<span class="material-symbols-outlined text-[20px] text-secondary transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg hidden font-body-md text-body-md text-on-surface-variant">
+            Yes, absolutely. We support direct international transfers, USD/GBP wire contributions, credit cards, and secure online donor portals. Furthermore, foreign philanthropic foundations and faith organizations can partner with us on multi-year program grants with dedicated tracking reports.
+          </div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left font-title-lg text-title-lg text-primary" type="button">
+<span class="">How can I register as a volunteer or field partner?</span>
+<span class="material-symbols-outlined text-[20px] text-secondary transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg hidden font-body-md text-body-md text-on-surface-variant">
+            We welcome committed medical professionals, educators, vocational instructors, project coordinators, and passionate humanitarians. Click on "Become a Volunteer" in our top bar or submit a request through our volunteer form below to undergo safeguarding orientation.
+          </div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left font-title-lg text-title-lg text-primary" type="button">
+<span class="">How do you maintain financial accountability and zero misappropriation?</span>
+<span class="material-symbols-outlined text-[20px] text-secondary transition-transform faq-icon">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg hidden font-body-md text-body-md text-on-surface-variant">
+            Every donation is logged into an audited non-profit accounting pipeline. We operate dual-authorization fund releases, purchase verified bulk provisions at wholesale discounts, issue digitized dispatch receipts, and conduct unannounced field audits to ensure zero tolerance for waste or misappropriation.
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. BECOME A VOLUNTEER (INTERACTIVE SIGNUP) -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-surface" id="volunteer">
+<div class="max-w-container-max mx-auto">
+<div class="bg-primary text-on-primary rounded-3xl p-space-xl lg:p-space-3xl shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+<div class="lg:col-span-6 space-y-space-md">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-wider inline-block">
+            Join the Movement
+          </span>
+<h2 class="font-headline-lg text-headline-lg text-surface-bright leading-tight">
+            Become a Beacon of Hope. <br>
+<span class="italic text-secondary-fixed font-normal">Volunteer With Us.</span>
+</h2>
+<p class="font-body-md text-body-md text-tertiary-fixed leading-relaxed">
+            Whether you have administrative talents, medical experience, educational passion, or simply a compassionate heart willing to lift others, LUCIANA-REV Charity Foundation welcomes you to our field family.
+          </p>
+<div class="space-y-space-xs font-body-sm text-body-sm text-surface-bright pt-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">verified</span>
+<span class="">Full orientation and accredited non-profit volunteering certificate.</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">security</span>
+<span class="">Complete safeguarding, child protection, and ethics training.</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">group</span>
+<span class="">Active nationwide chapters in Abuja, Lagos, and surrounding states.</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 bg-surface-container-lowest text-on-surface rounded-2xl p-space-xl shadow-md">
+<form class="space-y-space-md" id="volunteer-form">
+<h4 class="font-title-lg text-title-lg text-primary">Volunteer Interest Application</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-semibold mb-1">Full Name *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface border-none text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="e.g. Chisom Okonkwo" required="" type="text">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-semibold mb-1">Email Address *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface border-none text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="name@domain.com" required="" type="email">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-semibold mb-1">Phone Number (WhatsApp) *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface border-none text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="+234 80..." required="" type="tel">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-semibold mb-1">Primary Area of Interest</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface border-none text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary shadow-sm">
+<option>Widow Empowerment &amp; Training</option>
+<option>Child Education &amp; Mentorship</option>
+<option>Relief Food Distribution</option>
+<option>Healthcare &amp; Community Clinic</option>
+<option>Media, Photography &amp; Storytelling</option>
+<option>General Support / Wherever Needed</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-semibold mb-1">Location / City of Residence</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface border-none text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="e.g. Abuja, Lagos, Port Harcourt, or Overseas" type="text">
+</div>
+<button class="w-full py-3 bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-container rounded-lg font-label-lg text-label-lg font-bold shadow-sm transition-all" type="submit">
+              Submit Volunteer Application
+            </button>
+<p class="text-center font-label-sm text-label-sm text-secondary font-semibold hidden" id="form-feedback">
+              Thank you! Our volunteer coordinator will contact you within 48 hours.
+            </p>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- 12. FINAL HIGH-IMPACT CALL TO ACTION -->
+<section class="w-full py-space-4xl px-gutter-desktop bg-gradient-to-br from-primary-container via-primary to-tertiary-container text-on-primary text-center relative overflow-hidden">
+<!-- Atmospheric subtle ring background -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<div class="w-[36rem] h-[36rem] rounded-full border border-secondary-fixed animate-ping"></div>
+</div>
+<div class="max-w-3xl mx-auto space-y-space-lg relative z-10">
+<span class="material-symbols-outlined text-[48px] text-secondary-container mx-auto" style="font-variation-settings: 'FILL' 1;">
+        volunteer_activism
+      </span>
+<blockquote class="font-headline-lg text-headline-lg sm:text-headline-display text-white leading-tight">
+        “You are not forgotten. There is hope. Together, we can make a difference.”
+      </blockquote>
+<p class="font-body-lg text-body-lg text-tertiary-fixed max-w-xl mx-auto leading-relaxed">
+        Stand with us today. Your generous support provides life-saving relief, restores broken hearts, and builds sustainable pathways out of poverty.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-space-md pt-space-xs">
+<a class="bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-container font-label-lg text-label-lg font-bold px-space-2xl py-4 rounded-lg shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2" href="#quick-giving">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="">MAKE A LIFE-CHANGING DONATION</span>
+</a>
+<a class="bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 text-white font-label-lg text-label-lg font-bold px-space-xl py-4 rounded-lg backdrop-blur-md transition-all" href="#volunteer">
+          Join As A Volunteer
+        </a>
+</div>
+<div class="pt-space-md text-label-sm text-label-sm text-tertiary-fixed flex flex-wrap items-center justify-center gap-space-md">
+<span class="">CAC/IT/NO: 8075036</span>
+<span class="">•</span>
+<span class="">TIN: 32456430-0001</span>
+<span class="">•</span>
+<span class="">Official Inquiries: <a class="underline hover:text-white" href="mailto:info@lucianarevfoundation.org">info@lucianarevfoundation.org</a></span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // 1. Interactive Donation Amount Selector & Impact Text Sync
+    const amountButtons = document.querySelectorAll('#amount-grid .amt-btn');
+    const impactText = document.getElementById('impact-description');
+    const donateBtnLabel = document.getElementById('donate-btn-label');
+    const customWrap = document.getElementById('custom-amount-wrap');
+    const customInput = document.getElementById('custom-amount-input');
+    const freqButtons = document.querySelectorAll('#frequency-toggle .freq-btn');
+    let currentFrequency = 'One-Time';
+    let currentAmountFormatted = '₦10,000';
+
+    function updateButtonLabel() {
+      if (donateBtnLabel) {
+        donateBtnLabel.textContent = `PROCEED WITH ${currentAmountFormatted} ${currentFrequency.toUpperCase()} GIFT`;
+      }
+    }
+
+    amountButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'active-amount');
+          b.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+        });
+
+        btn.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'active-amount');
+
+        const amt = btn.getAttribute('data-amount');
+        const impact = btn.getAttribute('data-impact');
+
+        if (amt === 'custom') {
+          customWrap.classList.remove('hidden');
+          currentAmountFormatted = customInput.value ? `₦${Number(customInput.value).toLocaleString()}` : 'CUSTOM';
+          impactText.textContent = impact;
+          if (customInput) customInput.focus();
+        } else {
+          customWrap.classList.add('hidden');
+          currentAmountFormatted = `₦${Number(amt).toLocaleString()}`;
+          impactText.textContent = impact;
+        }
+        updateButtonLabel();
+      });
+    });
+
+    if (customInput) {
+      customInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val && Number(val) > 0) {
+          currentAmountFormatted = `₦${Number(val).toLocaleString()}`;
+          impactText.textContent = `Your custom donation of ₦${Number(val).toLocaleString()} will be transparently audited and allocated directly to ongoing field operations.`;
+        } else {
+          currentAmountFormatted = 'CUSTOM';
+        }
+        updateButtonLabel();
+      });
+    }
+
+    freqButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        freqButtons.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+        btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        currentFrequency = btn.getAttribute('data-freq') === 'monthly' ? 'Monthly' : 'One-Time';
+        updateButtonLabel();
+      });
+    });
+
+    // Proceed donation button simulation
+    const proceedBtn = document.getElementById('proceed-donation-btn');
+    if (proceedBtn) {
+      proceedBtn.addEventListener('click', () => {
+        alert(`Thank you for your generous intention! You are donating ${currentAmountFormatted} (${currentFrequency}). You will be redirected to the secure official bank / CAC-verified settlement portal.`);
+      });
+    }
+
+    // 2. FAQ Accordion Toggle
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.faq-icon');
+        const isHidden = content.classList.contains('hidden');
+
+        // Close all
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+        if (isHidden) {
+          content.classList.remove('hidden');
+          if (icon) icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // 3. Volunteer form simulated submission
+    const vForm = document.getElementById('volunteer-form');
+    const feedback = document.getElementById('form-feedback');
+    if (vForm) {
+      vForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (feedback) feedback.classList.remove('hidden');
+        vForm.reset();
+      });
+    }
+  })();
+</script></main><footer class="w-full bg-surface-container-low text-on-surface pt-space-3xl pb-space-xl shadow-[0_-1px_8px_rgba(0,0,0,0.03)]"><div class="max-w-container-max mx-auto px-gutter-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-2xl pb-space-2xl"><div class="lg:col-span-4 space-y-space-md"><div class="flex items-center gap-space-sm"><img alt="LUCIANA-REV CHARITY FOUNDATION Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnfjKaDijYWMcrIwdPD_jIYXl0AHKns4FeG5b5XQDSGm7Nzokk_y8lAeqgPyoGTQMq-qsoMY_IBkOw6RsABjdqyGkLIkIMbQ7HxzO7pg3SGgitmhALBYN1rcO8iQ9a55AifbNW5w0ygjUQj1lURdqEEN6684NSffLc-C0MoouL8ioho9wuUiG7cMrEnd_537HoTe6WafOhrR-tLg0xQchCPvaFPjo4JyRsr9Q0T7uR7BUbQTObZiet"><span class="font-headline-md text-headline-md text-primary">LUCIANA-REV</span></div><p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">To provide compassionate support, empowerment and opportunities for vulnerable people and communities, helping individuals move from hardship towards hope, dignity and self-reliance.</p><div class="bg-surface-container rounded-xl p-space-md space-y-1.5"><div class="flex items-center gap-1.5 text-primary font-title-md text-title-md"><span class="material-symbols-outlined text-[18px] text-secondary">shield</span><span class="">CAC &amp; Institutional Governance</span></div><p class="text-label-sm font-label-sm text-on-surface-variant">Corporate Affairs Commission Nigeria Reg: <strong class="text-on-surface font-semibold">8075036</strong></p><p class="text-label-sm font-label-sm text-on-surface-variant">TIN: <strong class="text-on-surface font-semibold">32456430-0001</strong> | Certified: 14 Nov 2024</p></div></div><div class="lg:col-span-2 space-y-space-md"><h4 class="font-title-lg text-title-lg text-primary">Quick Links</h4><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li class=""><a class="hover:text-primary transition-colors" data-path="home" href="#">Home</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="who-we-support" href="#">Who We Support</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="our-programmes" href="#">Our Programmes</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="our-impact" href="#">Our Impact</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="news-and-stories" href="#">News &amp; Stories</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="gallery" href="#">Media Gallery</a></li></ul></div><div class="lg:col-span-2 space-y-space-md"><h4 class="font-title-lg text-title-lg text-primary">Get Involved</h4><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li class=""><a class="hover:text-primary transition-colors font-semibold text-secondary" data-path="donate-now" href="#">Donate Today</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="monthly-giving" href="#">Monthly Giving</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="become-a-volunteer" href="#">Become a Volunteer</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="corporate-and-faith-partnerships" href="#">Corporate &amp; Faith Partnerships</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="community-outreach" href="#">Community Outreach</a></li></ul></div><div class="lg:col-span-2 space-y-space-md"><h4 class="font-title-lg text-title-lg text-primary">Governance</h4><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li class=""><a class="hover:text-primary transition-colors" data-path="transparency-and-financial-accountability" href="#">Financial Transparency</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="safeguarding-policy" href="#">Safeguarding Policy</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="cookie-policy" href="#">Cookie Policy</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="accessibility-statement" href="#">Accessibility Statement</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="donation-and-refund-policy" href="#">Donation &amp; Refund Policy</a></li></ul></div><div class="lg:col-span-2 space-y-space-md"><h4 class="font-title-lg text-title-lg text-primary">Headquarters</h4><div class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><p class="flex items-start gap-1.5"><span class="material-symbols-outlined text-[17px] text-primary mt-0.5">location_on</span><span class="">Abuja / Lagos Corporate HQ, Nigeria</span></p><p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px] text-primary">mail</span><a class="hover:text-primary transition-colors truncate" href="mailto:contact@lucianarevfoundation.org">contact@lucianarevfoundation.org</a></p><p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px] text-primary">call</span><a class="hover:text-primary transition-colors" href="tel:2348005824262">+234 (0) 800-LUCIANA</a></p></div><div class="pt-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant block mb-2 font-medium">CONNECT WORLDWIDE</span><div class="flex items-center gap-2"><a aria-label="Public Updates" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[16px]">public</span></a><a aria-label="Photo Stream" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[16px]">photo_camera</span></a><a aria-label="Video Broadcasts" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[16px]">smart_display</span></a><a aria-label="Professional Network" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[16px]">work</span></a></div></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-label-sm font-label-sm text-on-surface-variant"><p class="">© 2025 LUCIANA-REV CHARITY FOUNDATION. All Rights Reserved. Together, we can make a difference.</p><p class="font-headline-sm text-[14px] italic text-primary-container">“You are not forgotten. There is hope.”</p></div></div></footer>
+
+</body></html>

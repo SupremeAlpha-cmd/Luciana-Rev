@@ -54,10 +54,10 @@ export default async function LegalPage({ params }: Props) {
               ) : null}
             </div>
           ))}
-          <p className="mt-12 border-t border-primary-100 pt-8">
+          <p className="mt-12 border-t border-border-base pt-8 dark:border-white/10">
             <Link
               href="/contact/"
-              className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2"
+              className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2 dark:text-gold-400 dark:hover:text-gold-300"
             >
               Questions about this policy? Contact us →
             </Link>
@@ -65,9 +65,9 @@ export default async function LegalPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-mist py-12">
+      <section className="border-t border-border-base bg-surface-alt py-12 dark:border-white/10">
         <div className="container-site">
-          <h2 className="mb-4 text-xs font-bold tracking-[0.18em] text-gold-600 uppercase">
+          <h2 className="mb-4 text-xs font-bold tracking-[0.18em] text-gold-700 uppercase dark:text-gold-400">
             Other policies
           </h2>
           <ul className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
@@ -77,7 +77,7 @@ export default async function LegalPage({ params }: Props) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2 transition-colors hover:text-primary-900"
+                    className="font-medium text-primary-800 underline decoration-gold-500 decoration-2 underline-offset-2 transition-colors hover:text-primary-950 dark:text-gold-400 dark:hover:text-gold-300"
                   >
                     {item.label}
                   </Link>

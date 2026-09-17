@@ -43,11 +43,11 @@ export default function PartnerPage() {
               impact.
             </p>
           </div>
-          <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 p-8 text-white sm:p-10">
+          <div className="flex flex-col justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-primary-800 to-primary-950 p-8 text-white elevation-2 sm:p-10">
             <h2 className="font-display text-2xl font-semibold">
               Let&apos;s talk
             </h2>
-            <p className="mt-3 text-white/80">
+            <p className="mt-3 text-white/90">
               If your organisation or church shares our commitment to
               supporting vulnerable communities, we would love to hear from
               you.
@@ -55,13 +55,13 @@ export default function PartnerPage() {
             <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 href="/contact/"
-                className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-primary-950 transition-colors hover:bg-gold-400"
+                className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-primary-950 transition-all hover:bg-gold-400 hover:shadow-md"
               >
                 Contact Us
               </Link>
               <Link
                 href="/donate/"
-                className="rounded-full border-2 border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="rounded-xl border-2 border-white/80 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 Support Our Work
               </Link>

@@ -1,106 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import { forms } from "@/data/site";
-import { useFormSubmit } from "@/hooks/useFormSubmit";
 import { Button } from "./Button";
-import { FormStatus } from "./FormStatus";
 
 export function NewsletterForm() {
-  const { status, notConnected, submit } = useFormSubmit(forms.newsletter);
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [emailError, setEmailError] = useState("");
+  const [state, handleSubmit] = useForm(forms.newsletter);
 
-  const validate = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError("Please enter a valid email address.");
-      return false;
-    }
-    setEmailError("");
-    return true;
-  };
-
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!validate()) return;
-    void submit({
-      _subject: "Newsletter subscription",
-      email,
-      consent,
-      _gotcha: "",
-    });
-  };
+  if (state.succeeded) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-primary-850 p-6 sm:p-8 dark:bg-primary-900">
+        <div className="flex flex-col items-center gap-3 py-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-2xl text-primary-950">
+            ✓
+          </div>
+          <h2 className="font-display text-xl font-semibold text-white">You&apos;re subscribed!</h2>
+          <p className="text-sm text-white/90">
+            Thank you — you&apos;ll receive our latest news and stories of hope.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="rounded-2xl bg-primary-700 p-6 sm:p-8">
-      <h2 className="font-display text-xl font-semibold text-white">
-        Newsletter
-      </h2>
-      <p className="mt-2 text-sm text-white/75">
+    <div className="rounded-2xl border border-white/10 bg-primary-850 p-6 sm:p-8 dark:bg-primary-900">
+      <h2 className="font-display text-xl font-semibold text-white">Newsletter</h2>
+      <p className="mt-2 text-sm text-white/90">
         Subscribe to receive news and stories of hope.
       </p>
-      {notConnected ? (
-        <p className="mt-4 rounded-lg bg-white/10 px-4 py-2.5 text-xs text-white/80">
-          This form is not connected yet. Add your form endpoint in{" "}
-          <code className="font-mono text-gold-300">src/data/site.ts</code>.
-        </p>
-      ) : null}
-      <form onSubmit={onSubmit} className="mt-5 space-y-4" noValidate>
+
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+        {/* Hidden subject */}
+        <input type="hidden" name="_subject" value="Newsletter subscription — LUCIANA-REV" />
+
+        {/* Email */}
         <div>
-          <label
-            htmlFor="newsletter-email"
-            className="mb-1.5 block text-sm font-medium text-white"
-          >
+          <label htmlFor="newsletter-email" className="mb-1.5 block text-sm font-medium text-white">
             Email address
           </label>
           <input
             id="newsletter-email"
             type="email"
+            name="email"
             autoComplete="email"
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-full border border-white/20 bg-white px-5 py-3 text-sm text-ink placeholder:text-ink/40 focus:outline-2 focus:outline-gold-400"
             placeholder="you@example.org"
-            aria-invalid={emailError ? true : undefined}
-            aria-describedby={emailError ? "newsletter-email-error" : undefined}
+            className="w-full rounded-xl border border-white/20 bg-white px-5 py-3 text-sm text-primary-950 placeholder:text-gray-500 focus:outline-2 focus:outline-gold-400 aria-[invalid=true]:border-red-400"
           />
-          {emailError ? (
-            <p
-              id="newsletter-email-error"
-              className="mt-1.5 text-sm text-gold-200"
-            >
-              {emailError}
-            </p>
-          ) : null}
+          <ValidationError
+            field="email"
+            errors={state.errors}
+            className="mt-1.5 text-xs font-medium text-gold-200"
+          />
         </div>
-        <label className="flex items-start gap-3 text-sm text-white/80">
+
+        {/* Consent checkbox */}
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-white/90">
           <input
             type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded accent-gold-500"
+            name="consent"
+            value="yes"
             required
+            className="mt-1 h-4 w-4 rounded accent-gold-500"
           />
-          <span>
-            I consent to receive emails from the foundation about its work
-            (required).
-          </span>
+          <span>I consent to receive emails from the foundation about its work (required).</span>
         </label>
-        <Button
-          type="submit"
-          variant="gold"
-          disabled={notConnected || status === "submitting"}
-        >
-          {status === "submitting" ? "Subscribing…" : "Subscribe"}
+
+        {/* Form-level errors */}
+        {state.errors && (
+          <p className="text-xs font-medium text-gold-200">
+            Please fix the errors above and try again.
+          </p>
+        )}
+
+        {/* Honeypot */}
+        <input type="text" name="_gotcha" className="hidden" />
+
+        <Button type="submit" variant="gold" disabled={state.submitting}>
+          {state.submitting ? "Subscribing…" : "Subscribe"}
         </Button>
-        <FormStatus
-          status={status}
-          success="Thank you — you're subscribed."
-          error="Something went wrong. Please try again."
-        />
       </form>
     </div>
   );

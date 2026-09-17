@@ -10,11 +10,11 @@ export default function ImpactPage() {
         />
 
         <div className="prose-site mx-auto mt-12 max-w-2xl text-center">
-          <p className="text-lg leading-relaxed text-ink/80">
+          <p className="text-lg leading-relaxed text-text-muted">
             We believe impact is not only measured by numbers.
           </p>
           
-          <div className="my-12 space-y-4 font-display text-2xl font-semibold italic text-primary-800">
+          <div className="my-12 space-y-4 font-display text-2xl font-semibold italic text-gold-700 dark:text-gold-400">
             <p>It is measured by the widow who receives hope.</p>
             <p>The child who gets an opportunity to learn.</p>
             <p>The family that receives help during a difficult period.</p>
@@ -22,13 +22,13 @@ export default function ImpactPage() {
             <p>The community that discovers that it has not been forgotten.</p>
           </div>
 
-          <p className="mt-8 text-lg leading-relaxed text-ink/80">
+          <p className="mt-8 text-lg leading-relaxed text-text-muted">
             As our programmes develop, we will publish verified information about
             our projects and the people reached.
           </p>
           
-          <div className="mt-8 rounded-md bg-mist p-6 border border-primary-200">
-            <p className="font-bold text-primary-900 mb-0">
+          <div className="elevation-1 glass-card mt-8 rounded-2xl p-6">
+            <p className="font-bold text-primary-950 dark:text-white mb-0">
               We will never publish made-up numbers. Our impact figures will be
               based on our actual work.
             </p>

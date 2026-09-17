@@ -50,24 +50,24 @@ export default async function ProgrammePage({ params }: Props) {
                 ) : null}
               </div>
             ))}
-            <div className="mt-8 rounded-2xl border border-primary-100 bg-mist p-8 text-center">
-              <h3 className="font-display text-xl font-semibold text-primary-900">
+            <div className="elevation-1 glass-card mt-8 rounded-3xl p-8 text-center">
+              <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
                 Support this programme
               </h3>
-              <p className="mt-2 text-ink/75">
+              <p className="mt-2 text-text-muted">
                 Your donation, time or partnership can help this programme
                 reach the people who need it.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-4">
                 <Link
                   href="/donate/"
-                  className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-primary-950 transition-colors hover:bg-gold-400"
+                  className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-primary-950 transition-all hover:bg-gold-400 hover:shadow-md"
                 >
                   Donate Now
                 </Link>
                 <Link
                   href="/volunteer/"
-                  className="rounded-full border-2 border-primary-700 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50"
+                  className="rounded-xl border-2 border-primary-800 px-6 py-3 text-sm font-bold text-primary-950 transition-colors hover:bg-primary-50 dark:border-primary-400 dark:text-primary-300 dark:hover:bg-white/10"
                 >
                   Volunteer
                 </Link>
@@ -76,7 +76,7 @@ export default async function ProgrammePage({ params }: Props) {
             <p className="mt-10">
               <Link
                 href="/programmes/"
-                className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2"
+                className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2 dark:text-gold-400 dark:hover:text-gold-300"
               >
                 ← Back to all programmes
               </Link>

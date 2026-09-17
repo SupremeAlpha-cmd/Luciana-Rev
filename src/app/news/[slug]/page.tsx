@@ -102,7 +102,7 @@ export default async function NewsPostPage({ params }: Props) {
         <p>
           <Link
             href="/news/"
-            className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2"
+            className="font-semibold text-primary-700 underline decoration-gold-500 decoration-2 underline-offset-2 dark:text-gold-400 dark:hover:text-gold-300"
           >
             ← Back to News &amp; Stories
           </Link>
@@ -111,7 +111,7 @@ export default async function NewsPostPage({ params }: Props) {
         {publishDate && (
           <time
             dateTime={publishDate}
-            className="mt-10 block text-xs font-bold tracking-wide text-gold-600 uppercase"
+            className="mt-10 block text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400"
           >
             {new Date(publishDate).toLocaleDateString("en-GB", {
               day: "numeric",
@@ -121,12 +121,12 @@ export default async function NewsPostPage({ params }: Props) {
           </time>
         )}
 
-        <h1 className="mt-2 font-display text-3xl font-semibold text-primary-900 sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold text-primary-950 sm:text-4xl dark:text-white">
           {post.title}
         </h1>
 
         {post.mainImage && (
-          <div className="my-8 overflow-hidden rounded-xl border border-primary-100">
+          <div className="my-8 overflow-hidden rounded-2xl border border-border-base dark:border-white/10">
             <img
               src={urlForImage(post.mainImage).url()}
               alt={post.title}

@@ -32,8 +32,8 @@ export default function WorkWithWidowsPage() {
             education, livelihood opportunities, mentoring and practical
             support.
           </p>
-          <div className="rounded-2xl border border-primary-100 bg-mist p-8 text-center">
-            <p className="font-display text-2xl font-semibold text-primary-900">
+          <div className="elevation-1 glass-card rounded-2xl p-8 text-center">
+            <p className="font-display text-2xl font-semibold italic text-gold-700 dark:text-gold-400">
               Every widow has a story. Every widow deserves dignity. Every widow
               deserves hope.
             </p>
