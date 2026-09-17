@@ -11,7 +11,7 @@ export const newsPosts: NewsPost[] = [
   {
     slug: "welcome-to-our-new-website",
     title: "Welcome to our new website",
-    date: "2025-01-10",
+    date: "2026-17-09",
     excerpt:
       "Our website is now live. This is where we will share updates from our projects, stories of hope and ways you can get involved.",
     body: [
@@ -24,7 +24,7 @@ export const newsPosts: NewsPost[] = [
   {
     slug: "programmes-in-development",
     title: "Our programmes are taking shape",
-    date: "2025-01-10",
+    date: "2026-17-09",
     excerpt:
       "We are developing programmes for widows, children, women and families. Learn more about what is planned and how you can help.",
     body: [

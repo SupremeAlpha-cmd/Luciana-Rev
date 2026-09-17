@@ -1,15 +1,20 @@
-import Link from "next/link";
 import { groq } from "next-sanity";
 import { client } from "../../../sanity/lib/client";
 import { SectionHeading } from "@/components/SectionHeading";
 import { newsPosts } from "@/data/news";
+import { NewsListClient } from "./NewsListClient";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 const query = groq`*[_type == "story"] | order(publishedAt desc) {
   _id,
   title,
   "slug": slug.current,
   publishedAt,
-  excerpt
+  excerpt,
+  category,
+  mainImage
 }`;
 
 export default async function NewsPage() {
@@ -19,7 +24,7 @@ export default async function NewsPage() {
     stories = await client.fetch(query);
   } catch (error) {
     console.warn(
-      "Failed to fetch stories from Sanity. Falling back to local data.",
+      "Failed to fetch stories from Sanity on server. Falling back to local data.",
       error
     );
   }
@@ -44,41 +49,7 @@ export default async function NewsPage() {
           title="Stories of Hope"
           description="Updates from our projects and the communities we serve."
         />
-        <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {displayStories.length === 0 ? (
-            <p className="col-span-full text-center text-text-muted">
-              No stories published yet. Check back soon!
-            </p>
-          ) : (
-            displayStories.map((post: any) => (
-              <Link
-                key={post._id}
-                href={`/news/${post.slug}/`}
-                className="elevation-1 glass-card group flex flex-col rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-md"
-              >
-                <time
-                  dateTime={post.publishedAt}
-                  className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400"
-                >
-                  {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </time>
-                <h3 className="mt-2 font-display text-xl font-semibold text-primary-950 transition-colors group-hover:text-primary-700 dark:text-white dark:group-hover:text-gold-300">
-                  {post.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted line-clamp-3">
-                  {post.excerpt}
-                </p>
-                <span className="mt-4 text-sm font-bold text-gold-700 transition-colors group-hover:text-gold-800 dark:text-gold-400">
-                  Read more →
-                </span>
-              </Link>
-            ))
-          )}
-        </div>
+        <NewsListClient initialStories={displayStories} />
       </div>
     </main>
   );

@@ -12,6 +12,9 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = true;
+export const revalidate = 0;
+
 const storyQuery = groq`*[_type == "story" && slug.current == $slug][0] {
   _id,
   title,

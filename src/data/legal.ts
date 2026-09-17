@@ -26,7 +26,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "privacy-policy",
     title: "Privacy Policy",
-    updated: "2025",
+    updated: "2026",
     intro:
       "LUCIANA-REV CHARITY FOUNDATION ('we', 'us' or 'our') respects your privacy and is committed to protecting the personal information you share with us. This policy explains what we collect, why we collect it and how we look after it.",
     sections: [
@@ -87,7 +87,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "cookie-policy",
     title: "Cookie Policy",
-    updated: "2025",
+    updated: "2026",
     intro:
       "This policy explains what cookies are, which cookies this website uses and how you can control them.",
     sections: [
@@ -122,7 +122,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "terms",
     title: "Terms & Conditions",
-    updated: "2025",
+    updated: "2026",
     intro:
       "By using this website you agree to the following terms, which govern your use of LUCIANA-REV CHARITY FOUNDATION materials and services.",
     sections: [
@@ -173,7 +173,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "safeguarding",
     title: "Safeguarding Statement",
-    updated: "2025",
+    updated: "2026",
     intro:
       "LUCIANA-REV CHARITY FOUNDATION is committed to the safety, dignity and wellbeing of every person, especially children and vulnerable adults, who come into contact with our work.",
     sections: [
@@ -211,7 +211,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "data-protection",
     title: "Data Protection",
-    updated: "2025",
+    updated: "2026",
     intro:
       "We are committed to handling personal data responsibly and in line with the Nigeria Data Protection Act 2023 and other applicable laws, including where our work extends internationally.",
     sections: [
@@ -258,7 +258,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "accessibility",
     title: "Accessibility Statement",
-    updated: "2025",
+    updated: "2026",
     intro:
       "LUCIANA-REV CHARITY FOUNDATION is committed to making this website usable by as many people as possible, including people with disabilities.",
     sections: [
@@ -292,7 +292,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "refunds",
     title: "Donation & Refund Information",
-    updated: "2025",
+    updated: "2026",
     intro:
       "We are deeply grateful for every donation. This page explains how donations are used and what happens if you need a refund.",
     sections: [
