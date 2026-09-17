@@ -1,9 +1,12 @@
+import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SchoolCards } from "@/components/SchoolCards";
 
 export default function ProgrammesPage() {
   const programmes = [
     {
       title: "1. Widow Support Programme",
+      slug: "widow-support",
       description: "We want to help widows overcome hardship and rebuild their confidence and independence.",
       bullets: [
         "Food and essential items.",
@@ -17,10 +20,16 @@ export default function ProgrammesPage() {
     },
     {
       title: "2. Child Support & Education",
-      description: "We believe education can open doors and change lives.",
+      slug: "child-support-education",
+      description: "We believe education can open doors and change lives. The foundation proudly owns and operates schools dedicated to nurturing young minds.",
+      schoolLink: {
+        label: "View Schools (Revlucy & Solid Foundation)",
+        href: "/programmes/schools/",
+      },
       bullets: [
-        "School supplies.",
-        "Educational assistance.",
+        "Foundation-Owned Schools: Revlucy & Solid Foundation.",
+        "School supplies and textbook assistance.",
+        "Educational assistance & scholarships.",
         "Learning materials.",
         "Mentoring and encouragement.",
         "Community educational initiatives.",
@@ -29,6 +38,7 @@ export default function ProgrammesPage() {
     },
     {
       title: "3. Women Empowerment",
+      slug: "women-empowerment",
       description: "We want women to have opportunities to develop skills and improve their economic independence.",
       bullets: [
         "Vocational skills training.",
@@ -41,6 +51,7 @@ export default function ProgrammesPage() {
     },
     {
       title: "4. Food & Essential Relief",
+      slug: "food-essential-relief",
       description: "Where resources permit, we aim to provide essential assistance to people experiencing immediate hardship.",
       bullets: [
         "Food parcels.",
@@ -52,6 +63,7 @@ export default function ProgrammesPage() {
     },
     {
       title: "5. Health & Wellbeing",
+      slug: "health-wellbeing",
       description: "We believe health is an important part of human dignity.",
       bullets: [
         "Where appropriate and through qualified professionals or partners, we aim to support health awareness, wellbeing initiatives and access to relevant services.",
@@ -59,6 +71,7 @@ export default function ProgrammesPage() {
     },
     {
       title: "6. Community Development",
+      slug: "community-development",
       description: "We want to work alongside communities to identify their needs and develop practical solutions.",
       bullets: [
         "Our long-term goal is to support initiatives that encourage stronger, healthier and more resilient communities.",
@@ -79,21 +92,66 @@ export default function ProgrammesPage() {
           {programmes.map((programme) => (
             <div
               key={programme.title}
-              className="elevation-1 glass-card flex flex-col rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-md"
+              className="elevation-1 glass-card flex flex-col justify-between rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-md"
             >
-              <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
-                {programme.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                {programme.description}
-              </p>
-              <ul className="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-text-muted marker:text-gold-500">
-                {programme.bullets.map((bullet, idx) => (
-                  <li key={idx}>{bullet}</li>
-                ))}
-              </ul>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
+                  <Link
+                    href={`/programmes/${programme.slug}/`}
+                    className="transition-colors hover:text-primary-700 dark:hover:text-gold-400"
+                  >
+                    {programme.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                  {programme.description}
+                </p>
+
+                {programme.schoolLink && (
+                  <div className="mt-4 rounded-xl border border-gold-500/30 bg-gold-50/80 p-3.5 dark:bg-gold-950/30">
+                    <span className="block text-[11px] font-bold text-gold-800 uppercase tracking-wider dark:text-gold-300">
+                      Foundation-Owned Schools
+                    </span>
+                    <Link
+                      href={programme.schoolLink.href}
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary-900 underline decoration-gold-500 underline-offset-2 hover:text-gold-700 dark:text-white dark:hover:text-gold-300"
+                    >
+                      <span>{programme.schoolLink.label}</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                )}
+
+                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-text-muted marker:text-gold-500">
+                  {programme.bullets.map((bullet, idx) => (
+                    <li key={idx}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 border-t border-border-base pt-4 dark:border-white/10">
+                <Link
+                  href={`/programmes/${programme.slug}/`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-700 hover:text-primary-900 dark:text-gold-400 dark:hover:text-gold-300"
+                >
+                  <span>Explore Programme Details</span>
+                  <span>→</span>
+                </Link>
+              </div>
             </div>
           ))}
+        </div>
+
+        {/* ─── FOUNDATION SCHOOLS SPOTLIGHT ─── */}
+        <div className="mt-24 border-t border-border-base pt-20 dark:border-white/10" id="foundation-schools">
+          <SectionHeading
+            eyebrow="Child Support & Education"
+            title="Schools Owned by the Foundation"
+            description="Under our Child Support & Education programme, LUCIANA-REV Charity Foundation operates two flagship educational institutions providing quality, moral, and accessible schooling."
+          />
+          <div className="mt-12">
+            <SchoolCards />
+          </div>
         </div>
 
         <div className="prose-site mx-auto mt-20 max-w-3xl">

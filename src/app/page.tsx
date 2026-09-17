@@ -3,7 +3,11 @@ import { Hero } from "@/components/Hero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ButtonLink } from "@/components/Button";
 import { CTABanner } from "@/components/CTABanner";
+import { FaqList } from "@/components/FaqList";
 import { newsPosts } from "@/data/news";
+import { groq } from "next-sanity";
+import { client } from "../../sanity/lib/client";
+import { urlForImage } from "../../sanity/lib/image";
 import { HelpingHand, ShieldCheck, Users, Lightbulb, Home } from "lucide-react";
 
 const pillars = [
@@ -23,9 +27,37 @@ const pillars = [
   },
 ];
 
-const previewPosts = newsPosts.slice(0, 3);
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-export default function HomePage() {
+export default async function HomePage() {
+  let previewPosts: any[] = [];
+
+  try {
+    const stories = await client.fetch(groq`*[_type == "story"] | order(publishedAt desc)[0...3] {
+      _id,
+      title,
+      "slug": slug.current,
+      publishedAt,
+      excerpt,
+      mainImage
+    }`);
+    if (stories && stories.length > 0) {
+      previewPosts = stories.map((s: any) => ({
+        slug: s.slug,
+        title: s.title,
+        date: s.publishedAt,
+        excerpt: s.excerpt,
+        mainImage: s.mainImage,
+      }));
+    }
+  } catch {
+    // Fallback to local data
+  }
+
+  if (previewPosts.length === 0) {
+    previewPosts = newsPosts.slice(0, 3);
+  }
   return (
     <>
       <Hero />
@@ -95,7 +127,7 @@ export default function HomePage() {
             </h2>
             <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
               <ButtonLink href="/donate/" variant="gold" size="lg">Donate Now</ButtonLink>
-              <ButtonLink href="/get-involved/" variant="outlineWhite" size="lg">Become a Volunteer</ButtonLink>
+              <ButtonLink href="/volunteer/" variant="outlineWhite" size="lg">Become a Volunteer</ButtonLink>
               <ButtonLink href="/programmes/" variant="outlineWhite" size="lg">Our Programmes</ButtonLink>
             </div>
           </div>
@@ -159,14 +191,24 @@ export default function HomePage() {
                 href={`/news/${post.slug}/`}
                 className="elevation-1 glass-card group flex flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:shadow-md"
               >
-                {/* 16:9 photo placeholder */}
-                <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900">
-                  <div className="absolute inset-0 flex items-end p-4">
-                    <span className="rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold tracking-widest text-gold-300 uppercase backdrop-blur-sm">
-                      News & Stories
-                    </span>
+                {/* 16:9 photo */}
+                {post.mainImage ? (
+                  <div className="relative aspect-video w-full overflow-hidden bg-primary-950">
+                    <img
+                      src={urlForImage(post.mainImage).url()}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                </div>
+                ) : (
+                  <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900">
+                    <div className="absolute inset-0 flex items-end p-4">
+                      <span className="rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold tracking-widest text-gold-300 uppercase backdrop-blur-sm">
+                        News & Stories
+                      </span>
+                    </div>
+                  </div>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <time dateTime={post.date} className="text-[11px] font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
                     {new Date(post.date).toLocaleDateString("en-GB", {
@@ -191,7 +233,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── 6. CTA BANNER ─── */}
+      {/* ─── 6. FREQUENTLY ASKED QUESTIONS ─── */}
+      <section className="w-full bg-surface-alt py-20">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Help & Answers"
+            title="Frequently Asked Questions"
+            description="Find quick answers to common questions about our mission, governance, and operations."
+          />
+          <FaqList />
+        </div>
+      </section>
+
+      {/* ─── 7. CTA BANNER ─── */}
       <CTABanner />
     </>
   );

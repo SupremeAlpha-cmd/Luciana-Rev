@@ -37,23 +37,20 @@ export function Hero() {
             Nigeria and beyond.
           </p>
 
-          {/* Primary CTAs */}
+          {/* Primary CTAs — aligned with info document */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
+            <ButtonLink href="/donate/" variant="gold" size="lg">
+              Donate Now
+            </ButtonLink>
             <ButtonLink href="/programmes/" variant="primary" size="lg">
-              Explore Our Programmes
+              Our Programmes
             </ButtonLink>
-            <ButtonLink href="/about/" variant="outlinePrimary" size="lg">
-              Our Mission
+            <ButtonLink href="/volunteer/" variant="outlinePrimary" size="lg">
+              Become a Volunteer
             </ButtonLink>
-            <ButtonLink href="/get-involved/" variant="outlinePrimary" size="lg">
-              Get Involved
+            <ButtonLink href="/partner/" variant="outlinePrimary" size="lg">
+              Partner With Us
             </ButtonLink>
-            <Link
-              href="/donate/"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-bold text-gold-700 transition-colors hover:text-gold-800 dark:text-gold-400 dark:hover:text-gold-300"
-            >
-              Support Our Cause →
-            </Link>
           </div>
 
           {/* Trust Badges row */}

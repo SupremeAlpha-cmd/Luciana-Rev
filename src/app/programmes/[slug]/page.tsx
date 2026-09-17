@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTABanner } from "@/components/CTABanner";
 import { PageIntro } from "@/components/PageIntro";
+import { SchoolCards } from "@/components/SchoolCards";
 import { programmes } from "@/data/programmes";
 
 type Props = {
@@ -50,6 +51,23 @@ export default async function ProgrammePage({ params }: Props) {
                 ) : null}
               </div>
             ))}
+            {slug === "child-support-education" && (
+              <div className="my-14 not-prose">
+                <div className="mb-8 rounded-2xl border border-gold-500/20 bg-gold-50/50 p-6 dark:bg-gold-950/20">
+                  <span className="text-xs font-bold tracking-widest text-gold-800 uppercase dark:text-gold-400">
+                    Foundation-Owned Institutions
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-primary-950 dark:text-white">
+                    Our Foundation Schools
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                    LUCIANA-REV Charity Foundation owns and directly operates two schools to ensure children in vulnerable communities receive access to quality, values-driven education.
+                  </p>
+                </div>
+                <SchoolCards />
+              </div>
+            )}
+
             <div className="elevation-1 glass-card mt-8 rounded-3xl p-8 text-center">
               <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
                 Support this programme
