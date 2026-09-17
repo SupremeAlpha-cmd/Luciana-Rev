@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   contact,
   footerQuickLinks,
@@ -19,6 +22,12 @@ const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
 };
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith("/studio")) {
+    return null;
+  }
+
   return (
     <footer className="bg-primary-950 text-white">
       {/* Main Footer Container */}

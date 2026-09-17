@@ -19,6 +19,10 @@ export function Header() {
 
   const navLinks = nav.filter((item) => item.href !== "/donate/");
 
+  if (pathname?.startsWith("/studio")) {
+    return null;
+  }
+
   return (
     <>
       {/* ── Regulatory trust bar ── */}
