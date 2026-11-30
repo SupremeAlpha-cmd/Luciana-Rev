@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SchoolCards } from "@/components/SchoolCards";
-import { BookOpen } from "lucide-react";
+import { BookOpen } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "Foundation Schools — Revlucy & Solid Foundation",

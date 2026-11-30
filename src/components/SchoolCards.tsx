@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { foundationSchools } from "@/data/schools";
-import { GraduationCap, CheckCircle2, ShieldCheck } from "lucide-react";
+import { GraduationCap, CheckCircle as CheckCircle2, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 
 export function SchoolCards() {
   return (

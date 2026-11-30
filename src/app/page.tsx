@@ -8,23 +8,37 @@ import { newsPosts } from "@/data/news";
 import { groq } from "next-sanity";
 import { client } from "../../sanity/lib/client";
 import { urlForImage } from "../../sanity/lib/image";
-import { HelpingHand, ShieldCheck, Users, Lightbulb, Home } from "lucide-react";
+import {
+  ArrowRight,
+  HandHeart,
+  House,
+  Lightbulb,
+  ShieldCheck,
+  Users,
+} from "@phosphor-icons/react/dist/ssr";
 
 const pillars = [
   {
-    icon: <HelpingHand className="h-7 w-7 text-white" />,
-    label: "PILLAR 01",
-    title: "Relief: Immediate Compassionate Aid",
-    body: "When crisis strikes or poverty deepens, survival cannot wait. We offer fast, unconditional, and respectful emergency relief to keep families sheltered, nourished, and physically protected.",
-    cta: { label: "Learn about relief →", href: "/programmes/" },
+    icon: HandHeart,
+    label: "Pillar 01",
+    title: "Relief: Immediate compassionate aid",
+    body: "When crisis strikes or poverty deepens, survival cannot wait. We offer fast, respectful emergency relief to keep families sheltered, nourished, and protected.",
+    cta: { label: "Learn about relief", href: "/programmes/" },
   },
   {
-    icon: <Lightbulb className="h-7 w-7 text-white" />,
-    label: "PILLAR 02",
-    title: "Empowerment: Sustainable Independence",
-    body: "Beyond immediate aid, we build sustainable pathways — vocational skills, education access, and community networks — so every person we serve can stand with confidence and dignity.",
-    cta: { label: "See our programmes →", href: "/programmes/" },
+    icon: Lightbulb,
+    label: "Pillar 02",
+    title: "Empowerment: Sustainable independence",
+    body: "Beyond immediate aid, we build sustainable pathways — vocational skills, education access, and community networks — so every person we serve can stand with dignity.",
+    cta: { label: "See our programmes", href: "/programmes/" },
   },
+];
+
+const supportGroups = [
+  { icon: Users, label: "Widows & bereaved women" },
+  { icon: ShieldCheck, label: "Vulnerable children" },
+  { icon: House, label: "Struggling families" },
+  { icon: Lightbulb, label: "Marginalised communities" },
 ];
 
 export const dynamic = "force-dynamic";
@@ -58,173 +72,180 @@ export default async function HomePage() {
   if (previewPosts.length === 0) {
     previewPosts = newsPosts.slice(0, 3);
   }
+
   return (
     <>
       <Hero />
 
-      {/* ─── 2. WHO WE ARE / PHILOSOPHY ─── */}
-      <section className="w-full bg-canvas py-20 lg:py-28" id="who-we-are">
-        <div className="container-site space-y-16">
-          <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-3 text-[12px] font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
-              <span className="h-0.5 w-7 bg-gold-500" />
-              Our Guiding Philosophy
-            </div>
-            <h2 className="font-display text-[30px] font-bold leading-[36px] tracking-[-0.01em] text-primary-950 sm:text-[40px] sm:leading-[48px] sm:tracking-[-0.015em] dark:text-white">
-              Who We Are —{" "}
-              <span className="italic font-normal">Dignity Through Compassion</span>
+      {/* Guiding Philosophy & Two Pillars */}
+      <section className="w-full bg-canvas py-16 lg:py-24" id="who-we-are">
+        <div className="container-site space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-sm font-medium text-primary-700 dark:text-gold-400">
+              Our guiding philosophy
+            </p>
+            <h2 className="font-display text-3xl font-normal tracking-tight text-text-main sm:text-4xl">
+              Dignity through compassion
             </h2>
-            <p className="max-w-2xl text-[17px] leading-[28px] text-text-muted">
+            <p className="text-base leading-relaxed text-text-muted sm:text-lg">
               True charity goes beyond short-term handouts. We build sustainable pathways that allow
-              people to recover their self-esteem, master valuable vocations, provide for their
-              households, and step proudly into independence.
+              people to recover self-esteem, master practical vocations, and provide for their
+              households.
             </p>
           </div>
 
-          {/* Two-Pillar Cards */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.label}
-                className="elevation-1 glass-card flex flex-col justify-between space-y-6 rounded-2xl p-8 transition-all hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-14 w-14 items-center justify-center bg-primary-800 shadow-md dark:bg-primary-700" style={{ borderRadius: "28%" }}>
-                      {pillar.icon}
-                    </span>
-                    <span className="text-[12px] font-bold tracking-widest text-primary-800 uppercase dark:text-primary-300">
-                      {pillar.label}
-                    </span>
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.label}
+                  className="bg-surface border border-border-base flex flex-col justify-between space-y-6 rounded-xl p-6 sm:p-8"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface-alt text-primary-700 dark:text-gold-400">
+                        <Icon size={22} weight="regular" />
+                      </span>
+                      <span className="text-xs font-medium text-text-muted">
+                        {pillar.label}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl font-normal text-text-main">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-text-muted sm:text-base">
+                      {pillar.body}
+                    </p>
                   </div>
-                  <h3 className="font-display text-[22px] font-semibold leading-[30px] text-primary-950 dark:text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[15px] leading-[25px] text-text-muted">{pillar.body}</p>
+                  <Link
+                    href={pillar.cta.href}
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary-700 transition-colors hover:text-primary-900 dark:text-gold-400 dark:hover:text-gold-300"
+                  >
+                    {pillar.cta.label}
+                    <ArrowRight size={15} weight="regular" className="transition-transform group-hover:translate-x-0.5" />
+                  </Link>
                 </div>
-                <Link href={pillar.cta.href} className="text-[14px] font-bold text-primary-700 transition-colors hover:text-primary-950 dark:text-gold-400 dark:hover:text-gold-300">
-                  {pillar.cta.label}
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ─── 3. MISSION STATEMENT ─── */}
-      <section className="w-full border-y border-black/10 bg-primary-950 py-24 dark:border-white/10 dark:bg-[#080311]">
+      {/* Mission Statement */}
+      <section className="w-full border-y border-white/10 bg-primary-950 bg-subtle-grid py-20 text-white">
         <div className="container-site">
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-6 flex items-center justify-center gap-3 text-[12px] font-bold tracking-widest text-gold-300 uppercase dark:text-gold-400">
-              <span className="h-0.5 w-7 bg-gold-500" />
-              Our Mission
-              <span className="h-0.5 w-7 bg-gold-500" />
-            </div>
-            <h2 className="font-display text-[30px] font-bold leading-[38px] text-white sm:text-[40px] sm:leading-[50px]">
-              To provide compassionate support, empowerment and opportunities for vulnerable people
-              and communities, helping individuals move from hardship towards{" "}
-              <span className="italic text-gold-300 dark:text-gold-400">hope, dignity and self-reliance.</span>
+          <div className="mx-auto max-w-3xl text-center space-y-6">
+            <p className="text-sm font-medium text-gold-300">Our mission</p>
+            <h2 className="font-display text-2xl font-normal leading-snug text-white sm:text-4xl">
+              To provide compassionate support, empowerment, and opportunities for vulnerable people
+              and communities—helping individuals move from hardship towards hope, dignity, and
+              self-reliance
             </h2>
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-              <ButtonLink href="/donate/" variant="gold" size="lg">Donate Now</ButtonLink>
-              <ButtonLink href="/volunteer/" variant="outlineWhite" size="lg">Become a Volunteer</ButtonLink>
-              <ButtonLink href="/programmes/" variant="outlineWhite" size="lg">Our Programmes</ButtonLink>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <ButtonLink href="/donate/" variant="gold" size="lg">
+                Donate now
+              </ButtonLink>
+              <ButtonLink href="/programmes/" variant="outlineWhite" size="lg">
+                Our programmes
+              </ButtonLink>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── 4. WHO WE SUPPORT ─── */}
-      <section className="w-full bg-surface-alt py-20">
-        <div className="container-site">
+      {/* Who We Support */}
+      <section className="w-full bg-surface-alt py-16 lg:py-24 border-b border-border-base">
+        <div className="container-site space-y-12">
           <SectionHeading
-            eyebrow="Who We Help"
-            title="Standing With Those Who Need It Most"
+            eyebrow="Who we help"
+            title="Standing with those who need it most"
             description="Our programmes focus on the communities most overlooked and underserved — building dignity one life at a time."
           />
-          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-5 sm:grid-cols-4">
-            {[
-              { icon: <Users className="h-6 w-6" />, label: "Widows & Bereaved Women" },
-              { icon: <ShieldCheck className="h-6 w-6" />, label: "Vulnerable Children" },
-              { icon: <Home className="h-6 w-6" />, label: "Struggling Families" },
-              { icon: <Lightbulb className="h-6 w-6" />, label: "Marginalised Communities" },
-            ].map(({ icon, label }) => (
+
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {supportGroups.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="elevation-1 glass-card flex flex-col items-center gap-3 rounded-2xl p-6 text-center transition-all hover:-translate-y-1 hover:shadow-md"
+                className="bg-surface border border-border-base flex items-center gap-3.5 rounded-xl p-5"
               >
-                <span className="flex h-12 w-12 items-center justify-center bg-primary-100/70 text-primary-800 dark:bg-primary-900/60 dark:text-primary-300" style={{ borderRadius: "28%" }}>
-                  {icon}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-alt text-primary-700 dark:text-gold-400">
+                  <Icon size={20} weight="regular" />
                 </span>
-                <span className="text-[14px] font-semibold leading-snug text-primary-950 dark:text-white">
+                <span className="text-sm font-medium leading-snug text-text-main">
                   {label}
                 </span>
               </div>
             ))}
           </div>
-          <div className="mt-8 text-center">
+
+          <div className="text-center">
             <ButtonLink href="/about/who-we-support/" variant="outlinePrimary" size="md">
-              Learn who we support →
+              Learn who we support
+              <ArrowRight size={15} weight="regular" />
             </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* ─── 5. NEWS PREVIEW ─── */}
-      <section className="w-full bg-canvas py-24">
-        <div className="container-site">
+      {/* News Preview */}
+      <section className="w-full bg-canvas py-16 lg:py-24">
+        <div className="container-site space-y-10">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <SectionHeading
-              eyebrow="News & Stories"
-              title="Stories of Hope"
+              eyebrow="News & stories"
+              title="Stories of hope"
               description="Updates from our projects and the communities we serve."
               align="left"
             />
-            <Link href="/news/" className="shrink-0 text-[14px] font-bold text-primary-700 transition-colors hover:text-primary-950 dark:text-gold-400 dark:hover:text-gold-300">
-              View all stories →
+            <Link
+              href="/news/"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary-700 transition-colors hover:text-primary-900 dark:text-gold-400"
+            >
+              View all stories
+              <ArrowRight size={15} weight="regular" className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {previewPosts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/news/${post.slug}/`}
-                className="elevation-1 glass-card group flex flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:shadow-md"
+                className="bg-surface border border-border-base group flex flex-col overflow-hidden rounded-xl transition-colors hover:border-primary-400"
               >
-                {/* 16:9 photo */}
                 {post.mainImage ? (
                   <div className="relative aspect-video w-full overflow-hidden bg-primary-950">
                     <img
                       src={urlForImage(post.mainImage).url()}
                       alt={post.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 ) : (
-                  <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900">
-                    <div className="absolute inset-0 flex items-end p-4">
-                      <span className="rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold tracking-widest text-gold-300 uppercase backdrop-blur-sm">
-                        News & Stories
-                      </span>
-                    </div>
+                  <div className="relative aspect-video w-full bg-primary-950 flex items-end p-4">
+                    <span className="rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-gold-300">
+                      News &amp; stories
+                    </span>
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
-                  <time dateTime={post.date} className="text-[11px] font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
+                  <time dateTime={post.date} className="text-xs font-medium text-text-muted">
                     {new Date(post.date).toLocaleDateString("en-GB", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",
                     })}
                   </time>
-                  <h3 className="mt-2 font-display text-[20px] font-semibold leading-[26px] text-primary-950 transition-colors group-hover:text-primary-700 dark:text-white dark:group-hover:text-gold-300">
+                  <h3 className="mt-2 font-display text-xl font-normal leading-snug text-text-main group-hover:text-primary-700 dark:group-hover:text-gold-300 transition-colors">
                     {post.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-[14px] leading-[22px] text-text-muted line-clamp-3">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted line-clamp-3">
                     {post.excerpt}
                   </p>
-                  <span className="mt-4 text-[13px] font-bold text-gold-700 transition-colors group-hover:text-gold-800 dark:text-gold-400">
-                    Read more →
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary-700 dark:text-gold-400">
+                    Read more
+                    <ArrowRight size={14} weight="regular" />
                   </span>
                 </div>
               </Link>
@@ -233,19 +254,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ─── 6. FREQUENTLY ASKED QUESTIONS ─── */}
-      <section className="w-full bg-surface-alt py-20">
-        <div className="container-site">
+      {/* FAQ */}
+      <section className="w-full bg-surface-alt py-16 lg:py-24 border-t border-border-base">
+        <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Help & Answers"
-            title="Frequently Asked Questions"
-            description="Find quick answers to common questions about our mission, governance, and operations."
+            eyebrow="Help & answers"
+            title="Frequently asked questions"
+            description="Quick answers to common questions about our mission, governance, and operations."
           />
           <FaqList />
         </div>
       </section>
 
-      {/* ─── 7. CTA BANNER ─── */}
+      {/* CTA Banner */}
       <CTABanner />
     </>
   );

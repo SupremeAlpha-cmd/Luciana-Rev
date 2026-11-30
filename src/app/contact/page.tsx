@@ -2,7 +2,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { contact, registration, socials } from "@/data/site";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqList } from "@/components/FaqList";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { EnvelopeSimple as Mail, Phone, MapPin } from "@phosphor-icons/react/dist/ssr";
 import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon } from "@/components/SocialIcons";
 
 const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
