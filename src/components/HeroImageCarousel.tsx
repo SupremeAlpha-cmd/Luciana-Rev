@@ -38,7 +38,7 @@ export function HeroImageCarousel() {
   };
 
   return (
-    <div className="group relative aspect-[4/4.8] w-full overflow-hidden rounded-3xl border border-border-base bg-surface shadow-2xl dark:border-white/10 sm:aspect-[4/4.5] lg:aspect-[4/4.8]">
+    <div className="group relative aspect-[4/4.8] w-full overflow-hidden rounded-2xl border border-border-base bg-surface sm:aspect-[4/4.5] lg:aspect-[4/4.8]">
       {slides.map((slide, index) => (
         <div
           key={slide.src}
@@ -62,7 +62,7 @@ export function HeroImageCarousel() {
         type="button"
         onClick={prevSlide}
         aria-label="Previous image"
-        className="absolute left-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md opacity-0 transition-all group-hover:opacity-100 hover:bg-black/70 hover:scale-105"
+        className="absolute left-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/70"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -71,7 +71,7 @@ export function HeroImageCarousel() {
         type="button"
         onClick={nextSlide}
         aria-label="Next image"
-        className="absolute right-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md opacity-0 transition-all group-hover:opacity-100 hover:bg-black/70 hover:scale-105"
+        className="absolute right-3.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/70"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
@@ -84,10 +84,10 @@ export function HeroImageCarousel() {
             type="button"
             onClick={() => setCurrent(index)}
             aria-label={`Go to slide ${index + 1}`}
-            className={`h-2 rounded-full transition-all ${
+            className={`h-2 w-2 rounded-full transition-colors ${
               index === current
-                ? "w-6 bg-gold-400"
-                : "w-2 bg-white/50 hover:bg-white/80"
+                ? "bg-gold-400"
+                : "bg-white/50 hover:bg-white/80"
             }`}
           />
         ))}
@@ -115,7 +115,7 @@ export function HeroMobileBackground() {
         <div
           key={slide.src}
           className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            index === current ? "opacity-25 dark:opacity-20" : "opacity-0"
+            index === current ? "opacity-40 dark:opacity-35" : "opacity-0"
           }`}
         >
           <Image
@@ -130,7 +130,7 @@ export function HeroMobileBackground() {
       ))}
 
       {/* Atmospheric gradient overlay for optimal text contrast and reading comfort */}
-      <div className="absolute inset-0 bg-gradient-to-b from-canvas/90 via-canvas/80 to-canvas dark:from-canvas/92 dark:via-canvas/85 dark:to-canvas" />
+      <div className="absolute inset-0 bg-gradient-to-b from-canvas/80 via-canvas/65 to-canvas/85 dark:from-canvas/85 dark:via-canvas/75 dark:to-canvas" />
     </div>
   );
 }

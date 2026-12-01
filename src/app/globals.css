@@ -30,26 +30,26 @@
   --color-ink: #1a1520;
 }
 
-/* ── Light theme: Warm paper neutrals, dark ink, plum brand accent ── */
+/* ── Light theme: Lavender-tinted neutrals, dark ink, plum brand accent ── */
 :root {
   color-scheme: light;
-  --canvas:      #FAF8F5;
+  --canvas:      #fbf9fd;
   --surface:     #FFFFFF;
-  --surface-alt: #F2EEE7;
-  --border:      #E5DFD5;
+  --surface-alt: #f3ecfb;
+  --border:      #e5dcf4;
   --text-main:   #1A1520;
   --text-muted:  #564F5E;
 }
 
-/* ── Dark theme: Deep warm charcoal-plum, crisp hairlines ── */
+/* ── Dark theme: Rich midnight plum, crisp hairlines ── */
 .dark {
   color-scheme: dark;
-  --canvas:      #110C18;
-  --surface:     #1A1324;
-  --surface-alt: #150F1E;
-  --border:      #2C223B;
-  --text-main:   #F6F3F9;
-  --text-muted:  #B5ACC2;
+  --canvas:      #0c0617;
+  --surface:     #160c28;
+  --surface-alt: #110820;
+  --border:      #2b184a;
+  --text-main:   #f7f4fc;
+  --text-muted:  #b9a8d4;
 }
 
 @theme inline {
@@ -91,11 +91,11 @@
   }
 
   .prose-site h2 {
-    @apply mt-10 mb-4 font-display text-[28px] font-normal leading-[36px] text-text-main sm:text-[36px] sm:leading-[44px];
+    @apply mt-10 mb-4 font-display text-[28px] font-semibold leading-[36px] text-primary-950 sm:text-[40px] sm:leading-[48px] dark:text-white;
   }
 
   .prose-site h3 {
-    @apply mt-8 mb-3 font-display text-[22px] font-normal leading-[30px] text-text-main sm:text-[26px];
+    @apply mt-8 mb-3 font-display text-[22px] font-semibold leading-[30px] text-primary-900 sm:text-[28px] dark:text-white;
   }
 
   .prose-site p {

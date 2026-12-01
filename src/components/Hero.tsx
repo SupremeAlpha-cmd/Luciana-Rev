@@ -10,8 +10,10 @@ export function Hero() {
 
       <div className="container-site relative z-10 grid grid-cols-1 items-center gap-12 py-12 lg:grid-cols-12 lg:py-20">
         <div className="space-y-6 lg:col-span-7">
-          <h1 className="font-display text-4xl font-normal leading-[1.12] tracking-tight text-text-main sm:text-5xl lg:text-[56px]">
-            Giving hope, changing lives, and restoring human dignity
+          <h1 className="font-display text-[38px] font-semibold leading-[44px] tracking-[-0.01em] text-primary-950 sm:text-[48px] sm:leading-[56px] lg:text-[56px] lg:leading-[64px] lg:tracking-[-0.02em] dark:text-white">
+            Giving Hope.{" "}
+            <span className="italic text-gold-600 dark:text-gold-400">Changing&nbsp;Lives.</span>
+            <br className="hidden sm:block" /> Restoring Human Dignity.
           </h1>
 
           <p className="max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
@@ -24,7 +26,7 @@ export function Hero() {
             <ButtonLink href="/donate/" variant="gold" size="lg">
               Donate now
             </ButtonLink>
-            <ButtonLink href="/programmes/" variant="outlinePrimary" size="lg">
+            <ButtonLink href="/programmes/" variant="primary" size="lg">
               Our programmes
             </ButtonLink>
           </div>
@@ -51,8 +53,8 @@ export function Hero() {
       </div>
 
       {/* Trust Ribbon */}
-      <div className="bg-primary-950 bg-subtle-grid py-8 text-white">
-        <div className="container-site grid grid-cols-2 gap-6 lg:grid-cols-4">
+      <div className="bg-primary-950 bg-subtle-grid py-10 text-white">
+        <div className="container-site grid grid-cols-2 gap-8 lg:grid-cols-4">
           {[
             { heading: `CAC: ${registration.number}`, sub: `Incorporated ${registration.date}` },
             { heading: "Two pillars", sub: "Relief & sustainable empowerment" },
@@ -60,8 +62,8 @@ export function Hero() {
             { heading: "Global reach", sub: "Local roots, diaspora alliances" },
           ].map(({ heading, sub }) => (
             <div key={heading} className="flex flex-col gap-1">
-              <span className="font-display text-lg font-normal text-gold-300">{heading}</span>
-              <span className="text-xs text-white/75">{sub}</span>
+              <span className="font-display text-xl font-semibold text-gold-300">{heading}</span>
+              <span className="text-[13px] font-medium text-white/85">{sub}</span>
             </div>
           ))}
         </div>
