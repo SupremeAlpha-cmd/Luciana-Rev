@@ -29,8 +29,8 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-primary-950 text-white border-t border-white/10">
-      <div className="container-site pt-16 pb-12">
+    <footer className="bg-[#150a28] text-[#c9bce0]">
+      <div className="container-site pb-9 pt-[52px]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Column 1: Brand & Socials */}
           <div className="flex flex-col lg:col-span-4">
@@ -133,7 +133,7 @@ export function Footer() {
             <div className="mt-6">
               <Link
                 href="/donate/"
-                className="inline-flex items-center justify-center rounded-lg bg-gold-400 px-5 py-2.5 text-sm font-medium text-primary-950 transition-colors hover:bg-gold-300"
+                className="inline-flex items-center justify-center rounded-full bg-[#d0992c] px-6 py-2.5 text-sm font-extrabold text-[#241038] transition-colors hover:bg-[#b57f1d] hover:text-white"
               >
                 Donate now
               </Link>

@@ -1,7 +1,15 @@
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
 
-export default function DonatePage() {
+export default async function DonatePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ amount?: string; frequency?: string }>;
+}) {
+  const params = await searchParams;
+  const amount = Number(params.amount);
+  const hasAmount = Number.isFinite(amount) && amount > 0;
+  const frequency = params.frequency === "monthly" ? "monthly" : "one-time";
   return (
     <main className="py-16 sm:py-24">
       <div className="container-site">
@@ -42,6 +50,13 @@ export default function DonatePage() {
             </div>
 
             <div className="mt-8 space-y-6">
+              {hasAmount ? (
+                <p className="rounded-lg bg-surface-alt px-4 py-3 text-center text-sm font-medium text-text-main">
+                  Your chosen gift: ₦{amount.toLocaleString("en-NG")}
+                  {frequency === "monthly" ? " monthly" : " (one-time)"}
+                </p>
+              ) : null}
+
               <div className="rounded-2xl border-2 border-dashed border-primary-200/80 bg-surface-alt p-10 text-center text-text-muted dark:border-white/15">
                 <span className="text-sm font-semibold">Paystack Payment Gateway</span>
                 <p className="mt-1 text-xs text-text-muted">Card, Bank Transfer, USSD</p>

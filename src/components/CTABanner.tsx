@@ -5,10 +5,6 @@ import { ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 export function CTABanner() {
   return (
     <section className="relative w-full overflow-hidden bg-primary-950 bg-subtle-grid py-20 text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.08),transparent_70%)]"
-      />
       <div className="container-site relative z-10 flex flex-col items-center gap-8 text-center">
         <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5">
           <Image
