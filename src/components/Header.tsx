@@ -37,8 +37,8 @@ export function Header() {
       <header
         className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-[#e5dcf4] bg-white/95 backdrop-blur-md"
-            : "border-[#e5dcf4] bg-white"
+            ? "border-[#e5dcf4] bg-white/95 backdrop-blur-md dark:border-[#2b184a] dark:bg-[#0c0617]/95"
+            : "border-[#e5dcf4] bg-white dark:border-[#2b184a] dark:bg-[#0c0617]"
         }`}
       >
         <div className="container-site">
@@ -52,7 +52,7 @@ export function Header() {
                 <Image src="/images/logo.jpg" alt="" fill className="object-cover" priority />
               </div>
               <span className="flex flex-col leading-tight">
-                <span className="text-[17px] font-extrabold tracking-[-0.01em] text-[#241038]">
+                <span className="text-[17px] font-extrabold tracking-[-0.01em] text-[#241038] dark:text-[#f7f4fc]">
                   {site.shortName}
                 </span>
                 <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#b57f1d]">Charity Foundation</span>
@@ -67,8 +67,8 @@ export function Header() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
                     isActive(item.href)
-                      ? "text-[#241038]"
-                      : "text-[#3d3350] hover:text-[#241038]"
+                      ? "text-[#241038] dark:text-[#f7f4fc]"
+                      : "text-[#3d3350] hover:text-[#241038] dark:text-[#b9a8d4] dark:hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -117,7 +117,7 @@ export function Header() {
                         item.href === "/donate/"
                           ? "mt-3 bg-gold-400 text-center text-primary-950"
                           : isActive(item.href)
-                            ? "bg-surface-alt text-[#241038]"
+                            ? "bg-surface-alt text-[#241038] dark:text-[#f7f4fc]"
                             : "text-text-muted hover:bg-surface-alt hover:text-text-main"
                       }`}
                     >

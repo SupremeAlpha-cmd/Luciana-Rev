@@ -245,3 +245,20 @@
   .mh .cta{padding:48px 22px}
   .mh .cta h2,.mh .cta h3{font-size:32px}
 }
+
+/* ── Homepage dark mode: midnight plum, gold accents ── */
+.dark .mh{--paper:#0c0617;--lav:#160c28;--line:#2b184a;--ink:#f7f4fc;--gold-dark:#f3c86a}
+.dark .mh h2.sec,.dark .mh h3.sec,.dark .mh .cta h2,.dark .mh .cta h3{color:#f7f4fc}
+.dark .mh .lede,.dark .mh .cta p,.dark .mh .prog p,.dark .mh .schools,.dark .mh .impact{color:#b9a8d4}
+.dark .mh .give-copy .assure,.dark .mh .prog h4,.dark .mh .schools b,.dark .mh .story blockquote{color:#f7f4fc}
+.dark .mh .give{background:#160c28;box-shadow:0 18px 39px rgba(0,0,0,.45)}
+.dark .mh .give .toggle{background:#0c0617}
+.dark .mh .give .toggle button{color:#b9a8d4}
+.dark .mh .give .toggle button[aria-pressed="true"]{background:var(--gold);color:#241038}
+.dark .mh .give .lab,.dark .mh .other span,.dark .mh .story cite{color:#a893cc}
+.dark .mh .amounts button{background:#110820;color:#f7f4fc}
+.dark .mh .amounts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#241038}
+.dark .mh .other input{color:#f7f4fc}
+.dark .mh .give .note{color:#8a7aa8}
+.dark .mh .prog{background:#160c28}
+.dark .mh .story .ph-wrap{background:#160c28}
