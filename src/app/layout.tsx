@@ -15,49 +15,152 @@ import { SkipLink } from "@/components/SkipLink";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { contact, isPlaceholder, site } from "@/data/site";
+import { contact, registration, site } from "@/data/site";
+import { absoluteUrl, siteUrl } from "@/lib/site-url";
+import { defaultDescription, defaultTitle, ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    isPlaceholder(contact.website) ? "https://example.org" : contact.website,
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — Giving Hope. Changing Lives.`,
+    default: defaultTitle,
     template: `%s | ${site.name}`,
   },
-  description: site.purpose,
+  description: defaultDescription,
+  applicationName: site.name,
   keywords: [
-    "charity",
-    "Nigeria",
-    "LUCIANA-REV CHARITY FOUNDATION",
-    "widows",
-    "children",
-    "empowerment",
-    "community development",
+    "Luciana-Rev Charity Foundation",
+    "charity Nigeria",
+    "NGO Nigeria",
+    "widow support Nigeria",
+    "child education charity",
+    "women empowerment Nigeria",
+    "donate to charity Nigeria",
     "humanitarian aid",
+    "community development",
   ],
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
+  category: "charity",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "/",
+    url: siteUrl,
     siteName: site.name,
-    title: `${site.name} — Giving Hope. Changing Lives.`,
-    description: site.purpose,
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — Giving Hope. Changing Lives.`,
-      },
-    ],
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Giving Hope. Changing Lives.`,
-    description: site.purpose,
-    images: ["/images/og-image.jpg"],
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage.url],
   },
+  other: {
+    "geo.region": "NG",
+    "geo.placename": "Nigeria",
+  },
+};
+
+/**
+ * Structured data (SEO + GEO): one factual entity graph so search engines
+ * and AI answer engines describe the foundation correctly.
+ * Only verified facts: CAC registration, contact email/phone, programmes.
+ * No invented address, socials, stats or ratings.
+ */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": `${siteUrl}/#organization`,
+      name: site.name,
+      alternateName: site.shortName,
+      slogan: site.tagline,
+      description: defaultDescription,
+      url: siteUrl,
+      logo: absoluteUrl("/images/logo.jpg"),
+      image: absoluteUrl("/opengraph-image"),
+      email: contact.email,
+      telephone: contact.phone,
+      foundingDate: "2024-11-14",
+      identifier: [
+        {
+          "@type": "PropertyValue",
+          propertyID: "CAC Registration Number (Nigeria)",
+          value: registration.number,
+        },
+        {
+          "@type": "PropertyValue",
+          propertyID: "Tax Identification Number (Nigeria)",
+          value: registration.tin,
+        },
+      ],
+      areaServed: { "@type": "Country", name: "Nigeria" },
+      knowsAbout: [
+        "Widow support",
+        "Child support and education",
+        "Women empowerment",
+        "Food and essential relief",
+        "Health and wellbeing",
+        "Community development",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "general enquiries",
+        email: contact.email,
+        telephone: contact.phone,
+        availableLanguage: ["en"],
+      },
+      potentialAction: {
+        "@type": "DonateAction",
+        name: "Donate to LUCIANA-REV CHARITY FOUNDATION",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: absoluteUrl("/donate/"),
+          actionPlatform: [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform",
+          ],
+        },
+        recipient: { "@id": `${siteUrl}/#organization` },
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: site.name,
+      alternateName: site.shortName,
+      description: defaultDescription,
+      inLanguage: "en-NG",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: defaultTitle,
+      description: defaultDescription,
+      inLanguage: "en-NG",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#organization` },
+      primaryImageOfPage: absoluteUrl("/opengraph-image"),
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -68,6 +171,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider>
           <SkipLink />
           <Header />

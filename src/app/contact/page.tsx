@@ -1,4 +1,23 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { faqs } from "@/data/faq";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Contact LUCIANA-REV CHARITY FOUNDATION to donate, volunteer, partner or ask about our programmes supporting widows, children, women and families in Nigeria.",
+  path: "/contact/",
+});
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 import { contact, registration, socials } from "@/data/site";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqList } from "@/components/FaqList";
@@ -15,6 +34,10 @@ const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
 export default function ContactPage() {
   return (
     <main className="py-16 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="container-site">
         <SectionHeading
           eyebrow="Contact Us"

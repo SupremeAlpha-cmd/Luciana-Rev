@@ -1,4 +1,12 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "LUCIANA-REV CHARITY FOUNDATION is a Nigeria-registered charity (CAC 8075036, incorporated 14 November 2024) serving widows, vulnerable children, women and families through relief and empowerment.",
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (

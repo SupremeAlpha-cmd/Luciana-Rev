@@ -1,38 +1,53 @@
 import type { MetadataRoute } from "next";
-import { contact, isPlaceholder } from "@/data/site";
-
-const baseUrl = isPlaceholder(contact.website)
-  ? "https://example.org"
-  : contact.website;
-
-const paths = [
-  "",
-  "about",
-  "about/vision-and-mission",
-  "about/values",
-  "about/who-we-support",
-  "about/work-with-widows",
-  "about/international-vision",
-  "about/how-we-work",
-  "programmes",
-  "impact",
-  "get-involved",
-  "news",
-  "gallery",
-  "donate",
-  "volunteer",
-  "partner",
-  "contact",
-];
+import { programmes } from "@/data/programmes";
+import { legalLinks } from "@/data/site";
+import { siteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return paths.map((path) => ({
-    url: `${baseUrl}/${path}`,
-    lastModified: now,
+type Entry = {
+  path: string;
+  priority: number;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+};
+
+const entries: Entry[] = [
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/donate/", priority: 0.95, changeFrequency: "monthly" },
+  { path: "/about/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/programmes/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/programmes/schools/", priority: 0.85, changeFrequency: "monthly" },
+  ...programmes.map((programme) => ({
+    path: `/programmes/${programme.slug}/`,
+    priority: 0.8,
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
+  })),
+  { path: "/impact/", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/get-involved/", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/volunteer/", priority: 0.75, changeFrequency: "monthly" },
+  { path: "/partner/", priority: 0.75, changeFrequency: "monthly" },
+  { path: "/about/vision-and-mission/", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/about/values/", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/about/who-we-support/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about/work-with-widows/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about/how-we-work/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about/international-vision/", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/news/", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/gallery/", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/contact/", priority: 0.8, changeFrequency: "yearly" },
+  ...legalLinks.map((link) => ({
+    path: link.href,
+    priority: 0.3,
+    changeFrequency: "yearly" as const,
+  })),
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+  return entries.map((entry) => ({
+    url: `${siteUrl}${entry.path}`,
+    lastModified,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 }

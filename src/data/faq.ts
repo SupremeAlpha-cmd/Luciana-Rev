@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
   {
     question: "How can I donate?",
     answer:
-      "Use the secure donation options provided on our official website. Official payment details are being finalised and will appear on our Donate page.",
+      "Donate securely on our Donate page. Payments are processed by Flutterwave — card, bank transfer and USSD are accepted, in Nigerian naira (NGN). One-time and monthly giving are available.",
   },
   {
     question: "Can I volunteer?",
