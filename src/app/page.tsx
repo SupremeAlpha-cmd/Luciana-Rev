@@ -140,7 +140,7 @@ export default function HomePage() {
                   <b>TIN {registration.tin}</b>
                 </li>
                 <li>
-                  Donations processed securely via <b>Paystack</b> — card,
+                  Donations processed securely via <b>Flutterwave</b> — card,
                   bank transfer &amp; USSD
                 </li>
               </ul>
