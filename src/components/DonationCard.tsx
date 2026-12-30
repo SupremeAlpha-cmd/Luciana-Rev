@@ -6,7 +6,7 @@ import Link from "next/link";
 const amounts = [5000, 10000, 25000, 50000];
 
 /* Giving card matching the approved mockup. Wiring unchanged:
-   hands amount/frequency to /donate/ (Paystack activates there). */
+   hands amount/frequency to /donate/ (Flutterwave activates there). */
 export function DonationCard() {
   const [frequency, setFrequency] = useState<"monthly" | "once">("monthly");
   const [amount, setAmount] = useState<number | null>(25000);
@@ -86,7 +86,7 @@ export function DonationCard() {
           : ""}
       </Link>
 
-      <p className="note">Secure giving via Paystack · Card, Bank Transfer, USSD</p>
+      <p className="note">Secure giving via Flutterwave · Card, Bank Transfer, USSD</p>
     </div>
   );
 }
