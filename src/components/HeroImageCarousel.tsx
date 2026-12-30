@@ -7,15 +7,15 @@ import { CaretLeft as ChevronLeft, CaretRight as ChevronRight } from "@phosphor-
 const slides = [
   {
     src: "/images/hero.jpg",
-    alt: "LUCIANA-REV CHARITY FOUNDATION — Community Impact",
+    alt: "Revlucy International School crest — a foundation-owned school",
   },
   {
     src: "/images/foundation.jpg",
-    alt: "LUCIANA-REV CHARITY FOUNDATION — Solid Foundation",
+    alt: "Solid Foundation Charitable School crest — a foundation-owned school",
   },
   {
     src: "/images/uniform_guide.jpg",
-    alt: "LUCIANA-REV CHARITY FOUNDATION — Youth and Education Support",
+    alt: "School uniform guide showing navy, sage green and purple uniforms worn by pupils",
   },
 ];
 

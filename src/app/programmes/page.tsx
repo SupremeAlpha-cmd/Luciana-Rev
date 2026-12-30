@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Our Programmes",
+  description:
+    "Widow support, child support and education, women empowerment, food and essential relief, health and wellbeing, and community development programmes in Nigeria.",
+  path: "/programmes/",
+});
 import { SectionHeading } from "@/components/SectionHeading";
 import { SchoolCards } from "@/components/SchoolCards";
 

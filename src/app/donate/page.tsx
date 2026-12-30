@@ -1,3 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Donate",
+  description:
+    "Donate securely to LUCIANA-REV CHARITY FOUNDATION via Flutterwave — card, bank transfer or USSD. Your gift supports widows, vulnerable children, women and families in Nigeria.",
+  path: "/donate/",
+});
+
 import { SectionHeading } from "@/components/SectionHeading";
 import { DonateForm } from "@/components/DonateForm";
 export default async function DonatePage({searchParams}:{searchParams:Promise<{amount?:string;frequency?:string}>}){
