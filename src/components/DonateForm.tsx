@@ -33,6 +33,7 @@ export function DonateForm({initialAmount,initialFrequency}:{initialAmount?:numb
     <label className="block text-sm font-semibold">Phone (optional)<input className={`${input} mt-2`} value={phone} onChange={e=>setPhone(e.target.value)} autoComplete="tel"/></label>
     {frequency==="monthly"?<p className="text-xs text-text-muted">Monthly giving completes as a recurring Flutterwave plan when the foundation plan is connected; otherwise this starts your first monthly gift.</p>:null}
     {error?<p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-200">{error}</p>:null}
+    <p className="rounded-xl border border-gold-200 bg-gold-100/70 px-4 py-3 text-xs leading-relaxed text-text-muted dark:border-white/10 dark:bg-white/5"><strong className="font-bold text-text-main">Paying by USSD?</strong> Dial the code shown on your phone. If copy doesn’t work in an in-app browser, open checkout in your phone browser or type the code manually — it expires in about 5 minutes.</p>
     <button disabled={busy} className="w-full rounded-full bg-[#d0992c] px-6 py-3.5 text-sm font-extrabold text-[#241038] disabled:opacity-60">{busy?"Opening secure checkout…":`Donate ${chosen?`₦${chosen.toLocaleString("en-NG")}`:""}${frequency==="monthly"?" monthly":""}`}</button>
     <p className="text-center text-xs text-text-muted">Secure giving via Flutterwave · Card, Bank Transfer, USSD</p>
   </form>;
