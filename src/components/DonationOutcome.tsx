@@ -37,7 +37,7 @@ function useConfettiBurst(enabled: boolean) {
     ctx.scale(dpr, dpr);
 
     const originX = width / 2;
-    const originY = Math.min(200, height * 0.3);
+    const originY = Math.min(155, height * 0.3);
     const pieces = Array.from({ length: 72 }, () => {
       const angle = Math.random() * Math.PI * 2;
       const speed = 2.2 + Math.random() * 5.2;
