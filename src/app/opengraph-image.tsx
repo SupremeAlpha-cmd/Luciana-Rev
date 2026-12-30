@@ -29,9 +29,10 @@ async function loadFonts() {
 }
 
 /**
- * 1200x630 social card: the full logo picture blended full-frame
- * (its white ground melts into the card), foundation name and full
- * motto underneath on the plum band. Nothing else.
+ * 1200x630 social card in the homepage hero composition: full-bleed
+ * visual with the plum scrim over it and text bottom-left — but the
+ * logo takes the students' place as the hero visual, and the only
+ * words are the foundation name with the motto underneath.
  */
 export default async function OpenGraphImage() {
   const fonts = await loadFonts();
@@ -44,77 +45,75 @@ export default async function OpenGraphImage() {
           height: "100%",
           display: "flex",
           backgroundColor: "#ffffff",
-          backgroundImage:
-            "linear-gradient(180deg, #ffffff 0%, #fdfaf4 58%, #f7f0e2 100%)",
           color: "#ffffff",
           fontFamily: "Libre Franklin",
           overflow: "hidden",
         }}
       >
-        {/* Full logo picture, centred and blended into the ground */}
+        {/* Logo as the hero visual, large on the right like the students */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${deploymentUrl}/images/logo.jpg`}
           alt=""
-          width={600}
-          height={600}
-          style={{
-            position: "absolute",
-            left: 300,
-            top: -92,
-            objectFit: "contain",
-          }}
+          width={980}
+          height={980}
+          style={{ position: "absolute", left: 430, top: -195, objectFit: "cover" }}
         />
-        {/* Plum band underneath, soft-blended top edge + gold hairline */}
+        {/* Exact hero scrim: bottom fade + left-to-right plum */}
         <div
           style={{
             position: "absolute",
             left: 0,
-            right: 0,
-            bottom: 0,
-            height: 232,
+            top: 0,
+            width: 1200,
+            height: 630,
+            display: "flex",
+            backgroundImage:
+              "linear-gradient(0deg, rgba(26,10,46,0.62) 0%, rgba(26,10,46,0) 55%), linear-gradient(90deg, rgba(26,10,46,0.94) 0%, rgba(26,10,46,0.76) 42%, rgba(26,10,46,0.04) 74%)",
+          }}
+        />
+        {/* Name + motto only, bottom-left like the hero headline */}
+        <div
+          style={{
+            position: "absolute",
+            left: 56,
+            bottom: 44,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            paddingBottom: 40,
-            backgroundImage:
-              "linear-gradient(180deg, rgba(36,16,56,0) 0%, rgba(36,16,56,0.92) 30%, #241038 42%, #2e1549 100%)",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              width: "100%",
-              height: 3,
-              backgroundColor: "#d0992c",
-              marginBottom: 30,
-            }}
-          />
-          <div
-            style={{
-              display: "flex",
-              fontSize: 44,
-              fontWeight: 800,
-              letterSpacing: 0.2,
-              lineHeight: 1.1,
-            }}
-          >
-            LUCIANA-REV CHARITY FOUNDATION
+          <div style={{ display: "flex", fontSize: 58, fontWeight: 800, lineHeight: 1.1, letterSpacing: -0.5 }}>
+            Luciana-Rev
+          </div>
+          <div style={{ display: "flex", fontSize: 58, fontWeight: 800, lineHeight: 1.1, letterSpacing: -0.5 }}>
+            Charity Foundation
           </div>
           <div
             style={{
               display: "flex",
-              marginTop: 14,
+              marginTop: 16,
               fontFamily: "Source Serif 4",
               fontStyle: "italic",
               fontWeight: 600,
-              fontSize: 34,
+              fontSize: 37,
               lineHeight: 1.2,
               color: "#f3c86a",
             }}
           >
-            Giving Hope. Changing Lives. Restoring Human Dignity.
+            Giving Hope. Changing Lives.
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Source Serif 4",
+              fontStyle: "italic",
+              fontWeight: 600,
+              fontSize: 37,
+              lineHeight: 1.2,
+              color: "#f3c86a",
+            }}
+          >
+            Restoring Human Dignity.
           </div>
         </div>
       </div>
