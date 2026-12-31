@@ -1,4 +1,12 @@
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "International Vision",
+  description:
+    "Local compassion, global vision — LUCIANA-REV CHARITY FOUNDATION was established in Nigeria with a long-term vision for international partnerships.",
+  path: "/about/international-vision/",
+});
 
 export default function InternationalVisionPage() {
   return (

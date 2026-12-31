@@ -3,6 +3,7 @@ import { client } from "../../../sanity/lib/client";
 import { SectionHeading } from "@/components/SectionHeading";
 import { newsPosts } from "@/data/news";
 import { NewsListClient } from "./NewsListClient";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -16,6 +17,13 @@ const query = groq`*[_type == "story"] | order(publishedAt desc) {
   category,
   mainImage
 }`;
+
+export const metadata = pageMetadata({
+  title: "News & Stories",
+  description:
+    "News and stories from LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/news/",
+});
 
 export default async function NewsPage() {
   let stories: any[] = [];

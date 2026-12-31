@@ -1,5 +1,13 @@
 import { CTABanner } from "@/components/CTABanner";
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Our Work with Widows",
+  description:
+    "Standing with widows — compassion rather than judgement, from LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/about/work-with-widows/",
+});
 
 export default function WorkWithWidowsPage() {
   return (

@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SchoolCards } from "@/components/SchoolCards";
 import { BookOpen } from "@phosphor-icons/react/dist/ssr";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Foundation Schools — Revlucy & Solid Foundation",
   description:
     "Explore educational institutions owned and operated by LUCIANA-REV Charity Foundation: Revlucy International School and Solid Foundation.",
-};
+  path: "/programmes/schools/",
+});
 
 export default function SchoolsPage() {
   return (

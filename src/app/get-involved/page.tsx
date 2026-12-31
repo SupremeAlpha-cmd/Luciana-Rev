@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ButtonLink } from "@/components/Button";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Get Involved",
+  description:
+    "You can make a difference — donate, volunteer or partner with LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/get-involved/",
+});
 
 export default function GetInvolvedPage() {
   return (

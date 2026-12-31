@@ -1,4 +1,12 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Our Impact",
+  description:
+    "Every act of kindness matters — the impact of LUCIANA-REV CHARITY FOUNDATION, reported with verified figures only.",
+  path: "/impact/",
+});
 
 export default function ImpactPage() {
   return (

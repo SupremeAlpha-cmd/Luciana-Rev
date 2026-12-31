@@ -5,6 +5,7 @@ import { CTABanner } from "@/components/CTABanner";
 import { PageIntro } from "@/components/PageIntro";
 import { SchoolCards } from "@/components/SchoolCards";
 import { programmes } from "@/data/programmes";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -18,10 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const programme = programmes.find((p) => p.slug === slug);
   if (!programme) return {};
-  return {
+  return pageMetadata({
     title: programme.title,
     description: programme.summary,
-  };
+    path: `/programmes/${slug}/`,
+  });
 }
 
 export default async function ProgrammePage({ params }: Props) {
