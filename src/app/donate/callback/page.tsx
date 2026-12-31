@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DonationOutcome, type DonationOutcomeKind } from "@/components/DonationOutcome";
 import { isValidDonation, verifyTransaction } from "@/lib/flutterwave";
+import { formatMoney, isCurrency } from "@/lib/currency";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function DonateCallback({
   const amount = tx ? Number(tx.amount) : NaN;
   const amountLabel =
     kind !== "failed" && Number.isFinite(amount) && amount > 0
-      ? `₦${amount.toLocaleString("en-NG")}`
+      ? formatMoney(amount, isCurrency(tx?.currency) ? tx.currency : "NGN")
       : undefined;
 
   return (

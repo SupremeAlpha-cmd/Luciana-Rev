@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { DonationCard } from "@/components/DonationCard";
 import { programmes } from "@/data/programmes";
 import { foundationSchools } from "@/data/schools";
 import { registration, site } from "@/data/site";
@@ -41,7 +40,13 @@ export default function HomePage() {
               accountability.
             </p>
           </div>
-          <DonationCard />
+          <div>
+            <Link href="/donate/" className="btn-gold">Donate now</Link>
+            <p className="fine" style={{ marginTop: 14 }}>
+              Give once or monthly, in naira, dollars or pounds — and choose
+              an ongoing project to support.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -182,7 +187,7 @@ export default function HomePage() {
           practical support. Every donation is documented and deployed with
           full accountability.
         </p>
-        <Link href="#donate-card" className="btn-gold">
+        <Link href="/donate/" className="btn-gold">
           Donate now
         </Link>
       </section>
