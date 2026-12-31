@@ -17,6 +17,7 @@ const panelLines: Record<string, string> = {
   "food-essential-relief": "Practical support in urgent hardship",
   "health-wellbeing": "Health is part of human dignity",
   "community-development": "No one is forgotten",
+  "voice-of-restoration": "Every life matters. Nobody should be forgotten",
 };
 
 export default function HomePage() {

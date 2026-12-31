@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Our Programmes",
   description:
-    "Widow support, child support and education, women empowerment, food and essential relief, health and wellbeing, and community development programmes in Nigeria.",
+    "Widow support, child support and education, women empowerment, food and essential relief, health and wellbeing, community development, and Voice of Restoration in Nigeria.",
   path: "/programmes/",
 });
 import { SectionHeading } from "@/components/SectionHeading";
@@ -83,6 +83,16 @@ export default function ProgrammesPage() {
       description: "We want to work alongside communities to identify their needs and develop practical solutions.",
       bullets: [
         "Our long-term goal is to support initiatives that encourage stronger, healthier and more resilient communities.",
+      ],
+    },
+    {
+      title: "7. Voice of Restoration",
+      slug: "voice-of-restoration",
+      description: "Turning pain into purpose, and restoring hope to humanity. Every life matters. Nobody should be forgotten.",
+      bullets: [
+        "Support for vulnerable children, women, widows and widowers.",
+        "Hope, relief, care and dignity for disadvantaged families.",
+        "Beginning in Nigeria, with a vision beyond borders.",
       ],
     },
   ];
