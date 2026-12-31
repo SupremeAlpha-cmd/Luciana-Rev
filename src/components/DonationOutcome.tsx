@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -130,20 +131,13 @@ function Medallion({ kind }: { kind: DonationOutcomeKind }) {
     <div className="mx-auto w-fit rounded-full border border-[#d0992c]/80 p-1.5" aria-hidden="true">
       <div className="flex size-36 items-center justify-center rounded-full bg-[#241038] sm:size-40">
         {kind === "success" ? (
-          <svg viewBox="0 0 64 64" className="size-20 sm:size-24" role="presentation">
-            <path
-              d="M32 54S10 40.6 10 25.4C10 16.9 16.4 11 23.6 11c3.9 0 6.8 1.9 8.4 4.4C33.6 12.9 36.5 11 40.4 11 47.6 11 54 16.9 54 25.4 54 40.6 32 54 32 54Z"
-              fill="#d0992c"
-            />
-            <path
-              d="m23.5 31.5 6 6L41 25"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <Image
+            src="/images/logo-eagle.png"
+            alt=""
+            width={224}
+            height={191}
+            className="h-28 w-28 object-contain sm:h-32 sm:w-32"
+          />
         ) : kind === "pending" ? (
           <svg
             viewBox="0 0 64 64"

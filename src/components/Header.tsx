@@ -48,8 +48,15 @@ export function Header() {
               aria-label={`${site.name} — home`}
               className="flex shrink-0 items-center gap-3 outline-none"
             >
-              <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-border-base">
-                <Image src="/images/logo.jpg" alt="" fill className="object-cover" priority />
+              <div className="relative h-12 w-12 shrink-0">
+                <Image
+                  src="/images/logo-eagle.png"
+                  alt=""
+                  width={96}
+                  height={82}
+                  className="h-full w-full object-contain"
+                  priority
+                />
               </div>
               <span className="flex flex-col leading-tight">
                 <span className="text-[17px] font-extrabold tracking-[-0.01em] text-[#241038] dark:text-[#f7f4fc]">
