@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
 
 const partners = [
   "International charitable organisations",
@@ -12,6 +13,13 @@ const partners = [
   "Donors and philanthropists",
   "Community leaders",
 ];
+
+export const metadata = pageMetadata({
+  title: "Partner With Us",
+  description:
+    "Partner with LUCIANA-REV CHARITY FOUNDATION — we welcome organisations and individuals who share our commitment to helping vulnerable people.",
+  path: "/partner/",
+});
 
 export default function PartnerPage() {
   return (

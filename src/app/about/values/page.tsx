@@ -1,5 +1,13 @@
 import { PageIntro } from "@/components/PageIntro";
 import { values } from "@/data/values";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Our Values",
+  description:
+    "What LUCIANA-REV CHARITY FOUNDATION stands for — the principles that shape everything we do.",
+  path: "/about/values/",
+});
 
 export default function ValuesPage() {
   return (

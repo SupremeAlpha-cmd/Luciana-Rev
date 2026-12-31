@@ -1,4 +1,5 @@
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
 
 const steps = [
   {
@@ -42,6 +43,13 @@ const steps = [
     text: "Continue improving our services.",
   },
 ];
+
+export const metadata = pageMetadata({
+  title: "How We Work",
+  description:
+    "Compassion with responsibility — how LUCIANA-REV CHARITY FOUNDATION listens to communities, identifies genuine need and monitors outcomes.",
+  path: "/about/how-we-work/",
+});
 
 export default function HowWeWorkPage() {
   return (
