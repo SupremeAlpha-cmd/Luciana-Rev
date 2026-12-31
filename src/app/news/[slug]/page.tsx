@@ -7,6 +7,7 @@ import { PortableText } from "@portabletext/react";
 import { client } from "@/../sanity/lib/client";
 import { urlForImage } from "@/../sanity/lib/image";
 import { newsPosts } from "@/data/news";
+import { absoluteUrl } from "@/lib/site-url";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -55,14 +56,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const ogImageUrl = post.mainImage
     ? urlForImage(post.mainImage).url()
-    : "/images/og-image.jpg";
+    : "/images/og-luciana-eagle.png";
 
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/news/${slug}/` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: absoluteUrl(`/news/${slug}/`),
       type: "article",
       publishedTime: post.publishedAt || post.date,
       images: [

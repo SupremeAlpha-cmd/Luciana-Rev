@@ -15,11 +15,10 @@ match) before showing success. Webhook `POST /api/webhooks/flutterwave` checks
 - `FLW_SECRET_HASH` — long random value, same as Flutterwave webhook secret hash.
 - `FLW_MONTHLY_PLAN_ID` — optional; required for true recurring monthly.
   Without it, monthly starts a first gift only and the form says so.
-- `NEXT_PUBLIC_SITE_URL` — optional canonical origin.
+- `NEXT_PUBLIC_SITE_URL` — canonical origin; set in Vercel Production to `https://luciana-rev.com`.
 
 ## Flutterwave dashboard
-- Webhook URL: `https://luciana-rev-mauve.vercel.app/api/webhooks/flutterwave`
-  (replace with custom domain when live; preview URL for test webhooks).
+- Webhook URL: `https://luciana-rev.com/api/webhooks/flutterwave`
 - Set secret hash = `FLW_SECRET_HASH`; enable retries.
 
 ## Test

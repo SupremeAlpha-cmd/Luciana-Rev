@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { siteUrl } from "@/lib/site-url";
 
 export type DonationOutcomeKind = "success" | "pending" | "failed";
 
@@ -194,7 +195,7 @@ export function DonationOutcome({ kind, cancelled = false, amountLabel, referenc
   }
 
   async function handleShare() {
-    const url = `${window.location.origin}/donate/`;
+    const url = `${siteUrl}/donate/`;
     const shareData = {
       title: "Luciana-Rev Charity Foundation",
       text: "I just gave to Luciana-Rev Charity Foundation. Join me in putting hope in someone's hands.",
