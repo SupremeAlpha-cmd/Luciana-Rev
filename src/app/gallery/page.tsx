@@ -1,4 +1,12 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Gallery",
+  description:
+    "Photographs and videos from the activities, projects and community programmes of LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/gallery/",
+});
 
 export default function GalleryPage() {
   return (

@@ -1,5 +1,6 @@
 import { CTABanner } from "@/components/CTABanner";
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
 
 const groups = [
   {
@@ -38,6 +39,13 @@ const groups = [
     ],
   },
 ];
+
+export const metadata = pageMetadata({
+  title: "Who We Support",
+  description:
+    "Reaching people who need help most — widows, children, families and communities supported by LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/about/who-we-support/",
+});
 
 export default function WhoWeSupportPage() {
   return (

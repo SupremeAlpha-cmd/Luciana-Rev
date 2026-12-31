@@ -1,5 +1,6 @@
 import { PageIntro } from "@/components/PageIntro";
 import { VolunteerForm } from "@/components/VolunteerForm";
+import { pageMetadata } from "@/lib/seo";
 
 const activities = [
   "Community projects",
@@ -11,6 +12,13 @@ const activities = [
   "Communications",
   "Professional services",
 ];
+
+export const metadata = pageMetadata({
+  title: "Become a Volunteer",
+  description:
+    "Volunteer with LUCIANA-REV CHARITY FOUNDATION — we welcome people who want to use their time and skills to support our work.",
+  path: "/volunteer/",
+});
 
 export default function VolunteerPage() {
   return (

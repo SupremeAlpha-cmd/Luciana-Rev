@@ -1,5 +1,13 @@
 import { CTABanner } from "@/components/CTABanner";
 import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Our Vision & Mission",
+  description:
+    "A world where no one is forgotten, brought closer through compassion in action — the vision and mission of LUCIANA-REV CHARITY FOUNDATION.",
+  path: "/about/vision-and-mission/",
+});
 
 export default function VisionMissionPage() {
   return (

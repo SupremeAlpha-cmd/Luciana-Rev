@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/PageIntro";
 import { legalLinks } from "@/data/site";
 import { legalPages } from "@/data/legal";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -18,8 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = legalPages.find((p) => p.slug === slug);
   if (!page) return {};
   return {
-    title: page.title,
-    description: `Legal and policy information for LUCIANA-REV CHARITY FOUNDATION — ${page.title}.`,
+    ...pageMetadata({
+      title: page.title,
+      description: `Legal and policy information for LUCIANA-REV CHARITY FOUNDATION — ${page.title}.`,
+      path: `/legal/${slug}/`,
+    }),
     robots: { index: false },
   };
 }
