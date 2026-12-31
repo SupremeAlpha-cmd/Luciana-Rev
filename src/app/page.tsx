@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { PartnershipSection } from "@/components/PartnershipSection";
 import { programmes } from "@/data/programmes";
 import { foundationSchools } from "@/data/schools";
 import { registration, site } from "@/data/site";
@@ -106,6 +107,9 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Partnership — visible on homepage */}
+      <PartnershipSection />
 
       {/* Mission / transparency */}
       <section className="blk where">

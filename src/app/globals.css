@@ -262,3 +262,6 @@
 .dark .mh .give .note{color:#8a7aa8}
 .dark .mh .prog{background:#160c28}
 .dark .mh .story .ph-wrap{background:#160c28}
+
+/* mobile-donate-bar: keep footer clear of sticky Donate bar */
+@media (max-width: 639px) { body { padding-bottom: 76px; } }

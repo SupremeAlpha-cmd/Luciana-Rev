@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { projects, type ProjectSlug } from "@/data/projects";
 import { CURRENCIES, currencyForCountry, formatMoney, type Currency } from "@/lib/currency";
+import { PartnershipSection } from "./PartnershipSection";
 
 export function DonateExperience({ initialCurrency, currencyDetected, initialFrequency, initialProject }: {
   initialCurrency: Currency; currencyDetected: boolean; initialFrequency: string; initialProject: ProjectSlug;
@@ -38,7 +39,7 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
       window.location.href = data.link;
     } catch (err) { setError(err instanceof Error ? err.message : "Could not start checkout."); setBusy(false); }
   }
-  const input = "w-full rounded-xl border border-[#B9A8D4]/60 bg-white/80 px-4 py-3 text-sm text-[#241038] outline-none focus:border-[#B57F1D] dark:border-white/15 dark:bg-white/5 dark:text-white";
+  const input = "min-h-[52px] w-full rounded-xl border border-[#B9A8D4]/60 bg-white/80 px-4 py-3 text-base text-[#241038] outline-none focus:border-[#B57F1D] dark:border-white/15 dark:bg-white/5 dark:text-white";
   const label = "block text-xs font-bold uppercase tracking-wider text-[#241038]/70 dark:text-white/70";
 
   return <>
@@ -67,16 +68,16 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
             <div className="grid grid-cols-2 gap-1 rounded-full bg-[#B9A8D4]/25 p-1" role="group" aria-label="Giving frequency">
               {[["once", "Give once"], ["monthly", "Monthly"]].map(([v, l]) =>
                 <button key={v} type="button" aria-pressed={frequency === v} onClick={() => setFrequency(v)}
-                  className={`rounded-full px-4 py-2.5 text-sm font-bold ${frequency === v ? "bg-[#241038] text-white" : "text-[#241038]/70 dark:text-white/70"}`}>{l}</button>)}
+                  className={`min-h-[48px] rounded-full px-4 py-2.5 text-base font-bold ${frequency === v ? "bg-[#241038] text-white" : "text-[#241038]/70 dark:text-white/70"}`}>{l}</button>)}
             </div>
             <div>
               <label className={label} htmlFor="donate-amount">Amount ({currency})</label>
               <div className="mt-2 flex overflow-hidden rounded-xl border border-[#B9A8D4]/60 bg-white/80 focus-within:border-[#B57F1D] dark:border-white/15 dark:bg-white/5">
                 <span className="flex items-center px-4 font-bold text-[#241038] dark:text-white">{spec.symbol}</span>
-                <input id="donate-amount" className="w-full bg-transparent py-3 text-lg font-semibold text-[#241038] outline-none dark:text-white" type="number" inputMode="decimal"
+                <input id="donate-amount" className="min-h-[52px] w-full bg-transparent py-3 text-lg font-semibold text-[#241038] outline-none dark:text-white" type="number" inputMode="decimal"
                   min={spec.min} max={spec.max} step={currency === "NGN" ? 100 : "0.01"} value={amount} onChange={e => setAmount(e.target.value)} placeholder="Enter amount" required />
                 <select aria-label="Currency" value={currency} onChange={e => setCurrency(e.target.value as Currency)}
-                  className="bg-[#B9A8D4]/25 px-3 text-sm font-bold text-[#241038] outline-none dark:text-white">
+                  className="min-h-[52px] bg-[#B9A8D4]/25 px-3 text-base font-bold text-[#241038] outline-none dark:text-white">
                   {(Object.keys(CURRENCIES) as Currency[]).map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
@@ -98,7 +99,7 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
             {frequency === "monthly" ? <p className="text-xs text-[#3d3350]/80 dark:text-white/60">Monthly giving completes as a recurring Flutterwave plan when the foundation plan is connected; otherwise this starts your first monthly gift.</p> : null}
             {currency === "NGN" ? <p className="text-xs leading-relaxed text-[#3d3350]/80 dark:text-white/60"><strong>Paying by USSD?</strong> Dial the code shown on your phone. If copy doesn’t work in an in-app browser, open checkout in your phone browser or type the code manually — it expires in about 5 minutes.</p> : null}
             {error ? <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-200">{error}</p> : null}
-            <button disabled={busy} className="w-full rounded-full bg-[#B57F1D] px-6 py-3.5 text-sm font-extrabold text-white disabled:opacity-60">
+            <button disabled={busy} className="min-h-[52px] w-full rounded-full bg-[#B57F1D] px-6 py-3.5 text-base font-extrabold text-white disabled:opacity-60">
               {busy ? "Opening secure checkout…" : `Donate${value > 0 ? ` ${formatMoney(value, currency)}` : ""}${frequency === "monthly" ? " monthly" : ""} →`}
             </button>
             <p className="text-center text-xs text-[#3d3350]/80 dark:text-white/60">Secure donation via Flutterwave{currency === "NGN" ? " · Card, Bank Transfer, USSD" : " · Card"}</p>
@@ -106,6 +107,8 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
         </div>
       </div>
     </section>
+
+    <PartnershipSection />
 
     <section className="bg-white py-14 dark:bg-[#150a28] sm:py-20">
       <div className="container-site">
@@ -120,7 +123,7 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
                 <h3 className="mt-1 font-display text-xl font-semibold text-[#241038] dark:text-white">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#3d3350] dark:text-white/70">{p.line}</p>
                 <button type="button" onClick={() => { setProject(p.slug); formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
-                  className="mt-4 text-sm font-bold text-[#241038] underline decoration-[#B57F1D] decoration-2 underline-offset-4 dark:text-white">
+                  className="mt-2 inline-flex min-h-[48px] items-center text-base font-bold text-[#241038] underline decoration-[#B57F1D] decoration-2 underline-offset-4 dark:text-white">
                   Support →
                 </button>
               </div>
