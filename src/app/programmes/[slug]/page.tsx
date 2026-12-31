@@ -41,7 +41,7 @@ export default async function ProgrammePage({ params }: Props) {
             {programme.sections.map((section) => (
               <div key={section.heading}>
                 <h2>{section.heading}</h2>
-                <p>{section.body}</p>
+                {section.body.split("\n\n").map((para) => (<p key={para.slice(0,40)}>{para}</p>))}
                 {section.items ? (
                   <ul>
                     {section.items.map((item) => (
