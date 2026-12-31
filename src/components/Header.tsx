@@ -84,11 +84,11 @@ export function Header() {
             </nav>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <ThemeToggle />
+              <span className="hidden sm:inline-flex"><ThemeToggle /></span>
 
               <Link
                 href="/donate/"
-                className="hidden items-center gap-1.5 rounded-full bg-[#d0992c] px-6 py-2.5 text-sm font-extrabold text-[#241038] transition-colors hover:bg-[#b57f1d] hover:text-white sm:inline-flex"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full bg-[#d0992c] px-4 text-sm font-extrabold text-[#241038] transition-colors hover:bg-[#b57f1d] hover:text-white sm:px-6"
               >
                 Donate
               </Link>
@@ -99,7 +99,7 @@ export function Header() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-base bg-surface text-text-main transition-colors hover:bg-surface-alt xl:hidden"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-border-base bg-surface text-text-main transition-colors hover:bg-surface-alt xl:hidden"
               >
                 {menuOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
               </button>
@@ -120,7 +120,7 @@ export function Header() {
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex min-h-[48px] items-center rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                         item.href === "/donate/"
                           ? "mt-3 bg-gold-400 text-center text-primary-950"
                           : isActive(item.href)
@@ -140,6 +140,15 @@ export function Header() {
           </div>
         )}
       </header>
+      {!pathname?.startsWith("/donate") && (
+        <>
+          <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5dcf4] bg-white/95 p-3 backdrop-blur-md dark:border-[#2b184a] dark:bg-[#0c0617]/95 sm:hidden">
+            <Link href="/donate/" className="flex min-h-[52px] items-center justify-center rounded-full bg-[#d0992c] px-6 text-base font-extrabold text-[#241038]">
+              Donate
+            </Link>
+          </div>
+        </>
+      )}
     </>
   );
 }

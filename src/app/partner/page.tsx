@@ -1,71 +1,87 @@
+import Image from "next/image";
 import Link from "next/link";
-import { PageIntro } from "@/components/PageIntro";
+import { pageMetadata } from "@/lib/seo";
+import { PartnershipSection } from "@/components/PartnershipSection";
+import { PartnerEnquiryForm } from "@/components/PartnerEnquiryForm";
+import { projects, isProjectSlug } from "@/data/projects";
 
-const partners = [
-  "International charitable organisations",
-  "Community organisations",
-  "Businesses",
-  "Churches and faith-based organisations",
-  "Foundations",
-  "Volunteers",
-  "Professionals",
-  "Donors and philanthropists",
-  "Community leaders",
+export const metadata = pageMetadata({
+  title: "Partner With Us",
+  description:
+    "We're open for partnership. Corporate and CSR, churches, schools, NGOs, diaspora champions and in-kind partners can help Luciana-Rev build a school, an orphanage, a hospital and a workshop.",
+  path: "/partner/",
+});
+
+const steps = [
+  { title: "1. Enquiry", line: "Tell us who you are and how you'd like to partner using the form below." },
+  { title: "2. Conversation", line: "We talk through the project, what you can offer, and what a good partnership looks like." },
+  { title: "3. Agreement & updates", line: "We agree the scope in writing and keep you updated as the work progresses." },
 ];
 
-export default function PartnerPage() {
+export default async function PartnerPage({ searchParams }: { searchParams: Promise<{ project?: string }> }) {
+  const params = await searchParams;
   return (
     <>
-      <PageIntro
-        eyebrow="Get Involved"
-        title="Partner With Us"
-      >
-        <p>
-          We welcome organisations and individuals who share our commitment to
-          helping vulnerable people.
-        </p>
-      </PageIntro>
-
-      <section className="py-14 sm:py-16">
-        <div className="container-site grid gap-12 lg:grid-cols-2">
-          <div className="prose-site">
-            <p>
-              Partnership lies at the heart of our vision. As our capacity
-              grows, we hope to collaborate with:
+      <section className="bg-[#f7f4fc] py-14 dark:bg-[#0c0617] sm:py-20">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#b57f1d]">Get involved · Partnership</p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] text-[#241038] dark:text-white sm:text-6xl">
+              We&apos;re open for <em className="text-[#b57f1d]">partnership</em>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#3d3350] dark:text-white/75 sm:text-lg">
+              Businesses, churches, schools, NGOs, diaspora champions and
+              skilled professionals — there is a place for you in this work.
+              Partner on a named project, or stand with the foundation as a whole.
             </p>
-            <ul>
-              {partners.map((partner) => (
-                <li key={partner}>{partner}</li>
-              ))}
-            </ul>
-            <p>
-              Together, we can reach further, serve better and create greater
-              impact.
-            </p>
-          </div>
-          <div className="flex flex-col justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-primary-800 to-primary-950 p-8 text-white elevation-2 sm:p-10">
-            <h2 className="font-display text-2xl font-semibold">
-              Let&apos;s talk
-            </h2>
-            <p className="mt-3 text-white/90">
-              If your organisation or church shares our commitment to
-              supporting vulnerable communities, we would love to hear from
-              you.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-4">
-              <Link
-                href="/contact/"
-                className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-primary-950 transition-all hover:bg-gold-400 hover:shadow-md"
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="/donate/"
-                className="rounded-xl border-2 border-white/80 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                Support Our Work
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#partner-enquiry" className="inline-flex min-h-[52px] items-center rounded-full bg-[#b57f1d] px-8 text-base font-extrabold text-white transition-colors hover:bg-[#241038]">
+                Partner with us →
+              </a>
+              <Link href="/donate/" className="inline-flex min-h-[52px] items-center rounded-full border border-[#b9a8d4] px-8 text-base font-bold text-[#241038] transition-colors hover:bg-white dark:text-white dark:hover:bg-white/10">
+                Donate
               </Link>
             </div>
+          </div>
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl">
+            <Image src="/images/hero-children.jpg" alt="Children supported through Luciana-Rev" fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-cover object-top" />
+          </div>
+        </div>
+      </section>
+
+      <PartnershipSection compact />
+
+      <section className="bg-white py-14 dark:bg-[#150a28] sm:py-20">
+        <div className="container-site">
+          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#b57f1d]">Sponsor a project</p>
+          <h2 className="mt-2 font-display text-4xl font-semibold text-[#241038] dark:text-white">Ongoing Projects</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {projects.map((p) => (
+              <article key={p.slug} className="overflow-hidden rounded-3xl border border-[#b9a8d4]/40 bg-[#f7f4fc] dark:border-white/10 dark:bg-white/5">
+                <div className="relative aspect-[4/3]"><Image src={p.image} alt={p.alt} fill sizes="(max-width:640px) 100vw, 300px" className="object-cover" /></div>
+                <div className="p-5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-[#b57f1d]">{p.category}</p>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-[#241038] dark:text-white">{p.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#3d3350] dark:text-white/70">{p.line}</p>
+                  <Link href={`/partner/?project=${p.slug}#partner-enquiry`} className="mt-3 inline-flex min-h-[48px] items-center text-base font-bold text-[#241038] underline decoration-[#b57f1d] decoration-2 underline-offset-4 dark:text-white">
+                    Partner on this →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-14 grid gap-4 sm:grid-cols-3">
+            {steps.map((s) => (
+              <article key={s.title} className="rounded-3xl border border-[#b9a8d4]/40 bg-[#f7f4fc] p-6 dark:border-white/10 dark:bg-white/5">
+                <h3 className="font-display text-xl font-semibold text-[#241038] dark:text-white">{s.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#3d3350] dark:text-white/70">{s.line}</p>
+              </article>
+            ))}
+          </div>
+
+          <div id="partner-enquiry" className="mx-auto mt-14 max-w-3xl scroll-mt-24">
+            <PartnerEnquiryForm initialProject={isProjectSlug(params.project) ? params.project : "general"} />
           </div>
         </div>
       </section>
