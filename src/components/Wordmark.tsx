@@ -10,15 +10,13 @@ export function Wordmark({
 }) {
   return (
     <span className={`flex items-center gap-3.5 ${className}`}>
-      <span
-        className="relative h-11 w-11 shrink-0 overflow-hidden shadow-md"
-        style={{ borderRadius: "28%" }}
-      >
+      <span className="relative h-14 w-14 shrink-0">
         <Image
-          src="/images/logo.jpg"
+          src="/images/logo-eagle.png"
           alt={site.name}
-          fill
-          className="object-cover"
+          width={112}
+          height={95}
+          className="h-full w-full object-contain"
         />
       </span>
       <span className="leading-tight">

@@ -6,12 +6,12 @@ export function CTABanner() {
   return (
     <section className="relative w-full overflow-hidden bg-primary-950 bg-subtle-grid py-20 text-white">
       <div className="container-site relative z-10 flex flex-col items-center gap-8 text-center">
-        <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5">
+        <div className="relative h-20 w-20">
           <Image
-            src="/images/logo.jpg"
+            src="/images/logo-eagle.png"
             alt="Luciana-Rev Charity Foundation"
-            width={56}
-            height={56}
+            width={160}
+            height={136}
             className="h-full w-full object-contain"
           />
         </div>

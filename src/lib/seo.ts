@@ -7,7 +7,7 @@ export const defaultDescription =
   "LUCIANA-REV CHARITY FOUNDATION is a Nigeria-registered charity (CAC 8075036) supporting widows, vulnerable children, women and families through relief, education and empowerment. Giving Hope. Changing Lives.";
 
 export const ogImage = {
-  url: "/opengraph-image",
+  url: "/images/og-luciana-eagle.png",
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.tagline}`,
