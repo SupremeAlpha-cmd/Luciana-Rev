@@ -1,10 +1,11 @@
 /**
  * Canonical site origin, env-aware.
- * Set NEXT_PUBLIC_SITE_URL when the custom domain (luciana-rev.com) is live;
- * until then production falls back to the current Vercel domain so OG tags,
- * canonicals, sitemap and JSON-LD never point at a placeholder.
+ * NEXT_PUBLIC_SITE_URL is set in Vercel Production to https://luciana-rev.com
+ * (custom domain live 31 Dec 2026). The fallback is that same domain so OG
+ * tags, canonicals, sitemap, robots and JSON-LD never point at the old
+ * Vercel preview/production hostname, even if the env var is missing.
  */
-const FALLBACK = "https://luciana-rev-mauve.vercel.app";
+const FALLBACK = "https://luciana-rev.com";
 
 function normalize(value?: string): string | undefined {
   if (!value) return undefined;

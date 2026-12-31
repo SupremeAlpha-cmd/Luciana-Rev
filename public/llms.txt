@@ -9,6 +9,7 @@
 - CAC registration number: 8075036
 - Date of incorporation: 14 November 2024
 - Tax Identification Number (TIN): 32456430-0001
+- Website: https://luciana-rev.com
 - Email: lucianarevcharityfoundation@gmail.com
 - Telephone: +44 7405 433256
 - Area served: Nigeria, with a long-term vision for international partnerships
@@ -31,18 +32,18 @@ Widows and bereaved women, vulnerable children, women, struggling families and m
 
 ## Key pages
 
-- Home: /
-- About: /about/
-- Programmes: /programmes/
-- Foundation schools: /programmes/schools/
-- Impact: /impact/
-- Get involved: /get-involved/
-- Volunteer: /volunteer/
-- Partner with us: /partner/
-- Donate: /donate/
-- Contact and FAQ: /contact/
-- News and stories: /news/
-- Gallery: /gallery/
+- Home: https://luciana-rev.com/
+- About: https://luciana-rev.com/about/
+- Programmes: https://luciana-rev.com/programmes/
+- Foundation schools: https://luciana-rev.com/programmes/schools/
+- Impact: https://luciana-rev.com/impact/
+- Get involved: https://luciana-rev.com/get-involved/
+- Volunteer: https://luciana-rev.com/volunteer/
+- Partner with us: https://luciana-rev.com/partner/
+- Donate: https://luciana-rev.com/donate/
+- Contact and FAQ: https://luciana-rev.com/contact/
+- News and stories: https://luciana-rev.com/news/
+- Gallery: https://luciana-rev.com/gallery/
 
 ## Transparency
 

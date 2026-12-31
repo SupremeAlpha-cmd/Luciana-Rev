@@ -34,7 +34,7 @@ export const contact: ContactInfo = {
   email: "lucianarevcharityfoundation@gmail.com",
   phone: "+44 7405 433256",
   address: "Address to be confirmed", // PLACEHOLDER — replace with the official address
-  website: "https://your-domain.example", // PLACEHOLDER — replace with the final domain
+  website: "https://luciana-rev.com",
 };
 
 export const socials: NavItem[] = [
