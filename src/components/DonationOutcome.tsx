@@ -13,6 +13,8 @@ type Props = {
   /** Pre-formatted, e.g. "₦25,000". Only passed when an amount is confirmed or pending. */
   amountLabel?: string;
   reference?: string;
+  /** True only when the branded thank-you email is actually configured. */
+  thankYouEmail?: boolean;
 };
 
 const CONFETTI_COLORS = ["#d0992c", "#f3c86a", "#241038", "#573486", "#fff3d6"];
@@ -172,7 +174,7 @@ function Medallion({ kind }: { kind: DonationOutcomeKind }) {
   );
 }
 
-export function DonationOutcome({ kind, cancelled = false, amountLabel, reference }: Props) {
+export function DonationOutcome({ kind, cancelled = false, amountLabel, reference, thankYouEmail = false }: Props) {
   const canvasRef = useConfettiBurst(kind === "success");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle");
@@ -220,13 +222,17 @@ export function DonationOutcome({ kind, cancelled = false, amountLabel, referenc
       ? {
           eyebrow: "Thank you for giving",
           headline: "You just put hope in someone’s hands.",
-          body: `Your ${amountLabel ? `${amountLabel} ` : ""}gift has been received and verified. Because of you, a family will feel seen, supported and not forgotten. A receipt is on its way to your email.`,
+          body: `Your ${amountLabel ? `${amountLabel} ` : ""}gift has been received and verified. Because of you, a family will feel seen, supported and not forgotten. ${
+            thankYouEmail
+              ? "A thank-you email from the foundation is on its way, and Flutterwave will send your payment receipt."
+              : "Flutterwave will send your payment receipt to your email."
+          }`,
         }
       : kind === "pending"
         ? {
             eyebrow: "Payment pending",
             headline: "We’re still confirming your gift.",
-            body: "Your payment has not been confirmed yet, so please don’t pay again. Keep your reference safe — a receipt will be sent to your email once Flutterwave confirms it. If it doesn’t clear shortly, contact the foundation with your reference.",
+            body: "Your payment has not been confirmed yet, so please don’t pay again. Keep your reference safe — Flutterwave will email your receipt once it confirms the payment. If it doesn’t clear shortly, contact the foundation with your reference.",
           }
         : {
             eyebrow: cancelled ? "Donation cancelled" : "Donation not completed",

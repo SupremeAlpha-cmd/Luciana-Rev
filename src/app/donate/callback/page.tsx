@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DonationOutcome, type DonationOutcomeKind } from "@/components/DonationOutcome";
 import { isValidDonation, verifyTransaction } from "@/lib/flutterwave";
 import { formatMoney, isCurrency } from "@/lib/currency";
+import { donorEmailConfigured } from "@/lib/donor-email";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +44,7 @@ export default async function DonateCallback({
       cancelled={cancelled}
       amountLabel={amountLabel}
       reference={tx?.tx_ref ?? params.tx_ref}
+      thankYouEmail={donorEmailConfigured()}
     />
   );
 }
