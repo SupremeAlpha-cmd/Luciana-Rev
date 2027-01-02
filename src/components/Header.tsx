@@ -27,7 +27,7 @@ export function Header() {
 
   const navLinks = nav.filter((item) => item.href !== "/donate/");
 
-  if (pathname?.startsWith("/studio")) {
+  if (pathname?.startsWith("/admin")) {
     return null;
   }
 
@@ -66,7 +66,7 @@ export function Header() {
               </span>
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-center gap-1 xl:flex">
+            <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-center gap-1 min-[1440px]:flex">
               {navLinks.map((item) => (
                 <Link
                   key={item.href}
@@ -99,7 +99,7 @@ export function Header() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-border-base bg-surface text-text-main transition-colors hover:bg-surface-alt xl:hidden"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-border-base bg-surface text-text-main transition-colors hover:bg-surface-alt min-[1440px]:hidden"
               >
                 {menuOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
               </button>
@@ -110,7 +110,7 @@ export function Header() {
         {menuOpen && (
           <div
             id="mobile-menu"
-            className="border-t border-border-base bg-surface xl:hidden"
+            className="border-t border-border-base bg-surface min-[1440px]:hidden"
           >
             <nav aria-label="Mobile navigation" className="container-site py-4">
               <ul className="space-y-1">

@@ -3,7 +3,7 @@ import { NewsGrid } from "./NewsListClient";
 import { fetchStoryCards } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 
-// CMS posts appear as soon as they are published in /studio.
+// CMS posts appear as soon as they are published in /admin.
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 

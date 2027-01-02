@@ -24,7 +24,7 @@ const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
 export function Footer() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/studio")) {
+  if (pathname?.startsWith("/admin")) {
     return null;
   }
 

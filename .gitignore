@@ -52,3 +52,7 @@ next-env.d.ts
 /public/icons/favicon-32.png
 /src/app/icon.png
 /src/app/apple-icon.png
+
+# self-owned CMS local-dev store + uploads (never commit)
+.cms-local.json
+/public/uploads/

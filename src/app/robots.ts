@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
-const disallow = ["/studio/", "/api/", "/donate/callback/"];
+const disallow = ["/admin/", "/api/", "/donate/callback/"];
 
 /** AI answer-engine crawlers are explicitly welcome (GEO). */
 const aiCrawlers = [
