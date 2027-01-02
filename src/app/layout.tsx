@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 /**
  * Structured data (SEO + GEO): one factual entity graph so search engines
  * and AI answer engines describe the foundation correctly.
- * Only verified facts: CAC registration, contact email/phone, programmes.
+ * Only verified facts: CAC registration, contact email, programmes.
  * No invented address, socials, stats or ratings.
  */
 const jsonLd = {
@@ -95,7 +95,7 @@ const jsonLd = {
       logo: absoluteUrl("/images/logo-eagle-512.png"),
       image: absoluteUrl("/images/og-luciana-eagle.png"),
       email: contact.email,
-      telephone: contact.phone,
+      ...(contact.phone ? { telephone: contact.phone } : {}),
       foundingDate: "2024-11-14",
       identifier: [
         {
@@ -122,7 +122,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "general enquiries",
         email: contact.email,
-        telephone: contact.phone,
+        ...(contact.phone ? { telephone: contact.phone } : {}),
         availableLanguage: ["en"],
       },
       potentialAction: {

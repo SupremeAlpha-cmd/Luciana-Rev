@@ -124,16 +124,18 @@ export function Footer() {
                 </span>
               </a>
 
-              <a
-                href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                className="flex min-h-[48px] items-center gap-2.5 transition-colors hover:text-white"
-              >
-                <Phone size={16} weight="regular" className="shrink-0 text-gold-300" />
-                <span>
-                  <span className="block text-[11px] font-bold uppercase tracking-[.14em] text-white/50">Call us</span>
-                  <span className="block font-semibold text-white/90">{contact.phone}</span>
-                </span>
-              </a>
+              {contact.phone && (
+                <a
+                  href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                  className="flex min-h-[48px] items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <Phone size={16} weight="regular" className="shrink-0 text-gold-300" />
+                  <span>
+                    <span className="block text-[11px] font-bold uppercase tracking-[.14em] text-white/50">Call us</span>
+                    <span className="block font-semibold text-white/90">{contact.phone}</span>
+                  </span>
+                </a>
+              )}
 
               <p className="mt-3 leading-relaxed text-white/60">
                 Registered in {registration.country} · CAC {registration.number} · TIN {registration.tin}

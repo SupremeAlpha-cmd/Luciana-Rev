@@ -25,7 +25,8 @@ export const registration = {
 
 export type ContactInfo = {
   email: string;
-  phone: string;
+  /** Null until the foundation confirms an official phone number — never invent one. */
+  phone: string | null;
   /** Null until the foundation confirms an official address — never invent one. */
   address: string | null;
   website: string;
@@ -33,7 +34,7 @@ export type ContactInfo = {
 
 export const contact: ContactInfo = {
   email: "lucianarevcharityfoundation@gmail.com",
-  phone: "+44 7405 433256",
+  phone: null, // set when the foundation confirms an official phone number
   address: null, // set when the foundation confirms an official address
   website: "https://luciana-rev.com",
 };
