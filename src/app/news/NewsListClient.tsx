@@ -1,83 +1,80 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { client } from "../../../sanity/lib/client";
-import { groq } from "next-sanity";
 import { urlForImage } from "../../../sanity/lib/image";
+import { CATEGORY_LABELS, formatStoryDate, type StoryCard } from "@/lib/news";
 
-const query = groq`*[_type == "story"] | order(publishedAt desc) {
-  _id,
-  title,
-  "slug": slug.current,
-  publishedAt,
-  excerpt,
-  category,
-  mainImage
-}`;
-
-export function NewsListClient({ initialStories }: { initialStories: any[] }) {
-  const [stories, setStories] = useState<any[]>(initialStories);
-
-  useEffect(() => {
-    client
-      .fetch(query)
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setStories(data);
-        }
-      })
-      .catch((err) => {
-        console.warn("Client live fetch from Sanity failed:", err);
-      });
-  }, []);
-
+/** Server-rendered news grid — CMS posts and seed posts, newest first. */
+export function NewsGrid({ stories }: { stories: StoryCard[] }) {
   if (stories.length === 0) {
     return (
-      <p className="col-span-full text-center text-text-muted">
-        No stories published yet. Check back soon!
+      <p className="mx-auto mt-12 max-w-xl text-center text-base leading-relaxed text-text-muted">
+        No stories published yet. Check back soon — updates from our projects
+        and the communities we serve will appear here.
       </p>
     );
   }
-
   return (
     <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {stories.map((post: any) => (
+      {stories.map((post) => (
         <Link
           key={post._id}
           href={`/news/${post.slug}/`}
-          className="elevation-1 glass-card group flex flex-col rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-md"
+          className="elevation-1 glass-card group flex flex-col overflow-hidden rounded-3xl transition-all hover:-translate-y-1 hover:shadow-md"
         >
-          {post.mainImage && (
-            <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl bg-primary-100/50 dark:bg-primary-950/50">
-              <img
-                src={urlForImage(post.mainImage).url()}
-                alt={post.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          {post.mainImage?.asset ? (
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-100/50 dark:bg-primary-950/50">
+              <Image
+                src={urlForImage(post.mainImage).width(800).height(500).url()}
+                alt={post.mainImage.alt || post.title}
+                fill
+                sizes="(max-width:640px) 100vw, 360px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              {post.hasVideo ? (
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#241038]/85 px-3 py-1 text-xs font-bold text-white">
+                  ▶ Video
+                </span>
+              ) : null}
+            </div>
+          ) : (
+            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#241038] px-6 text-center">
+              <span className="font-display text-lg italic leading-snug text-[#f3c86a]">
+                Giving Hope. Changing Lives.
+              </span>
             </div>
           )}
-          {post.publishedAt && (
-            <time
-              dateTime={post.publishedAt}
-              className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400"
-            >
-              {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </time>
-          )}
-          <h3 className="mt-2 font-display text-xl font-semibold text-primary-950 transition-colors group-hover:text-primary-700 dark:text-white dark:group-hover:text-gold-300">
-            {post.title}
-          </h3>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted line-clamp-3">
-            {post.excerpt}
-          </p>
-          <span className="mt-4 text-sm font-bold text-gold-700 transition-colors group-hover:text-gold-800 dark:text-gold-400">
-            Read more →
-          </span>
+          <div className="flex flex-1 flex-col p-6">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-widest text-gold-700 dark:text-gold-400">
+              {post.category ? <span>{CATEGORY_LABELS[post.category] ?? post.category}</span> : null}
+              {post.isFeatured ? (
+                <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-gold-800 dark:bg-gold-500/20 dark:text-gold-300">
+                  Featured
+                </span>
+              ) : null}
+            </p>
+            <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-primary-950 transition-colors group-hover:text-primary-700 dark:text-white dark:group-hover:text-gold-300">
+              {post.title}
+            </h3>
+            {post.excerpt ? (
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted line-clamp-3">
+                {post.excerpt}
+              </p>
+            ) : (
+              <span className="flex-1" />
+            )}
+            <p className="mt-4 flex items-center justify-between gap-3">
+              {post.publishedAt ? (
+                <time dateTime={post.publishedAt} className="text-sm text-text-muted">
+                  {formatStoryDate(post.publishedAt)}
+                </time>
+              ) : (
+                <span />
+              )}
+              <span className="inline-flex min-h-[48px] items-center text-sm font-bold text-gold-700 dark:text-gold-400">
+                Read more →
+              </span>
+            </p>
+          </div>
         </Link>
       ))}
     </div>
