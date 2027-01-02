@@ -2,89 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { client } from "@/../sanity/lib/client";
-import { urlForImage } from "@/../sanity/lib/image";
-import { newsPosts } from "@/data/news";
 import { absoluteUrl } from "@/lib/site-url";
-import { CATEGORY_LABELS, formatStoryDate, storyQuery } from "@/lib/news";
+import { CATEGORY_LABELS, fetchStory, formatStoryDate } from "@/lib/news";
 import { StoryBody } from "@/components/StoryBody";
 import { StoryVideo } from "@/components/StoryMedia";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = true;
+export const dynamic = "force-dynamic";
 export const revalidate = 0;
-
-type GalleryImage = {
-  _key?: string;
-  asset?: unknown;
-  alt?: string;
-  caption?: string;
-  url?: string;
-};
-
-type Post = {
-  title: string;
-  slug: string;
-  publishedAt?: string;
-  date?: string;
-  excerpt?: string;
-  category?: string;
-  author?: string;
-  mainImage?: { asset?: unknown; alt?: string; caption?: string } | null;
-  videoUrl?: string;
-  videoFileUrl?: string;
-  gallery?: GalleryImage[];
-  body?: unknown[];
-};
-
-async function getPost(slug: string): Promise<Post | null> {
-  try {
-    const post = await client.fetch(storyQuery, { slug });
-    if (post) return post as Post;
-  } catch {
-    // Fall through to seed posts.
-  }
-  const seed = newsPosts.find((p) => p.slug === slug && !p.draft);
-  return seed ? { ...seed, body: seed.body } : null;
-}
-
-export async function generateStaticParams() {
-  try {
-    const slugs: string[] = await client.fetch(
-      `*[_type == "story" && defined(slug.current)][].slug.current`,
-    );
-    return Array.from(
-      new Set([...slugs, ...newsPosts.map((p) => p.slug)]),
-    ).map((slug) => ({ slug }));
-  } catch {
-    return newsPosts.map((post) => ({ slug: post.slug }));
-  }
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await fetchStory(slug);
   if (!post) return {};
-  const ogImageUrl = post.mainImage?.asset
-    ? urlForImage(post.mainImage).width(1200).height(630).url()
-    : "/images/og-luciana-eagle.png";
+  const ogImageUrl = post.mainImageUrl || "/images/og-luciana-eagle.png";
   return {
     title: post.title,
-    description: post.excerpt,
+    description: post.excerpt || undefined,
     alternates: { canonical: `/news/${slug}/` },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description: post.excerpt || undefined,
       url: absoluteUrl(`/news/${slug}/`),
       type: "article",
-      publishedTime: post.publishedAt || post.date,
-      images: [{ url: ogImageUrl, alt: post.title }],
+      publishedTime: post.publishedAt || undefined,
+      images: [{ url: ogImageUrl, alt: post.mainImageAlt || post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
+      description: post.excerpt || undefined,
       images: [ogImageUrl],
     },
   };
@@ -92,15 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NewsPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await fetchStory(slug);
   if (!post) return notFound();
-
-  const publishDate = post.publishedAt || post.date;
-  const isSeedBody =
-    Array.isArray(post.body) &&
-    post.body.length > 0 &&
-    typeof post.body[0] === "string";
-  const gallery = (post.gallery ?? []).filter((g) => g.asset || g.url);
 
   return (
     <article className="py-10 sm:py-16">
@@ -118,13 +59,15 @@ export default async function NewsPostPage({ params }: Props) {
           {post.category ? (
             <span>{CATEGORY_LABELS[post.category] ?? post.category}</span>
           ) : null}
-          {publishDate ? (
-            <time dateTime={publishDate}>{formatStoryDate(publishDate)}</time>
+          {post.publishedAt ? (
+            <time dateTime={post.publishedAt}>{formatStoryDate(post.publishedAt)}</time>
           ) : null}
-          {post.author ? <span className="normal-case tracking-normal text-text-muted">by {post.author}</span> : null}
+          {post.author ? (
+            <span className="normal-case tracking-normal text-text-muted">by {post.author}</span>
+          ) : null}
         </p>
 
-        <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.12] text-primary-950 sm:text-5xl dark:text-white">
+        <h1 className="mt-3 break-words font-display text-4xl font-semibold leading-[1.12] text-primary-950 sm:text-5xl dark:text-white">
           {post.title}
         </h1>
         {post.excerpt ? (
@@ -138,12 +81,12 @@ export default async function NewsPostPage({ params }: Props) {
             fileUrl={post.videoFileUrl}
             title={post.title}
           />
-        ) : post.mainImage?.asset ? (
+        ) : post.mainImageUrl ? (
           <figure className="my-8">
             <div className="overflow-hidden rounded-3xl border border-border-base dark:border-white/10">
               <Image
-                src={urlForImage(post.mainImage).width(1200).url()}
-                alt={post.mainImage.alt || post.title}
+                src={post.mainImageUrl}
+                alt={post.mainImageAlt || post.title}
                 width={1200}
                 height={800}
                 priority
@@ -151,41 +94,36 @@ export default async function NewsPostPage({ params }: Props) {
                 className="h-auto w-full object-cover"
               />
             </div>
-            {post.mainImage.caption ? (
+            {post.mainImageAlt ? (
               <figcaption className="mt-3 text-center text-sm text-text-muted">
-                {post.mainImage.caption}
+                {post.mainImageAlt}
               </figcaption>
             ) : null}
           </figure>
         ) : null}
 
         <div className="prose-site mt-6">
-          {isSeedBody ? (
-            (post.body as string[]).map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))
-          ) : Array.isArray(post.body) && post.body.length > 0 ? (
-            <StoryBody value={post.body} />
+          {post.body.trim() ? (
+            <StoryBody body={post.body} title={post.title} />
           ) : post.excerpt ? (
             <p>{post.excerpt}</p>
           ) : null}
         </div>
 
-        {gallery.length > 0 ? (
+        {post.gallery.length > 0 ? (
           <section aria-label="Picture gallery" className="mt-12">
             <h2 className="font-display text-2xl font-semibold text-primary-950 dark:text-white">
               Pictures
             </h2>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
-              {gallery.map((image, idx) => (
-                <figure key={image._key ?? idx} className={idx === 0 && gallery.length % 2 === 1 ? "col-span-2" : ""}>
+              {post.gallery.map((image, idx) => (
+                <figure
+                  key={`${image.url}-${idx}`}
+                  className={idx === 0 && post.gallery.length % 2 === 1 ? "col-span-2" : ""}
+                >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border-base dark:border-white/10">
                     <Image
-                      src={
-                        image.asset
-                          ? urlForImage(image).width(900).url()
-                          : (image.url as string)
-                      }
+                      src={image.url}
                       alt={image.alt || post.title}
                       fill
                       sizes="(max-width:640px) 50vw, 380px"

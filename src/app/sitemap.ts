@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { programmes } from "@/data/programmes";
 import { legalLinks } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
+import { listPublishedPosts } from "@/lib/cms/store";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 type Entry = {
   path: string;
@@ -43,12 +44,19 @@ const entries: Entry[] = [
   })),
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  return entries.map((entry) => ({
+  const pages = entries.map((entry) => ({
     url: `${siteUrl}${entry.path}`,
     lastModified,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
   }));
+  const stories = (await listPublishedPosts()).map((post) => ({
+    url: `${siteUrl}/news/${post.slug}/`,
+    lastModified: post.updatedAt ? new Date(post.updatedAt) : lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
+  }));
+  return [...pages, ...stories];
 }
