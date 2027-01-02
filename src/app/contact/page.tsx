@@ -71,18 +71,20 @@ export default function ContactPage() {
                     <span className="min-w-0 break-all">{contact.email}</span>
                   </a>
                 </div>
-                <div>
-                  <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
-                    Telephone
-                  </p>
-                  <a
-                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                    className="mt-1 flex min-h-[48px] items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
-                  >
-                    <Phone className="h-4 w-4 text-primary-600 dark:text-gold-400" />
-                    <span>{contact.phone}</span>
-                  </a>
-                </div>
+                {contact.phone && (
+                  <div>
+                    <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
+                      Telephone
+                    </p>
+                    <a
+                      href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                      className="mt-1 flex min-h-[48px] items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
+                    >
+                      <Phone className="h-4 w-4 text-primary-600 dark:text-gold-400" />
+                      <span>{contact.phone}</span>
+                    </a>
+                  </div>
+                )}
                 {contact.address && (
                   <div>
                     <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
