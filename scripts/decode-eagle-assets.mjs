@@ -31,4 +31,12 @@ for (const [name, destinations] of Object.entries(targets)) {
     writeFileSync(path, bytes);
   }
 }
-console.log("Decoded eagle logo/OG PNG assets.");
+{
+  const encoded = readFileSync(join(root, "assets/founder/founder.jpg.b64"), "utf8");
+  const bytes = Buffer.from(encoded.replace(/\s/g, ""), "base64");
+  if (bytes.subarray(0, 3).toString("hex") !== "ffd8ff") throw new Error("founder.jpg.b64 did not decode to a JPEG");
+  const path = join(root, "public/images/founder.jpg");
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, bytes);
+}
+console.log("Decoded eagle assets + founder photo.");
