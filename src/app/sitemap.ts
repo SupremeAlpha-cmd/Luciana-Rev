@@ -15,6 +15,7 @@ const entries: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/donate/", priority: 0.95, changeFrequency: "monthly" },
   { path: "/about/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/about/founder/", priority: 0.85, changeFrequency: "monthly" },
   { path: "/programmes/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/programmes/schools/", priority: 0.85, changeFrequency: "monthly" },
   ...programmes.map((programme) => ({

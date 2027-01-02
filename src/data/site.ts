@@ -53,6 +53,7 @@ export const forms = {
 export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
+  { label: "Our Founder", href: "/about/founder/" },
   { label: "Our Programmes", href: "/programmes/" },
   { label: "Our Impact", href: "/impact/" },
   { label: "Get Involved", href: "/get-involved/" },
@@ -65,6 +66,7 @@ export const nav: NavItem[] = [
 export const footerQuickLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
+  { label: "About the Founder", href: "/about/founder/" },
   { label: "Our Programmes", href: "/programmes/" },
   { label: "Foundation Schools", href: "/programmes/schools/" },
   { label: "Our Impact", href: "/impact/" },

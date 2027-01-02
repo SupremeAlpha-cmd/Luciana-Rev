@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,6 +18,36 @@ export default function AboutPage() {
           eyebrow="About Us"
           title="Who We Are"
         />
+
+        {/* Founder story entry */}
+        <Link
+          href="/about/founder/"
+          className="group mx-auto mt-12 flex max-w-3xl flex-col gap-6 rounded-3xl bg-[#241038] p-8 text-white transition-colors hover:bg-[#2e1a4d] sm:flex-row sm:items-center sm:p-10"
+        >
+          <Image
+            src="/images/logo-eagle.png"
+            alt=""
+            width={160}
+            height={137}
+            className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+          />
+          <span>
+            <span className="text-xs font-extrabold uppercase tracking-[.22em] text-[#d0992c]">
+              About the founder
+            </span>
+            <span className="mt-2 block font-display text-2xl font-semibold leading-snug sm:text-3xl">
+              The story behind Luciana-Rev
+            </span>
+            <span className="mt-3 block text-base leading-relaxed text-white/75">
+              Behind every vision is a story — a journey of pain, resilience,
+              faith and a determination to make a difference. &ldquo;My past
+              does not define me, and my pain will not be wasted.&rdquo;
+            </span>
+            <span className="mt-4 inline-flex min-h-[48px] items-center text-base font-extrabold text-[#f3c86a] underline decoration-[#d0992c] decoration-2 underline-offset-4">
+              Read her story →
+            </span>
+          </span>
+        </Link>
         <div className="prose-site mx-auto mt-12 max-w-3xl">
           <p>
             <strong>LUCIANA-REV CHARITY FOUNDATION</strong> is a registered corporate
