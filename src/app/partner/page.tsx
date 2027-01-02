@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { PartnershipSection } from "@/components/PartnershipSection";
+import { PartnershipSection, projectIcons } from "@/components/PartnershipSection";
 import { PartnerEnquiryForm } from "@/components/PartnerEnquiryForm";
 import { projects, isProjectSlug } from "@/data/projects";
 
@@ -18,7 +18,7 @@ const steps = [
   { title: "3. Agreement & updates", line: "We agree the scope in writing and keep you updated as the work progresses." },
 ];
 
-export default async function PartnerPage({ searchParams }: { searchParams: Promise<{ project?: string }> }) {
+export default async function PartnerPage({ searchParams }: { searchParams: Promise<{ project?: string; type?: string }> }) {
   const params = await searchParams;
   return (
     <>
@@ -43,7 +43,7 @@ export default async function PartnerPage({ searchParams }: { searchParams: Prom
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl">
+          <div className="relative mx-auto aspect-[16/10] w-full max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl sm:aspect-[4/5]">
             <Image src="/images/hero-children.jpg" alt="Children supported through Luciana-Rev" fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-cover object-top" />
           </div>
         </div>
@@ -60,7 +60,10 @@ export default async function PartnerPage({ searchParams }: { searchParams: Prom
               <article key={p.slug} className="overflow-hidden rounded-3xl border border-[#b9a8d4]/40 bg-[#f7f4fc] dark:border-white/10 dark:bg-white/5">
                 <div className="relative aspect-[4/3]"><Image src={p.image} alt={p.alt} fill sizes="(max-width:640px) 100vw, 300px" className="object-cover" /></div>
                 <div className="p-5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-[#b57f1d]">{p.category}</p>
+                  <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.18em] text-[#b57f1d]">
+                    {(() => { const Icon = projectIcons[p.slug]; return Icon ? <Icon size={18} weight="duotone" aria-hidden="true" /> : null; })()}
+                    {p.category}
+                  </p>
                   <h3 className="mt-1 font-display text-xl font-semibold text-[#241038] dark:text-white">{p.title}</h3>
                   <p className="mt-2 text-base leading-relaxed text-[#3d3350] dark:text-white/70">{p.line}</p>
                   <Link href={`/partner/?project=${p.slug}#partner-enquiry`} className="mt-3 inline-flex min-h-[48px] items-center text-base font-bold text-[#241038] underline decoration-[#b57f1d] decoration-2 underline-offset-4 dark:text-white">
@@ -81,7 +84,7 @@ export default async function PartnerPage({ searchParams }: { searchParams: Prom
           </div>
 
           <div id="partner-enquiry" className="mx-auto mt-14 max-w-3xl scroll-mt-24">
-            <PartnerEnquiryForm initialProject={isProjectSlug(params.project) ? params.project : "general"} />
+            <PartnerEnquiryForm initialProject={isProjectSlug(params.project) ? params.project : "general"} initialType={params.type} />
           </div>
         </div>
       </section>

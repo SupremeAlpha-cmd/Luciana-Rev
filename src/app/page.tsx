@@ -102,7 +102,7 @@ export default function HomePage() {
             academic education, with tuition assistance for vulnerable
             children; and <b>{foundationSchools[1].name}</b> — building
             strong foundations for future leaders.{" "}
-            <Link href="/programmes/schools/" className="more" style={{ fontWeight: 700, color: "var(--gold-dark)" }}>
+            <Link href="/programmes/schools/" className="more" style={{ fontWeight: 700, color: "var(--gold-dark)", display: "inline-flex", minHeight: 48, alignItems: "center" }}>
               About our schools →
             </Link>
           </p>

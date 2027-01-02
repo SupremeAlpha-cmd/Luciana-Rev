@@ -116,7 +116,7 @@ export default function ProgrammesPage() {
                 <h3 className="font-display text-xl font-semibold text-primary-950 dark:text-white">
                   <Link
                     href={`/programmes/${programme.slug}/`}
-                    className="transition-colors hover:text-primary-700 dark:hover:text-gold-400"
+                    className="flex min-h-[48px] items-center transition-colors hover:text-primary-700 dark:hover:text-gold-400"
                   >
                     {programme.title}
                   </Link>
@@ -132,7 +132,7 @@ export default function ProgrammesPage() {
                     </span>
                     <Link
                       href={programme.schoolLink.href}
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary-900 underline decoration-gold-500 underline-offset-2 hover:text-gold-700 dark:text-white dark:hover:text-gold-300"
+                      className="mt-1 inline-flex min-h-[48px] items-center gap-1 text-sm font-bold text-primary-900 underline decoration-gold-500 underline-offset-2 hover:text-gold-700 dark:text-white dark:hover:text-gold-300"
                     >
                       <span>{programme.schoolLink.label}</span>
                       <span>→</span>
@@ -150,7 +150,7 @@ export default function ProgrammesPage() {
               <div className="mt-6 border-t border-border-base pt-4 dark:border-white/10">
                 <Link
                   href={`/programmes/${programme.slug}/`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-700 hover:text-primary-900 dark:text-gold-400 dark:hover:text-gold-300"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 text-sm font-bold text-primary-700 hover:text-primary-900 dark:text-gold-400 dark:hover:text-gold-300"
                 >
                   <span>Explore Programme Details</span>
                   <span>→</span>

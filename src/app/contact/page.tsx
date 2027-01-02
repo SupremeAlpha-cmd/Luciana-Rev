@@ -48,7 +48,7 @@ export default function ContactPage() {
         <div className="mx-auto mt-16 grid max-w-6xl gap-12 lg:grid-cols-12">
           {/* Contact Details */}
           <div className="lg:col-span-5">
-            <div className="elevation-1 glass-card rounded-3xl p-8">
+            <div className="elevation-1 glass-card min-w-0 rounded-3xl p-6 sm:p-8">
               <h3 className="font-display text-2xl font-semibold text-primary-950 dark:text-white">
                 LUCIANA-REV CHARITY FOUNDATION
               </h3>
@@ -65,10 +65,10 @@ export default function ContactPage() {
                   </p>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="mt-1 flex items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
+                    className="mt-1 flex min-h-[48px] items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
                   >
-                    <Mail className="h-4 w-4 text-primary-600 dark:text-gold-400" />
-                    <span>{contact.email}</span>
+                    <Mail className="h-4 w-4 shrink-0 text-primary-600 dark:text-gold-400" />
+                    <span className="min-w-0 break-all">{contact.email}</span>
                   </a>
                 </div>
                 <div>
@@ -77,23 +77,26 @@ export default function ContactPage() {
                   </p>
                   <a
                     href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                    className="mt-1 flex items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
+                    className="mt-1 flex min-h-[48px] items-center gap-2 font-medium text-text-main transition-colors hover:text-primary-700 dark:hover:text-gold-300"
                   >
                     <Phone className="h-4 w-4 text-primary-600 dark:text-gold-400" />
                     <span>{contact.phone}</span>
                   </a>
                 </div>
-                <div>
-                  <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
-                    Address
-                  </p>
-                  <div className="mt-1 flex items-start gap-2 text-text-main">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-600 dark:text-gold-400" />
-                    <span>{contact.address}</span>
+                {contact.address && (
+                  <div>
+                    <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
+                      Address
+                    </p>
+                    <div className="mt-1 flex items-start gap-2 text-text-main">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-600 dark:text-gold-400" />
+                      <span>{contact.address}</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
+              {socials.length > 0 && (
               <div className="mt-8 pt-4 border-t border-border-base dark:border-white/10">
                 <p className="text-xs font-bold tracking-widest text-gold-700 uppercase dark:text-gold-400">
                   Connect With Us
@@ -105,7 +108,7 @@ export default function ContactPage() {
                       <li key={social.label}>
                         <a
                           href={social.href}
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-base bg-surface-alt text-text-muted transition-all hover:-translate-y-0.5 hover:border-gold-500 hover:text-primary-900 dark:border-white/10 dark:hover:text-gold-300"
+                          className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border-base bg-surface-alt text-text-muted transition-all hover:-translate-y-0.5 hover:border-gold-500 hover:text-primary-900 dark:border-white/10 dark:hover:text-gold-300"
                           aria-label={social.label}
                         >
                           <Icon className="h-4 w-4" />
@@ -115,6 +118,7 @@ export default function ContactPage() {
                   })}
                 </ul>
               </div>
+              )}
             </div>
           </div>
 

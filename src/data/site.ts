@@ -26,23 +26,21 @@ export const registration = {
 export type ContactInfo = {
   email: string;
   phone: string;
-  address: string;
+  /** Null until the foundation confirms an official address — never invent one. */
+  address: string | null;
   website: string;
 };
 
 export const contact: ContactInfo = {
   email: "lucianarevcharityfoundation@gmail.com",
   phone: "+44 7405 433256",
-  address: "Address to be confirmed", // PLACEHOLDER — replace with the official address
+  address: null, // set when the foundation confirms an official address
   website: "https://luciana-rev.com",
 };
 
-export const socials: NavItem[] = [
-  { label: "Facebook", href: "#" }, // PLACEHOLDER
-  { label: "Instagram", href: "#" }, // PLACEHOLDER
-  { label: "YouTube", href: "#" }, // PLACEHOLDER
-  { label: "TikTok", href: "#" }, // PLACEHOLDER
-];
+// Only list social accounts with real URLs — dead "#" links erode trust.
+// Add entries here when the foundation confirms its accounts.
+export const socials: NavItem[] = [];
 
 export const forms = {
   contact: "mgavwjrz",    // Formspree form ID
@@ -88,5 +86,5 @@ export const legalLinks: NavItem[] = [
   { label: "Donation & Refund Information", href: "/legal/refunds/" },
 ];
 
-export const isPlaceholder = (value: string) =>
+export const isPlaceholder = (value: string | null | undefined) =>
   !value || value.includes("PLACEHOLDER") || value.includes("YOUR_FORM_ID");

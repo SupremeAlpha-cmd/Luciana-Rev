@@ -13,7 +13,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   if (!mounted) {
     return (
       <div
-        className={`h-9 w-9 rounded-lg bg-transparent ${className}`}
+        className={`h-12 w-12 rounded-lg bg-transparent ${className}`}
         aria-hidden="true"
       />
     );
@@ -26,7 +26,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border-base bg-surface text-text-muted transition-colors hover:bg-surface-alt hover:text-text-main ${className}`}
+      className={`flex h-12 w-12 items-center justify-center rounded-lg border border-border-base bg-surface text-text-muted transition-colors hover:bg-surface-alt hover:text-text-main ${className}`}
     >
       {isDark ? (
         <Sun size={18} weight="regular" aria-hidden="true" />
