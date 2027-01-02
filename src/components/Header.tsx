@@ -72,7 +72,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
                     isActive(item.href)
                       ? "text-[#241038] dark:text-[#f7f4fc]"
                       : "text-[#3d3350] hover:text-[#241038] dark:text-[#b9a8d4] dark:hover:text-white"

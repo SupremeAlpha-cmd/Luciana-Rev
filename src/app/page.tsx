@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { PartnershipSection } from "@/components/PartnershipSection";
+import { FounderTeaser } from "@/components/FounderTeaser";
 import { programmes } from "@/data/programmes";
 import { foundationSchools } from "@/data/schools";
 import { registration, site } from "@/data/site";
@@ -101,12 +102,15 @@ export default function HomePage() {
             academic education, with tuition assistance for vulnerable
             children; and <b>{foundationSchools[1].name}</b> — building
             strong foundations for future leaders.{" "}
-            <Link href="/programmes/schools/" className="more" style={{ fontWeight: 700, color: "var(--gold-dark)" }}>
+            <Link href="/programmes/schools/" className="more" style={{ fontWeight: 700, color: "var(--gold-dark)", display: "inline-flex", minHeight: 48, alignItems: "center" }}>
               About our schools →
             </Link>
           </p>
         </div>
       </section>
+
+      {/* Founder story teaser */}
+      <FounderTeaser />
 
       {/* Partnership — visible on homepage */}
       <PartnershipSection />

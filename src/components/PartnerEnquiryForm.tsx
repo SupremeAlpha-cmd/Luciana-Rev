@@ -10,7 +10,7 @@ const input =
 const label = "mb-1.5 block text-sm font-bold text-[#241038] dark:text-white";
 const err = "mt-1.5 text-sm font-medium text-red-600 dark:text-red-400";
 
-export function PartnerEnquiryForm({ initialProject = "general" }: { initialProject?: string }) {
+export function PartnerEnquiryForm({ initialProject = "general", initialType }: { initialProject?: string; initialType?: string }) {
   const [state, handleSubmit] = useForm(forms.contact);
 
   if (state.succeeded) {
@@ -31,7 +31,7 @@ export function PartnerEnquiryForm({ initialProject = "general" }: { initialProj
       <h2 className="font-display text-3xl font-semibold text-[#241038] dark:text-white">Start the conversation</h2>
       <p className="mt-2 text-base text-[#3d3350] dark:text-white/70">
         Tell us who you are and how you&apos;d like to partner. Prefer email?{" "}
-        <a className="font-bold underline decoration-[#b57f1d] decoration-2 underline-offset-4" href={`mailto:${contact.email}?subject=Partnership%20enquiry%20—%20LUCIANA-REV`}>
+        <a className="inline-flex min-h-[48px] items-center break-all font-bold underline decoration-[#b57f1d] decoration-2 underline-offset-4" href={`mailto:${contact.email}?subject=Partnership%20enquiry%20—%20LUCIANA-REV`}>
           {contact.email}
         </a>
       </p>
@@ -63,7 +63,7 @@ export function PartnerEnquiryForm({ initialProject = "general" }: { initialProj
         </div>
         <div>
           <label className={label} htmlFor="partner-type">Partnership type</label>
-          <select id="partner-type" name="partner_type" className={input} defaultValue={partnerTypes[0].title}>
+          <select id="partner-type" name="partner_type" className={input} defaultValue={partnerTypes.find((t) => t.slug === initialType)?.title ?? partnerTypes[0].title}>
             {partnerTypes.map((t) => <option key={t.title} value={t.title}>{t.title}</option>)}
             <option value="Other">Other</option>
           </select>

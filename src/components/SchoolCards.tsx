@@ -62,13 +62,13 @@ export function SchoolCards() {
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border-base pt-6 dark:border-white/10">
               <Link
                 href="/donate/"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary-800 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-primary-900 dark:bg-primary-700 dark:hover:bg-primary-600"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-primary-800 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-primary-900 dark:bg-primary-700 dark:hover:bg-primary-600"
               >
                 Sponsor a Child
               </Link>
               <Link
                 href="/contact/"
-                className="inline-flex items-center gap-2 rounded-xl border border-primary-800/30 px-4 py-2.5 text-xs font-semibold text-primary-950 transition-colors hover:bg-primary-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-primary-800/30 px-4 py-2.5 text-sm font-semibold text-primary-950 transition-colors hover:bg-primary-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
               >
                 Inquire About {school.name} →
               </Link>

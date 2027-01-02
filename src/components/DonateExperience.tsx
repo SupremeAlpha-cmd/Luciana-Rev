@@ -44,10 +44,10 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
 
   return <>
     <section className="relative overflow-hidden bg-[#F7F4FC] dark:bg-[#0c0617]">
-      <div className="container-site grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
+      <div className="container-site grid items-center gap-8 py-10 sm:py-20 lg:grid-cols-2 lg:gap-10">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#B57F1D]">A charity built on hope</p>
-          <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] text-[#241038] dark:text-white sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] text-[#241038] dark:text-white sm:text-6xl">
             Every gift<br />builds a <em className="text-[#B57F1D]">future</em>
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-[#3d3350] dark:text-white/75">
@@ -56,11 +56,11 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
           <p className="mt-6 text-sm font-semibold text-[#241038] dark:text-white">Give today. Help someone tomorrow. Change a life.</p>
         </div>
         <div className="relative">
-          <div className="relative ml-auto aspect-[4/5] max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl">
+          <div className="relative ml-auto hidden aspect-[4/5] max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl lg:block">
             <Image src="/images/hero-children.jpg" alt="Children in school uniform supported through Luciana-Rev" fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-cover object-top" />
           </div>
           <form ref={formRef} id="donate-form" onSubmit={submit}
-            className="relative z-10 -mt-24 space-y-4 rounded-3xl border border-white/60 bg-white/70 p-6 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#241038]/80 sm:p-8 lg:absolute lg:-left-24 lg:top-1/2 lg:mt-0 lg:w-[26rem] lg:-translate-y-1/2">
+            className="relative z-10 space-y-4 rounded-3xl border border-white/60 bg-white/70 p-6 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#241038]/80 sm:p-8 lg:absolute lg:-left-24 lg:top-1/2 lg:w-[26rem] lg:-translate-y-1/2">
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-[.22em] text-[#B57F1D]">Make a donation</p>
               <h2 className="mt-1 font-display text-3xl font-semibold text-[#241038] dark:text-white">Give today.</h2>
@@ -104,6 +104,9 @@ export function DonateExperience({ initialCurrency, currencyDetected, initialFre
             </button>
             <p className="text-center text-xs text-[#3d3350]/80 dark:text-white/60">Secure donation via Flutterwave{currency === "NGN" ? " · Card, Bank Transfer, USSD" : " · Card"}</p>
           </form>
+          <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl lg:hidden">
+            <Image src="/images/hero-children.jpg" alt="Children in school uniform supported through Luciana-Rev" fill sizes="100vw" className="object-cover object-top" />
+          </div>
         </div>
       </div>
     </section>
