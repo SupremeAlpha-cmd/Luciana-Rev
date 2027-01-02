@@ -1,5 +1,21 @@
 import { defineField, defineType } from 'sanity'
 
+/**
+ * News / story post — the foundation's CMS document.
+ * Editors sign in at /studio (Sanity login first; no editor is ever
+ * shown before authentication), create a Story, add pictures/video,
+ * and Publish. Drafts stay invisible on the website until published.
+ */
+
+const imageWithCaption = {
+  type: 'image' as const,
+  options: { hotspot: true },
+  fields: [
+    { name: 'alt', type: 'string' as const, title: 'Alternative text (describe the picture)' },
+    { name: 'caption', type: 'string' as const, title: 'Caption (optional)' },
+  ],
+}
+
 export const storyType = defineType({
   name: 'story',
   title: 'Story / News Post',
@@ -14,11 +30,9 @@ export const storyType = defineType({
     defineField({
       name: 'slug',
       type: 'slug',
-      title: 'Slug',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
+      title: 'Web address (slug)',
+      description: 'Click Generate. This becomes luciana-rev.com/news/<slug>/',
+      options: { source: 'title', maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -52,7 +66,7 @@ export const storyType = defineType({
       name: 'isFeatured',
       type: 'boolean',
       title: 'Featured Story',
-      description: 'Highlight this story at the top of the news section',
+      description: 'Badge this story as featured on the news page',
       initialValue: false,
     }),
     defineField({
@@ -60,46 +74,122 @@ export const storyType = defineType({
       type: 'text',
       title: 'Excerpt',
       rows: 3,
-      description: 'A brief summary displayed on story cards',
+      description: 'A brief summary displayed on story cards and search results',
+      validation: (rule) => rule.max(220).warning('Keep excerpts under 220 characters'),
     }),
     defineField({
       name: 'mainImage',
-      type: 'image',
-      title: 'Main image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative Text',
-        },
-      ],
+      title: 'Main picture',
+      description: 'Shown on the news card and at the top of the post',
+      ...imageWithCaption,
+    }),
+    defineField({
+      name: 'videoUrl',
+      type: 'url',
+      title: 'Video link (YouTube or Vimeo)',
+      description:
+        'Paste a YouTube or Vimeo link to embed it at the top of the post. Preferred for long videos.',
+      validation: (rule) =>
+        rule.uri({ scheme: ['http', 'https'] }).custom((value) => {
+          if (!value) return true
+          return /(youtube\.com|youtu\.be|vimeo\.com)/.test(value)
+            ? true
+            : 'Only YouTube or Vimeo links can be embedded'
+        }),
+    }),
+    defineField({
+      name: 'videoFile',
+      type: 'file',
+      title: 'Or upload a video file',
+      description:
+        'Short clips only (MP4/WebM). For anything long, upload to YouTube and paste the link above instead — it loads faster for visitors on mobile data.',
+      options: { accept: 'video/mp4,video/webm' },
+    }),
+    defineField({
+      name: 'gallery',
+      type: 'array',
+      title: 'Picture gallery',
+      description: 'Extra pictures shown as a gallery at the end of the post',
+      of: [imageWithCaption],
+      options: { layout: 'grid' },
     }),
     defineField({
       name: 'body',
       type: 'array',
       title: 'Body Content',
+      description: 'Write the story. Use + to insert pictures or videos between paragraphs.',
       of: [
         { type: 'block' },
+        imageWithCaption,
         {
-          type: 'image',
-          options: { hotspot: true },
+          type: 'object',
+          name: 'videoEmbed',
+          title: 'Video (YouTube / Vimeo)',
           fields: [
             {
-              name: 'caption',
-              type: 'string',
-              title: 'Caption',
+              name: 'url',
+              type: 'url',
+              title: 'YouTube or Vimeo link',
+              validation: (rule) =>
+                rule.required().uri({ scheme: ['http', 'https'] }).custom((value) =>
+                  typeof value === 'string' && /(youtube\.com|youtu\.be|vimeo\.com)/.test(value)
+                    ? true
+                    : 'Only YouTube or Vimeo links can be embedded',
+                ),
             },
-            {
-              name: 'alt',
-              type: 'string',
-              title: 'Alternative text',
-            },
+            { name: 'caption', type: 'string', title: 'Caption (optional)' },
           ],
+          preview: {
+            select: { title: 'url', subtitle: 'caption' },
+            prepare: ({ title, subtitle }) => ({
+              title: subtitle || 'Video embed',
+              subtitle: title,
+            }),
+          },
+        },
+        {
+          type: 'object',
+          name: 'videoFile',
+          title: 'Video (uploaded file)',
+          fields: [
+            {
+              name: 'file',
+              type: 'file',
+              title: 'Video file (MP4/WebM, short clips)',
+              options: { accept: 'video/mp4,video/webm' },
+            },
+            { name: 'caption', type: 'string', title: 'Caption (optional)' },
+          ],
+          preview: {
+            select: { subtitle: 'caption' },
+            prepare: ({ subtitle }) => ({
+              title: subtitle || 'Uploaded video',
+              subtitle: 'Video file',
+            }),
+          },
         },
       ],
     }),
+  ],
+  preview: {
+    select: { title: 'title', subtitle: 'publishedAt', media: 'mainImage' },
+    prepare: ({ title, subtitle, media }) => ({
+      title,
+      subtitle: subtitle
+        ? new Date(subtitle).toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        : 'No date',
+      media,
+    }),
+  },
+  orderings: [
+    {
+      title: 'Publish date, newest first',
+      name: 'publishedAtDesc',
+      by: [{ field: 'publishedAt', direction: 'desc' }],
+    },
   ],
 })
